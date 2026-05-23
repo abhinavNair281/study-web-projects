@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ConstitutionPrep — Indian Polity Exam Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#030712;color:#f1f5f9;min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#0f172a}
+::-webkit-scrollbar-thumb{background:#f59e0b;border-radius:3px}
+.fade{animation:fade 0.3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.btn{cursor:pointer;border:none;font-family:Georgia,serif;transition:all 0.15s}
+.btn:active{transform:scale(0.97)}
+input{font-family:Georgia,serif}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag-easy{background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.3)}
+.tag-med{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3)}
+.tag-hard{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+@media(max-width:640px){
+  #sidebar{display:none}
+  #sidebar.open{display:block;position:fixed;left:0;top:56px;bottom:0;z-index:100;width:260px!important;box-shadow:4px 0 20px rgba(0,0,0,0.5)}
+  #main{height:calc(100vh - 56px)}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ===================== DATA =====================
+const DARK_COLORS={bg:"#030712",surf:"#0f172a",surf2:"#1e293b",bord:"#1e293b",txt:"#f1f5f9",mut:"#64748b",cardBg:"#0f172a"};
+const LIGHT_COLORS={bg:"#f8fafc",surf:"#ffffff",surf2:"#f1f5f9",bord:"#e2e8f0",txt:"#0f172a",mut:"#94a3b8",cardBg:"#ffffff"};
+
+const TOPICS=[
+{id:1,title:"Why We Need a Constitution?",icon:"📜",priority:"HIGH",articles:"Preamble & Article 13",
+ overview:"A Constitution is the supreme law of the land — a written document defining how a country is governed, the powers of the government, and the rights of citizens. Without a constitution, there would be no rules, no fairness, and no protection for people.",
+ detailed:[
+   {h:"What is a Constitution?",c:"A Constitution is a set of fundamental principles according to which a state is governed. It defines the relationship between the government and its citizens, and also between different organs of the government."},
+   {h:"Why is it Needed?",c:"1. To provide basic rules and regulations for governance.\n2. To protect citizens from arbitrary actions of the government.\n3. To define the powers and limits of the legislature, executive, and judiciary.\n4. To ensure equality, justice, and freedom for all.\n5. To maintain unity and integrity of the nation."},
+   {h:"India's Context",c:"India needed a Constitution because:\n• Emerging from colonial rule — needed a framework for self-governance.\n• India is a diverse nation — a constitution ensures everyone is treated equally.\n• To prevent concentration of power in one person or group.\n• To protect minorities and vulnerable sections of society."},
+ ],
+ history:"India's struggle for independence was also a fight for a constitution. The demand for a Constituent Assembly was first raised by M.N. Roy in 1934. In 1946, after the Cabinet Mission Plan, the Constituent Assembly was formed. The Assembly adopted the Constitution on November 26, 1949.",
+ timeline:[{y:"1934",e:"M.N. Roy first proposed a Constituent Assembly"},{y:"1946",e:"Cabinet Mission Plan — Constituent Assembly formed"},{y:"Dec 9, 1946",e:"First meeting of the Constituent Assembly"},{y:"Aug 29, 1947",e:"Drafting Committee formed under Dr. B.R. Ambedkar"},{y:"Nov 26, 1949",e:"Constitution adopted by the Constituent Assembly"},{y:"Jan 26, 1950",e:"Constitution came into effect — Republic Day"}],
+ examples:["🏫 School Example: Just as a school has rules (uniform, attendance, exams), a country needs a Constitution to set rules for everyone.","🏡 Family Example: Like family rules ensure peace at home, the Constitution ensures peace and order in the country.","🇮🇳 Indian Example: Before 1950, India was governed by British laws. The Constitution replaced those with Indian-made laws.","⚖️ Government Example: The Constitution prevented PM Indira Gandhi from making herself a permanent ruler during Emergency (1975-77)."],
+ articles:[{a:"Preamble",m:"Declares India as a Sovereign, Socialist, Secular, Democratic Republic. Sets goals of Justice, Liberty, Equality, and Fraternity."},{a:"Article 13",m:"Laws inconsistent with Fundamental Rights are void — the Constitution is supreme."}],
+ keyPoints:["Constitution = Supreme Law of the Land","Provides framework for governance","Protects citizens' rights","Limits government power","Ensures equality and justice for all","Adopted: November 26, 1949 | Effective: January 26, 1950","Drafted by Constituent Assembly of 299 members","Took 2 years, 11 months, 18 days to draft"],
+ examAnswer:"A Constitution is essential for any democratic country. It serves as the supreme law that defines the structure of government, distributes powers between various organs, and protects the fundamental rights of citizens.\n\nIndia needed a Constitution for several reasons:\n1. To establish a democratic framework after independence from British rule.\n2. To protect the rights of citizens, especially minorities and marginalized communities.\n3. To prevent the arbitrary use of power by rulers.\n4. To ensure unity in a diverse country with multiple religions, languages, and cultures.\n5. To provide a stable legal framework for governance and development.\n\nThe Constitution of India was adopted on November 26, 1949, and came into force on January 26, 1950. It is the longest written constitution in the world and reflects the aspirations of the Indian people.",
+ keywords:["Constituent Assembly","Supreme Law","November 26, 1949","January 26, 1950","Dr. B.R. Ambedkar","M.N. Roy","Cabinet Mission Plan 1946","Fundamental Rights","Preamble"],
+ faqs:[{q:"When was the Constitution adopted?",a:"November 26, 1949 (Constitution Day / Law Day)"},{q:"When did it come into force?",a:"January 26, 1950 — celebrated as Republic Day"},{q:"Who is the Father of the Indian Constitution?",a:"Dr. B.R. Ambedkar, Chairman of the Drafting Committee"},{q:"Who first proposed the Constituent Assembly?",a:"M.N. Roy in 1934"},{q:"How long did it take to draft?",a:"2 years, 11 months, and 18 days"}],
+ revision:"• Constitution = Supreme Law • Adopted: 26 Nov 1949 • Effective: 26 Jan 1950 • Father: Dr. Ambedkar • First proposed by M.N. Roy (1934) • 299 members drafted it • Preamble = Soul of Constitution",
+ memory:"📅 26 NOV 1949 = Constitution Day (N for November = N for Need)\n26 JAN 1950 = Republic Day (R for Republic = R for Rule begins!)\nFather = B.R. Ambedkar = 'BR' = 'Big Rights' champion!",
+ mcqs:[
+   {q:"When was the Constitution of India adopted?",o:["January 26, 1949","November 26, 1949","January 26, 1950","August 15, 1947"],a:1,e:"The Constitution was adopted on November 26, 1949. January 26, 1950 is when it came into force (Republic Day).",d:"Easy"},
+   {q:"Who first proposed the idea of a Constituent Assembly for India?",o:["Mahatma Gandhi","Jawaharlal Nehru","M.N. Roy","B.R. Ambedkar"],a:2,e:"M.N. Roy (Manabendra Nath Roy) first proposed the idea in 1934.",d:"Medium"},
+   {q:"The Drafting Committee of the Constitution was chaired by:",o:["Dr. Rajendra Prasad","Dr. B.R. Ambedkar","K.M. Munshi","Alladi Krishnaswami Ayyar"],a:1,e:"Dr. B.R. Ambedkar chaired the Drafting Committee. Dr. Rajendra Prasad was the President of the Constituent Assembly.",d:"Easy"},
+   {q:"How long did the Constituent Assembly take to draft the Constitution?",o:["1 year, 6 months","2 years, 11 months, 18 days","3 years, 2 months","4 years exactly"],a:1,e:"Exactly 2 years, 11 months, and 18 days, holding 114 sessions.",d:"Medium"},
+   {q:"The Constituent Assembly was formed under which plan?",o:["Mountbatten Plan","Cabinet Mission Plan 1946","Cripps Mission 1942","Wavell Plan"],a:1,e:"The Constituent Assembly was established under the Cabinet Mission Plan of 1946.",d:"Hard"},
+   {q:"The Constitution of India is described as:",o:["The shortest in the world","The most rigid in the world","The longest written constitution in the world","The oldest constitution in the world"],a:2,e:"India has the world's longest written Constitution, originally with 395 articles.",d:"Medium"},
+   {q:"Which of the following is NOT a reason why India needed a Constitution?",o:["To establish democratic governance","To protect citizens' rights","To maintain British rule in India","To ensure unity in diversity"],a:2,e:"The Constitution was made to FREE India from British rule, not maintain it!",d:"Easy"},
+   {q:"The Constitution came into force to coincide with:",o:["Independence Day","Purna Swaraj Declaration of 1930","Constituent Assembly's first meeting","Gandhi Jayanti"],a:1,e:"January 26, 1950 was chosen to honor the Purna Swaraj Declaration of January 26, 1930.",d:"Hard"},
+   {q:"Who presided over the Constituent Assembly?",o:["Dr. B.R. Ambedkar","Dr. Rajendra Prasad","Jawaharlal Nehru","Sardar Patel"],a:1,e:"Dr. Rajendra Prasad was the President of the Constituent Assembly.",d:"Easy"},
+   {q:"How many members were in the final Constituent Assembly?",o:["389","299","350","450"],a:1,e:"After partition, the Constituent Assembly was reduced to 299 members.",d:"Medium"},
+ ]
+},
+{id:2,title:"How Was the Indian Constitution Made?",icon:"🏛️",priority:"HIGH",articles:"Historical Process",
+ overview:"The Indian Constitution was created by the Constituent Assembly — a body of elected representatives. It was a democratic process where the people of India, through their representatives, created their own law.",
+ detailed:[
+   {h:"Formation of Constituent Assembly",c:"Formed in 1946 under the Cabinet Mission Plan. Initially 389 members. After partition, reduced to 299 members. Members chosen by provincial assemblies."},
+   {h:"Key Committees",c:"• Drafting Committee — Dr. B.R. Ambedkar (Chairman)\n• Union Constitution Committee — Jawaharlal Nehru\n• Union Powers Committee — Jawaharlal Nehru\n• Advisory Committee on Fundamental Rights — Sardar Vallabhbhai Patel"},
+   {h:"Sources of Inspiration",c:"• British Constitution — Parliamentary system, Rule of Law\n• US Constitution — Fundamental Rights, Judicial Review, Preamble\n• Irish Constitution — Directive Principles of State Policy\n• Canadian Constitution — Federal system with strong Centre\n• Australian Constitution — Concurrent List\n• French Constitution — Liberty, Equality, Fraternity\n• Weimar Constitution (Germany) — Emergency provisions\n• South African Constitution — Amendment procedure"},
+ ],
+ history:"The demand for Indians to draft their own Constitution grew during the independence movement. The British Cabinet Mission of 1946 finally agreed to allow India to form its own Constituent Assembly.",
+ timeline:[{y:"1934",e:"M.N. Roy first proposed Constituent Assembly"},{y:"1946",e:"Cabinet Mission Plan — Constituent Assembly officially formed"},{y:"Dec 9, 1946",e:"First meeting of Constituent Assembly"},{y:"Aug 29, 1947",e:"Drafting Committee formed under Ambedkar"},{y:"Nov 26, 1949",e:"Constitution adopted"},{y:"Jan 26, 1950",e:"Constitution came into force"}],
+ examples:["🍳 Kitchen Example: Like a recipe is perfected through tasting and correcting — the Constitution was debated and perfected over 2+ years.","🏗️ Building Example: Like a building needs a blueprint, the country needed a Constitution before governance.","🌍 International Example: USA made its Constitution in 1787 after independence — India did the same in 1949."],
+ articles:[{a:"Preamble",m:"Opens with 'We, the People of India' — showing the Constitution's democratic origin"},{a:"Article 368",m:"Provides the procedure for amending the Constitution"}],
+ keyPoints:["Constituent Assembly formed under Cabinet Mission Plan 1946","Initially 389 members → 299 after partition","Dr. Rajendra Prasad — President of Constituent Assembly","Dr. B.R. Ambedkar — Chairman of Drafting Committee","114 sessions held","Took 2 years, 11 months, 18 days","Borrowed features from 10+ world constitutions","Adopted: Nov 26, 1949 | Effective: Jan 26, 1950"],
+ examAnswer:"The Indian Constitution was made by the Constituent Assembly established under the Cabinet Mission Plan of 1946.\n\nKey stages:\n1. Formation: 389 members (299 after partition), representing all sections of Indian society.\n2. Committees: Several committees formed; Drafting Committee chaired by Dr. B.R. Ambedkar.\n3. Sources: Features borrowed from British (parliamentary system), US (fundamental rights), Irish (DPSP), and Canadian (federalism) constitutions.\n4. Debates: 114 sessions over 2 years, 11 months, and 18 days.\n5. Adoption: November 26, 1949, came into force January 26, 1950.\n\nThe making of the Constitution was a democratic, inclusive, and thorough process.",
+ keywords:["Constituent Assembly","Cabinet Mission Plan 1946","Drafting Committee","Dr. B.R. Ambedkar","Dr. Rajendra Prasad","389 members","299 members","114 sessions"],
+ faqs:[{q:"How many members were in the Constituent Assembly?",a:"Initially 389, reduced to 299 after partition"},{q:"Who was the President of the Constituent Assembly?",a:"Dr. Rajendra Prasad"},{q:"From which constitution was DPSP borrowed?",a:"Irish Constitution"},{q:"From which constitution was the Preamble inspired?",a:"American Constitution"},{q:"How many sessions did the Constituent Assembly hold?",a:"114 sessions"}],
+ revision:"• Formed under Cabinet Mission Plan 1946 • President: Dr. Rajendra Prasad • Drafting Cmte: Dr. Ambedkar • 299 members • 114 sessions • 2y 11m 18d • Borrowed from UK, US, Ireland, Canada etc.",
+ memory:"🌍 REMEMBER SOURCES:\nB=British (Parliamentary), U=USA (FR+JR), I=Ireland (DPSP), C=Canada (Federal), G=German (Emergency), A=Australia (Concurrent List), S=South Africa (Amendment)\n'BIG UNCLE FRANCE CANADA GIVES AUSTRALIA SPECIAL GERMANY'",
+ mcqs:[
+   {q:"The Constituent Assembly was presided over by:",o:["Dr. B.R. Ambedkar","Dr. Rajendra Prasad","Jawaharlal Nehru","Sardar Patel"],a:1,e:"Dr. Rajendra Prasad was President of the Constituent Assembly. Dr. Ambedkar chaired the Drafting Committee.",d:"Easy"},
+   {q:"The concept of Directive Principles was borrowed from:",o:["USA","Ireland","Canada","UK"],a:1,e:"DPSP was borrowed from the Irish Constitution (1937).",d:"Medium"},
+   {q:"The Parliamentary system of government was borrowed from:",o:["USA","France","UK","Ireland"],a:2,e:"India's parliamentary system was borrowed from the British (UK) Constitution.",d:"Easy"},
+   {q:"Initially the Constituent Assembly had how many members?",o:["299","389","350","400"],a:1,e:"The Constituent Assembly initially had 389 members, reduced to 299 after partition.",d:"Medium"},
+   {q:"Judicial Review was borrowed from which country?",o:["UK","Ireland","USA","Canada"],a:2,e:"Judicial Review was borrowed from the United States Constitution.",d:"Hard"},
+   {q:"The Drafting Committee was formed on:",o:["December 9, 1946","August 29, 1947","January 26, 1948","November 26, 1949"],a:1,e:"The Drafting Committee was formed on August 29, 1947, just after Independence.",d:"Hard"},
+   {q:"Emergency provisions were borrowed from:",o:["UK Constitution","US Constitution","Weimar (German) Constitution","French Constitution"],a:2,e:"Emergency provisions were borrowed from the Weimar Constitution of Germany.",d:"Hard"},
+   {q:"The Concurrent List feature was borrowed from:",o:["USA","Australia","Canada","Ireland"],a:1,e:"The idea of a Concurrent List was borrowed from the Australian Constitution.",d:"Hard"},
+   {q:"Which committee prepared the draft of Fundamental Rights?",o:["Drafting Committee","Union Constitution Committee","Advisory Committee under Sardar Patel","Finance Committee"],a:2,e:"The Advisory Committee on Fundamental Rights was chaired by Sardar Vallabhbhai Patel.",d:"Medium"},
+   {q:"Amendment procedure was borrowed from:",o:["USA","UK","South Africa","Canada"],a:2,e:"The amendment procedure in the Indian Constitution was inspired by the South African Constitution.",d:"Hard"},
+ ]
+},
+{id:3,title:"Objectives Resolution",icon:"🎯",priority:"HIGH",articles:"Preamble",
+ overview:"The Objectives Resolution was a historic document moved by Jawaharlal Nehru on December 13, 1946. It laid the foundation for the Indian Constitution and eventually became the Preamble.",
+ detailed:[
+   {h:"What is the Objectives Resolution?",c:"Moved by Jawaharlal Nehru on December 13, 1946. It was a solemn resolution that declared the aims and objectives of the Constituent Assembly and the kind of Constitution it wanted to create for India."},
+   {h:"Main Points",c:"1. India to be an Independent Sovereign Republic.\n2. All territories compose India as a Union.\n3. Residuary powers vested in the units.\n4. All power derived from the people.\n5. Guarantee of Justice — social, economic, and political.\n6. Freedom of thought, expression, belief, faith, worship.\n7. Equality of status and opportunity.\n8. Adequate safeguards for minorities and backward communities.\n9. Maintenance of territorial integrity.\n10. Rightful place in the world community."},
+   {h:"Connection to Preamble",c:"The Objectives Resolution became the basis for the Preamble. The goals of Justice, Liberty, Equality, and Fraternity in the Preamble directly come from it."},
+ ],
+ history:"When the Constituent Assembly first met in December 1946, Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946. It was passed on January 22, 1947, and guided the entire drafting process.",
+ timeline:[{y:"Dec 13, 1946",e:"Nehru moves the Objectives Resolution"},{y:"Jan 22, 1947",e:"Objectives Resolution passed by Constituent Assembly"},{y:"1949",e:"Objectives Resolution forms the basis of the Preamble"},{y:"Nov 26, 1949",e:"Constitution with Preamble adopted"}],
+ examples:["📋 Planning Example: Like a company's mission statement, the Objectives Resolution defined India's constitutional goals.","🎓 Student Example: Like writing the aim of an experiment before doing it.","🇮🇳 Historical Example: India's first declaration of what kind of nation it wanted to be — free, equal, and just."],
+ articles:[{a:"Preamble",m:"Directly derived from the Objectives Resolution — declares India as Sovereign, Socialist, Secular, Democratic Republic."}],
+ keyPoints:["Moved by Jawaharlal Nehru on December 13, 1946","Passed on January 22, 1947","Declared India to be a Sovereign Independent Republic","Guaranteed Justice, Liberty, Equality, Fraternity","Provided safeguards for minorities","Became the basis for the Preamble","Guide for entire Constitution-making process"],
+ examAnswer:"The Objectives Resolution was moved by Jawaharlal Nehru on December 13, 1946, and passed on January 22, 1947.\n\nMain Points:\n1. India to be a Sovereign, Independent Republic.\n2. All power derives from the people of India.\n3. Guarantee of Justice — social, economic, and political.\n4. Freedom of thought, expression, belief, faith, and worship.\n5. Equality of status and opportunity.\n6. Adequate safeguards for minorities and backward classes.\n7. India to occupy a rightful place in the world community.\n\nSignificance: The Objectives Resolution became the basis for the Preamble and guided the entire drafting process.",
+ keywords:["Objectives Resolution","Jawaharlal Nehru","December 13, 1946","Preamble","Sovereign Republic","Justice","Liberty","Equality","Fraternity"],
+ faqs:[{q:"Who moved the Objectives Resolution?",a:"Jawaharlal Nehru on December 13, 1946"},{q:"When was it passed?",a:"January 22, 1947"},{q:"What did the Objectives Resolution become?",a:"The basis for the Preamble of the Constitution"},{q:"What are the four goals mentioned?",a:"Justice, Liberty, Equality, and Fraternity"}],
+ revision:"• Moved by Nehru: Dec 13, 1946 • Passed: Jan 22, 1947 • Goals: Justice+Liberty+Equality+Fraternity • Basis of Preamble • Declared India: Sovereign Independent Republic",
+ memory:"🎯 JLEF = Just Let Everyone be Free\n= Justice, Liberty, Equality, Fraternity\n— the four goals of the Objectives Resolution that became the Preamble!",
+ mcqs:[
+   {q:"The Objectives Resolution was moved by:",o:["Dr. B.R. Ambedkar","Dr. Rajendra Prasad","Jawaharlal Nehru","Sardar Patel"],a:2,e:"Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946.",d:"Easy"},
+   {q:"When was the Objectives Resolution passed?",o:["December 13, 1946","January 22, 1947","August 15, 1947","November 26, 1949"],a:1,e:"Moved on December 13, 1946, passed by the Constituent Assembly on January 22, 1947.",d:"Medium"},
+   {q:"The Objectives Resolution became the basis for:",o:["Article 1","Part III","The Preamble","Fundamental Duties"],a:2,e:"The Objectives Resolution became the basis for the Preamble.",d:"Easy"},
+   {q:"Which of the following was NOT a main point of the Objectives Resolution?",o:["India to be a Sovereign Republic","Equality of status","India to be a Hindu nation","Safeguards for minorities"],a:2,e:"India being a 'Hindu nation' was NOT in the Objectives Resolution. India was declared Secular.",d:"Medium"},
+   {q:"The four goals in both Objectives Resolution and Preamble are:",o:["Peace, Security, Progress, Dignity","Justice, Liberty, Equality, Fraternity","Democracy, Socialism, Secularism, Republic","Rights, Duties, Freedom, Equality"],a:1,e:"Justice, Liberty, Equality, and Fraternity are the four goals.",d:"Easy"},
+   {q:"The Objectives Resolution was moved on:",o:["December 9, 1946","December 13, 1946","January 22, 1947","August 29, 1947"],a:1,e:"The Objectives Resolution was moved on December 13, 1946 (the Constituent Assembly first met on December 9, 1946).",d:"Hard"},
+   {q:"The Preamble begins with:",o:["We, the Citizens of India","We, the People of India","I, the President of India","We, the Representatives of India"],a:1,e:"The Preamble begins with 'We, the People of India' showing it comes from the people.",d:"Easy"},
+ ]
+},
+{id:4,title:"Limitations on Rulers",icon:"⚖️",priority:"MEDIUM",articles:"Article 13, 32, 226",
+ overview:"A constitution places limitations on rulers to prevent abuse of power and protect citizens' rights. Without limits, rulers could become dictators. The Constitution ensures no one — not even the government — is above the law.",
+ detailed:[
+   {h:"The Problem Without Limits",c:"History shows that without limits, rulers can:\n• Pass unfair laws that benefit only themselves\n• Arrest people without reason\n• Suppress free speech\n• Eliminate political opponents\nBritish colonial rule in India is a perfect example."},
+   {h:"How Constitution Limits Rulers",c:"1. Fundamental Rights: Citizens can challenge laws that violate rights in court.\n2. Judicial Review: Courts can strike down unconstitutional laws.\n3. Separation of Powers: Legislature, Executive, and Judiciary are separate.\n4. Free Elections: Regular elections allow people to remove rulers.\n5. Rule of Law: Everyone, including the government, must follow the law.\n6. Independent Judiciary: Courts are not controlled by the government."},
+   {h:"Checks and Balances",c:"Three organs of government:\n• Legislature (Parliament) — makes laws\n• Executive (President, PM, Cabinet) — implements laws\n• Judiciary (Courts) — interprets and enforces laws\n\nEach organ checks the other — no single organ can become all-powerful."},
+ ],
+ history:"India experienced colonial oppression under British rule where rulers had unlimited power. The framers were determined to prevent any future ruler from having unchecked power. The Emergency of 1975 showed why constitutional limitations are necessary.",
+ timeline:[{y:"1600-1947",e:"British colonial rule — example of rulers with excessive power"},{y:"1950",e:"Constitution established limitations through Fundamental Rights"},{y:"1973",e:"Kesavananda Bharati — Basic Structure Doctrine"},{y:"1975-77",e:"Emergency — showed danger of weakened constitutional limits"},{y:"1978",e:"44th Amendment — restored limitations weakened during Emergency"}],
+ examples:["👑 Historical Example: Without limits, rulers like Hitler became dictators. Constitutional limits prevent this.","🚦 Traffic Example: Like traffic signals limit even VIP cars, the Constitution limits even the PM.","🏫 Classroom Example: Even the principal cannot punish a student without reason — there are rules!","⚖️ Court Example: In 2013, SC struck down Section 66A of IT Act as unconstitutional — limiting government's power."],
+ articles:[{a:"Article 13",m:"Any law that violates Fundamental Rights is void — limits legislative power"},{a:"Article 32",m:"Citizens can approach Supreme Court if rights are violated — limits executive power"},{a:"Article 368",m:"Parliament can amend Constitution, but cannot alter Basic Structure"}],
+ keyPoints:["Constitution = Limits on ALL organs of government","Fundamental Rights protect citizens from state action","Judicial Review allows courts to strike down unconstitutional laws","Separation of Powers creates checks and balances","Rule of Law — no one is above the law","Basic Structure Doctrine (1973) — some parts cannot be altered"],
+ examAnswer:"A constitution places limitations on rulers for several important reasons:\n\n1. Prevention of Tyranny: Without limits, rulers can misuse power. History shows unchecked power leads to dictatorship.\n2. Protection of Rights: Fundamental Rights (Part III) limit what the government can do to citizens.\n3. Rule of Law: Everyone — including the PM and President — must follow the law.\n4. Separation of Powers: Legislature, Executive, and Judiciary are separate.\n5. Judicial Review: Courts can strike down unconstitutional laws.\n6. Regular Elections: Allow people to remove rulers who misuse power.\n\nConclusion: Constitutional limitations ensure India remains a democracy where citizens' rights are protected.",
+ keywords:["Checks and Balances","Separation of Powers","Rule of Law","Judicial Review","Article 13","Basic Structure","Independent Judiciary","Tyranny"],
+ faqs:[{q:"What does 'Rule of Law' mean?",a:"Everyone, including rulers and government, must follow the law. No one is above the law."},{q:"What is Judicial Review?",a:"Power of courts to examine laws and strike them down if they violate the Constitution."},{q:"What is the Basic Structure Doctrine?",a:"Established in 1973 — Parliament cannot alter the fundamental features of the Constitution."}],
+ revision:"• Rule of Law = No one above law • Article 13 = Unconstitutional laws void • Judicial Review = Courts check laws • Separation of Powers = 3 organs check each other • Basic Structure (1973) = Parliament can't destroy Constitution",
+ memory:"⚖️ 'RJSB' — Rule of Law, Judicial Review, Separation of Powers, Basic Structure\n= 4 key limitations on rulers!\nThink 'Really Just Stay Balanced!'",
+ mcqs:[
+   {q:"Which article makes laws violating Fundamental Rights void?",o:["Article 12","Article 13","Article 14","Article 32"],a:1,e:"Article 13 states all laws inconsistent with Fundamental Rights are void.",d:"Medium"},
+   {q:"The Basic Structure Doctrine was established in:",o:["Maneka Gandhi case 1978","Kesavananda Bharati case 1973","Minerva Mills case 1980","Golak Nath case 1967"],a:1,e:"The Basic Structure Doctrine was established in Kesavananda Bharati v. State of Kerala (1973).",d:"Hard"},
+   {q:"Which of these is a check on executive power?",o:["Elections","Judicial Review","Fundamental Rights","All of the above"],a:3,e:"All three — elections, judicial review, and fundamental rights — are checks on executive power.",d:"Medium"},
+   {q:"Under which article can a citizen approach the SC for enforcement of FRs?",o:["Article 12","Article 21","Article 32","Article 368"],a:2,e:"Article 32 — Right to Constitutional Remedies — allows direct approach to SC.",d:"Easy"},
+   {q:"'Rule of Law' means:",o:["Rulers can make any law","Everyone including rulers must follow the law","Courts can make laws","Parliament is supreme"],a:1,e:"Rule of Law means everyone — including rulers and government — must follow the law.",d:"Easy"},
+   {q:"Separation of powers means:",o:["All power to Parliament","Division of government into Legislature, Executive, Judiciary","Power shared between Centre and States","Power shared between President and PM"],a:1,e:"Separation of powers means dividing government into three organs — Legislature, Executive, Judiciary — each checking the other.",d:"Medium"},
+ ]
+},
+{id:5,title:"Right to Equality",icon:"⚖️",priority:"HIGH",articles:"Articles 14–18",
+ overview:"Right to Equality (Articles 14-18) ensures all citizens are equal before the law and the government cannot discriminate on the basis of religion, race, caste, sex, or place of birth. It also abolishes untouchability.",
+ detailed:[
+   {h:"Article 14 — Equality Before Law",c:"No person shall be denied equality before the law or equal protection of the laws. Two parts:\n• 'Equality before law' (from UK) — no one is above the law\n• 'Equal protection of laws' (from USA) — equals must be treated equally"},
+   {h:"Article 15 — Prohibition of Discrimination",c:"The State shall not discriminate on grounds of religion, race, caste, sex, or place of birth.\n\nExceptions (Positive Discrimination allowed):\n• Special provisions for women and children\n• Reservations for SC, ST, and OBC communities\n• Special provisions for educationally/socially backward classes"},
+   {h:"Article 16 — Equality of Opportunity",c:"Equal opportunity for all citizens in matters relating to government employment.\n\nExceptions:\n• Parliament can make laws for backward classes\n• Reservations for SC/ST in public employment"},
+   {h:"Article 17 — Abolition of Untouchability",c:"Untouchability is abolished and its practice in any form is forbidden and punishable by law.\n\nLaw: Protection of Civil Rights Act, 1955 punishes untouchability practices."},
+   {h:"Article 18 — Abolition of Titles",c:"No title shall be conferred by the State (except military or academic distinctions). No citizen shall accept any title from a foreign state.\n\nNote: Bharat Ratna, Padma Awards are NOT titles — they are national honors. Using them as prefixes/suffixes is prohibited."},
+ ],
+ history:"India had deeply entrenched social inequalities for centuries — caste discrimination, untouchability, and gender inequality. The Constitution makers, especially Dr. B.R. Ambedkar who himself faced untouchability, were determined to end these inequalities through law.",
+ timeline:[{y:"Pre-1950",e:"Severe caste discrimination and untouchability practiced widely"},{y:"1950",e:"Articles 14-18 came into force — legal equality guaranteed"},{y:"1955",e:"Protection of Civil Rights Act — punishes untouchability"},{y:"1989",e:"SC/ST (Prevention of Atrocities) Act"},{y:"2019",e:"103rd Amendment — 10% EWS reservation"}],
+ examples:["🏛️ Court Example: Both a beggar and a billionaire can sue each other in the same court — Article 14.","🚪 Temple Example: A Dalit person cannot be denied entry into a government temple under Article 15.","💼 Job Example: For a government job, only merit matters — not religion or caste (Article 16).","🏆 Award Example: Bharat Ratna is a national honor — not a title. Sachin Tendulkar received it without it being a 'title'."],
+ articles:[{a:"Article 14",m:"Equality before law and equal protection of laws"},{a:"Article 15",m:"Prohibition of discrimination on grounds of religion, race, caste, sex, birthplace"},{a:"Article 16",m:"Equality of opportunity in public employment"},{a:"Article 17",m:"Abolition of untouchability — practice is a punishable offence"},{a:"Article 18",m:"Abolition of titles (military/academic titles are exceptions)"}],
+ keyPoints:["Articles 14-18 = Right to Equality","Article 14: Equality before law + Equal protection","Article 15: No discrimination (5 grounds): religion, race, caste, sex, birthplace","Article 16: Equal opportunity in government employment","Article 17: Untouchability abolished — violation is a crime","Article 18: No titles (except military/academic)","Reservations for SC/ST/OBC are NOT violations of equality","Protection of Civil Rights Act, 1955 enforces Article 17"],
+ examAnswer:"Right to Equality is guaranteed under Articles 14 to 18 of the Indian Constitution.\n\n1. Article 14: Guarantees equality before law and equal protection of laws to all persons.\n2. Article 15: Prohibits discrimination on grounds of religion, race, caste, sex, or birthplace. Special provisions for women, children, and backward classes allowed.\n3. Article 16: Equal opportunity in public employment. Reservations for SC/ST/OBC are constitutionally valid.\n4. Article 17: Abolishes untouchability. Practice is punishable under Protection of Civil Rights Act, 1955.\n5. Article 18: Prohibits conferment of titles (military and academic exceptions exist).\n\nSignificance: Right to Equality is foundational to Indian democracy, eliminating centuries of caste-based discrimination.",
+ keywords:["Article 14","Article 15","Article 16","Article 17","Article 18","Equality before Law","Equal Protection","Untouchability","Discrimination"],
+ faqs:[{q:"What does Article 14 guarantee?",a:"Equality before law and equal protection of laws to all persons."},{q:"Are reservations a violation of Article 14?",a:"No. Equals must be treated equally — SC/ST/OBC are not in equal position, so special treatment is permitted."},{q:"Who is protected by Article 14?",a:"Both citizens and non-citizens (it says 'no person' not 'no citizen')."}],
+ revision:"• Art 14: Equality before law (for all persons) • Art 15: No discrimination (5 grounds) • Art 16: Equal opportunity (govt jobs) • Art 17: Untouchability abolished (punishable) • Art 18: No titles (except military/academic) • Reservations = allowed under Art 15(4) & 16(4)",
+ memory:"🔢 14,15,16,17,18 = 'Equal People Don't Untouchably Titleize'\n14=Equal, 15=People (no discrimination), 16=Don't (bar from jobs), 17=Untouchable (abolished), 18=Titles (abolished)",
+ mcqs:[
+   {q:"Right to Equality is guaranteed under Articles:",o:["12-15","14-18","19-22","23-24"],a:1,e:"Articles 14 to 18 guarantee Right to Equality.",d:"Easy"},
+   {q:"Which article abolishes untouchability?",o:["Article 15","Article 16","Article 17","Article 18"],a:2,e:"Article 17 abolishes untouchability and makes its practice punishable.",d:"Easy"},
+   {q:"Article 14 borrows 'equal protection of laws' from:",o:["UK Constitution","Irish Constitution","US Constitution","French Constitution"],a:2,e:"'Equality before law' from UK; 'Equal protection of laws' from US.",d:"Hard"},
+   {q:"Which article ensures equal opportunity in public employment?",o:["Article 14","Article 15","Article 16","Article 17"],a:2,e:"Article 16 guarantees equality of opportunity in matters relating to government employment.",d:"Medium"},
+   {q:"The Protection of Civil Rights Act, 1955 enforces:",o:["Article 14","Article 15","Article 16","Article 17"],a:3,e:"The Protection of Civil Rights Act, 1955 enforces Article 17 (abolition of untouchability).",d:"Medium"},
+   {q:"Can a foreign national claim Right to Equality?",o:["No, only citizens","Yes, Article 14 says 'no person'","Only in criminal cases","Only in employment matters"],a:1,e:"Article 14 uses 'no person' making it applicable to both citizens and foreign nationals.",d:"Hard"},
+   {q:"Which of the following is an exception to Article 18?",o:["Padma Bhushan","Military distinctions","Honorary titles","All of the above"],a:1,e:"Article 18 allows military and academic distinctions. Bharat Ratna is a national award/honor, not a title.",d:"Medium"},
+   {q:"The five grounds of prohibition under Article 15 are:",o:["Religion, race, caste, sex, language","Religion, race, caste, sex, place of birth","Religion, caste, sex, age, disability","Race, sex, income, caste, language"],a:1,e:"Article 15 prohibits discrimination on grounds of religion, race, caste, sex, or place of birth.",d:"Medium"},
+   {q:"Which amendment added 10% EWS reservation?",o:["100th Amendment","102nd Amendment","103rd Amendment","105th Amendment"],a:2,e:"The 103rd Constitutional Amendment Act, 2019 added 10% reservation for Economically Weaker Sections (EWS).",d:"Hard"},
+ ]
+},
+{id:6,title:"Right to Freedom",icon:"🕊️",priority:"HIGH",articles:"Articles 19–22",
+ overview:"Right to Freedom (Articles 19-22) guarantees essential civil liberties like freedom of speech, movement, assembly, and profession. It also protects people from arbitrary arrest and detention.",
+ detailed:[
+   {h:"Article 19 — Six Freedoms",c:"1. Freedom of Speech and Expression\n2. Freedom to Assemble Peacefully (without arms)\n3. Freedom to Form Associations/Unions\n4. Freedom to Move Freely throughout India\n5. Freedom to Reside and Settle in any Part of India\n6. Freedom to Practice any Profession, Occupation, Trade or Business\n\nNote: Originally 7 freedoms — Right to Property removed by 44th Amendment (1978).\n\nAll freedoms subject to reasonable restrictions."},
+   {h:"Article 20 — Protection Against Arbitrary Conviction",c:"Three key protections:\n1. No Ex-Post Facto Law: Cannot punish for an act that was not an offence when committed.\n2. No Double Jeopardy: Cannot be prosecuted twice for the same offence.\n3. No Self-Incrimination: Cannot be forced to be a witness against oneself.\n\nThese rights CANNOT be suspended even during Emergency."},
+   {h:"Article 21 — Right to Life and Personal Liberty",c:"No person shall be deprived of life or personal liberty except according to procedure established by law.\n\nMost important FR! Expanded to include:\n• Right to Privacy (Puttaswamy 2017)\n• Right to Livelihood (Olga Tellis 1985)\n• Right to Clean Environment\n• Right to Health\n• Right to Dignity\n• Right to Speedy Trial"},
+   {h:"Article 22 — Protection Against Arrest",c:"For ordinary arrest:\n1. Right to be informed of grounds of arrest\n2. Right to consult a lawyer of one's choice\n3. Must be presented before magistrate within 24 hours\n\nFor Preventive Detention:\n• Cannot be detained beyond 3 months without Advisory Board approval\n• Must be informed of grounds of detention"},
+ ],
+ history:"During British colonial rule, Indians had no freedom. The Rowlatt Act (1919) allowed imprisonment without trial. The Constitution makers ensured these abuses could never happen again.",
+ timeline:[{y:"1919",e:"Rowlatt Act — British could imprison Indians without trial"},{y:"1950",e:"Articles 19-22 came into force"},{y:"1978",e:"Maneka Gandhi case — Article 21 expanded"},{y:"2017",e:"Puttaswamy case — Right to Privacy declared fundamental"}],
+ examples:["📰 Media Example: Journalists can freely criticize the government under Article 19(1)(a).","✈️ Travel Example: Any Indian can move from Kerala to Kashmir — Article 19(1)(d) and (e).","👮 Arrest Example: Police must tell you why they're arresting you and present you to a magistrate within 24 hours.","💻 Internet Example: Shreya Singhal v. Union of India (2015) — SC struck down Section 66A of IT Act."],
+ articles:[{a:"Article 19",m:"Six fundamental freedoms — speech, assembly, association, movement, residence, profession"},{a:"Article 20",m:"Protection against ex-post facto, double jeopardy, self-incrimination — cannot be suspended"},{a:"Article 21",m:"Right to life and personal liberty — most expansive FR"},{a:"Article 22",m:"Protection against arbitrary arrest — 24-hour magistrate rule"}],
+ keyPoints:["Articles 19-22 = Right to Freedom","Article 19: 6 freedoms (speech, assembly, association, movement, residence, profession)","Article 20: Cannot be suspended in Emergency — Ex-post facto, Double Jeopardy, Self-incrimination","Article 21: Most important FR, 20+ implied rights","Article 22: Arrested person's rights — 24-hour magistrate rule","Preventive detention: max 3 months without Advisory Board"],
+ examAnswer:"Right to Freedom is enshrined in Articles 19 to 22.\n\n1. Article 19: Six freedoms — speech, assembly, association, movement, residence, profession. Subject to reasonable restrictions.\n2. Article 20: No ex-post facto laws, no double jeopardy, no self-incrimination. Cannot be suspended during Emergency.\n3. Article 21: Right to life and personal liberty. Includes privacy, livelihood, clean environment, dignity, speedy trial.\n4. Article 22: Rights of arrested persons — informed of grounds, legal counsel, magistrate within 24 hours. Preventive detention max 3 months without Advisory Board.",
+ keywords:["Article 19","Article 20","Article 21","Article 22","Freedom of Speech","Double Jeopardy","Self-Incrimination","Preventive Detention","Ex-Post Facto"],
+ faqs:[{q:"How many freedoms does Article 19 guarantee?",a:"6 (originally 7 — Right to Property removed in 1978)"},{q:"Can Article 19 be suspended during Emergency?",a:"Yes. But Article 20 and 21 cannot be suspended."},{q:"What is Double Jeopardy?",a:"Cannot be tried or punished more than once for the same offence (Article 20)."}],
+ revision:"• Art 19: 6 freedoms • Art 20: 3 protections (Ex-post facto, Double Jeopardy, Self-incrimination) — NOT suspendable • Art 21: Life+Liberty — 20+ implied rights • Art 22: 24-hour magistrate rule",
+ memory:"🕊️ Article 19 = SAMRAP\nSpeech, Assembly, Movement, Residence, Association, Profession\n\nArticle 20 = EDS\nEx-Post Facto, Double Jeopardy, Self-Incrimination\n= 'Every Defendant Stays safe!'",
+ mcqs:[
+   {q:"Article 19 guarantees how many freedoms?",o:["5","6","7","8"],a:1,e:"Article 19 guarantees 6 freedoms. Originally 7 — Right to Property removed by 44th Amendment 1978.",d:"Medium"},
+   {q:"Which rights CANNOT be suspended even during National Emergency?",o:["Articles 19 and 20","Articles 20 and 21","Articles 21 and 22","Articles 19 and 21"],a:1,e:"Articles 20 and 21 cannot be suspended even during National Emergency.",d:"Hard"},
+   {q:"Right to Privacy was declared fundamental in:",o:["Maneka Gandhi 1978","Kesavananda Bharati 1973","Puttaswamy case 2017","Shreya Singhal 2015"],a:2,e:"K.S. Puttaswamy v. Union of India (2017) — Right to Privacy declared fundamental under Article 21.",d:"Hard"},
+   {q:"Within how many hours must an arrested person be presented before a magistrate?",o:["12 hours","24 hours","48 hours","72 hours"],a:1,e:"Article 22 — must be produced before nearest magistrate within 24 hours.",d:"Easy"},
+   {q:"Freedom of Speech and Expression is guaranteed under:",o:["Article 19(1)(a)","Article 19(1)(b)","Article 21","Article 14"],a:0,e:"Freedom of Speech and Expression is under Article 19(1)(a).",d:"Easy"},
+   {q:"Which amendment removed Right to Property from FRs?",o:["42nd Amendment","44th Amendment","46th Amendment","52nd Amendment"],a:1,e:"The 44th Constitutional Amendment (1978) removed Right to Property from Fundamental Rights.",d:"Hard"},
+   {q:"Preventive detention under Article 22 can be for maximum:",o:["1 month","3 months","6 months","1 year"],a:1,e:"Under Article 22, preventive detention cannot exceed 3 months without Advisory Board approval.",d:"Medium"},
+   {q:"Right to Livelihood is implied under:",o:["Article 19","Article 20","Article 21","Article 22"],a:2,e:"In Olga Tellis case (1985), SC held right to livelihood is part of Article 21.",d:"Medium"},
+ ]
+},
+{id:7,title:"Right Against Exploitation",icon:"🚫",priority:"MEDIUM",articles:"Articles 23–24",
+ overview:"Right Against Exploitation (Articles 23-24) prohibits human trafficking, forced labor, and child labor in hazardous occupations.",
+ detailed:[
+   {h:"Article 23 — Prohibition of Forced Labour",c:"Traffic in human beings, begar (forced labor without payment), and similar forced labor are prohibited. Violation is a criminal offence.\n\nException: State can impose compulsory service for public purposes (military service, disaster response).\n\nLaws: Immoral Traffic (Prevention) Act 1956; Bonded Labour System (Abolition) Act 1976."},
+   {h:"Article 24 — Prohibition of Child Labour",c:"No child below 14 years shall be employed in any factory, mine, or hazardous employment.\n\nChild Labour (Prohibition and Regulation) Amendment Act, 2016:\n• Children below 14 cannot work anywhere\n• Children 14-18 cannot work in hazardous occupations\n\nException: Family businesses in non-hazardous activities (after school hours) — narrow exception."},
+ ],
+ history:"Bonded labor, child labor, and human trafficking were widespread in colonial India. Feudal landlords used begar against low-caste people. Millions of children worked in mines and brick kilns. The Constitution sought to end these practices.",
+ timeline:[{y:"Pre-1950",e:"Widespread begar, bonded labor, and child labor in India"},{y:"1950",e:"Articles 23-24 came into force"},{y:"1956",e:"Immoral Traffic (Prevention) Act"},{y:"1976",e:"Bonded Labour System (Abolition) Act"},{y:"1986",e:"Child Labour (Prohibition and Regulation) Act"},{y:"2016",e:"Child Labour Amendment Act — no child below 14 can work anywhere"}],
+ examples:["🧱 Brick Kiln Example: Employing children in brick kilns violates Articles 23 and 24.","🌾 Agricultural Example: Bonded labor (making debt slaves work fields) prohibited under Article 23.","⛏️ Mine Example: A child working in a coal mine violates Article 24."],
+ articles:[{a:"Article 23",m:"Prohibits human trafficking, begar, and forced labor. Violation is a criminal offence."},{a:"Article 24",m:"No child below 14 in factories, mines, or hazardous employment."}],
+ keyPoints:["Articles 23-24 = Right Against Exploitation","Article 23: Bans human trafficking + forced labor (begar)","Article 23: State CAN impose compulsory service for public purposes","Article 24: No child below 14 in hazardous occupations","Bonded Labour Abolition Act, 1976","Child Labour Amendment Act, 2016","Applies to state AND private parties"],
+ examAnswer:"Right Against Exploitation is under Articles 23 and 24.\n\n1. Article 23: Prohibits human trafficking, begar (forced labor without pay), and similar forced labor. Violation is criminal. Exception: State can impose compulsory service for public purposes.\n\n2. Article 24: No child below 14 in factories, mines, or hazardous occupations. Child Labour Amendment Act, 2016 extended this protection.\n\nImportance: Protects most vulnerable sections — women, children, and economically weak — from exploitation.",
+ keywords:["Article 23","Article 24","Begar","Human Trafficking","Forced Labor","Child Labor","Hazardous Employment","Bonded Labour"],
+ faqs:[{q:"What is begar?",a:"Making someone work without paying wages — forced labor without compensation. Prohibited by Article 23."},{q:"Can the State impose forced service?",a:"Yes, Article 23 allows compulsory service for public purposes like military service."},{q:"Are Articles 23 and 24 available to all persons?",a:"Yes — both citizens and non-citizens. Article 23 says 'no person'."}],
+ revision:"• Art 23: No trafficking + No begar • Exception: State can impose compulsory service • Art 24: No child below 14 in hazardous work • Bonded Labour Act 1976 • Child Labour Amendment Act 2016",
+ memory:"🚫 23 = 'Trafficking and Begar banned'\n24 = 'Too Young for work'\n→ Children below 14 = protected!",
+ mcqs:[
+   {q:"Which article prohibits human trafficking and forced labor?",o:["Article 22","Article 23","Article 24","Article 25"],a:1,e:"Article 23 prohibits trafficking, begar (forced labor), and similar forms of forced labor.",d:"Easy"},
+   {q:"Article 24 prohibits employment of children below age:",o:["12 years","14 years","16 years","18 years"],a:1,e:"Article 24 prohibits employment of children below 14 years in factories, mines, or hazardous employment.",d:"Easy"},
+   {q:"Begar means:",o:["Child labor in factories","Forced labor without wages","Religious forced service","Military conscription"],a:1,e:"Begar means making a person work without any payment.",d:"Medium"},
+   {q:"Under Article 23, which is permitted?",o:["Private companies forcing workers","Begar by landlords","Compulsory military service by the state","Child labor in mines"],a:2,e:"Article 23 allows the State to impose compulsory service for public purposes.",d:"Hard"},
+   {q:"Which act was enacted to enforce Article 23 against bonded labor?",o:["Immoral Traffic Act 1956","Bonded Labour System (Abolition) Act 1976","Child Labour Act 1986","Minimum Wages Act 1948"],a:1,e:"The Bonded Labour System (Abolition) Act, 1976 abolished bonded labor, enforcing Article 23.",d:"Medium"},
+ ]
+},
+{id:8,title:"Fundamental Rights — Overview",icon:"🔏",priority:"HIGH",articles:"Articles 12–35 (Part III)",
+ overview:"Fundamental Rights are the basic rights guaranteed to all citizens and persons in India under Part III of the Constitution (Articles 12-35). They protect individuals from arbitrary actions by the state and are enforceable in courts.",
+ detailed:[
+   {h:"List of 6 Fundamental Rights",c:"1. Right to Equality (Articles 14-18)\n2. Right to Freedom (Articles 19-22)\n3. Right Against Exploitation (Articles 23-24)\n4. Right to Freedom of Religion (Articles 25-28)\n5. Cultural and Educational Rights (Articles 29-30)\n6. Right to Constitutional Remedies (Article 32)\n\nNote: Right to Property was originally the 7th FR but removed by 44th Amendment (1978). Now Article 300A."},
+   {h:"Article 12 — Definition of State",c:"'State' includes:\n• Government of India (Central)\n• Parliament of India\n• Government of each State\n• Legislature of each State\n• All local or other authorities within India\n• Authorities under control of Government of India"},
+   {h:"Article 13 — Laws Inconsistent with FR",c:"Pre-Constitution and post-Constitution laws inconsistent with Fundamental Rights are void. This establishes JUDICIAL REVIEW — courts can strike down unconstitutional laws."},
+   {h:"Article 32 — Heart of the Constitution",c:"Dr. B.R. Ambedkar called Article 32 'the heart and soul of the Constitution'. It guarantees the right to move the Supreme Court for enforcement of FRs. SC can issue 5 types of writs."},
+ ],
+ history:"The idea of fundamental rights was inspired by the US Bill of Rights (1791) and the Universal Declaration of Human Rights (1948).",
+ timeline:[{y:"1791",e:"US Bill of Rights — inspired India's Fundamental Rights"},{y:"1948",e:"Universal Declaration of Human Rights (UN)"},{y:"1950",e:"Fundamental Rights came into force in India"},{y:"1978",e:"44th Amendment — Right to Property removed from FRs"},{y:"2002",e:"86th Amendment — Right to Education added (Article 21A)"}],
+ examples:["🏛️ Court Example: If police illegally detain you, file Habeas Corpus in Supreme Court under Article 32.","📰 Press Example: If government bans a newspaper, it may violate Article 19(1)(a).","🏫 School Example: A private school denying admission to SC students would violate Article 15."],
+ articles:[{a:"Article 12",m:"Definition of 'State' for FR purposes — includes Parliament, state legislatures, local bodies"},{a:"Article 13",m:"Unconstitutional laws are void — basis of Judicial Review"},{a:"Article 32",m:"'Heart and Soul' of Constitution (Ambedkar) — SC can issue 5 writs"}],
+ keyPoints:["6 Fundamental Rights (originally 7 — Property removed 1978)","Part III, Articles 12-35","Justiciable — enforceable in courts","Not absolute — subject to reasonable restrictions","Article 12 defines 'State' for FR purposes","Article 13 — unconstitutional laws void (Judicial Review)","Articles 20, 21 cannot be suspended during Emergency","Article 32 = 'Heart and Soul' (Ambedkar)"],
+ examAnswer:"Fundamental Rights are in Part III (Articles 12-35).\n\n6 Fundamental Rights:\n1. Right to Equality (14-18)\n2. Right to Freedom (19-22)\n3. Right Against Exploitation (23-24)\n4. Right to Freedom of Religion (25-28)\n5. Cultural and Educational Rights (29-30)\n6. Right to Constitutional Remedies (32)\n\nKey Features:\n• Justiciable — enforceable in courts.\n• Not absolute — subject to reasonable restrictions.\n• Articles 20 and 21 cannot be suspended even during Emergency.\n• Article 32 is the 'Heart and Soul' of the Constitution.",
+ keywords:["Fundamental Rights","Part III","Article 12","Article 13","Article 32","Justiciable","Heart and Soul","Writ"],
+ faqs:[{q:"How many Fundamental Rights are there?",a:"6 (Right to Property removed by 44th Amendment 1978)"},{q:"Who called Article 32 'Heart and Soul'?",a:"Dr. B.R. Ambedkar"},{q:"Which rights cannot be suspended during Emergency?",a:"Articles 20 and 21"},{q:"Are FRs available against private parties?",a:"Generally no — FRs protect against the 'State'. But Articles 17 and 23 apply to private parties too."}],
+ revision:"• 6 FRs (Part III, Art 12-35) • Art 12: State definition • Art 13: Unconstitutional laws void • Art 32: Heart & Soul (Ambedkar) • Art 20,21: Can't suspend in Emergency • Property right removed 1978",
+ memory:"🔏 EFRAC = Equality, Freedom, Right against exploitation, (religion) Freedom, Arts & Cultural, Constitutional remedies = 6 FRs!\nOr: 'Every Free Rider Always Finds Constitutional Rights'",
+ mcqs:[
+   {q:"Which part contains Fundamental Rights?",o:["Part I","Part II","Part III","Part IV"],a:2,e:"Part III (Articles 12-35) contains Fundamental Rights.",d:"Easy"},
+   {q:"Which article defines 'State' for FR purposes?",o:["Article 12","Article 13","Article 14","Article 32"],a:0,e:"Article 12 defines 'State' for FR purposes.",d:"Medium"},
+   {q:"How many Fundamental Rights are currently in India?",o:["5","6","7","8"],a:1,e:"Currently 6. Originally 7 — Right to Property removed by 44th Amendment 1978.",d:"Easy"},
+   {q:"Dr. B.R. Ambedkar called which article 'heart and soul of the Constitution'?",o:["Article 14","Article 19","Article 21","Article 32"],a:3,e:"Dr. Ambedkar described Article 32 as the 'heart and soul' — without it, all other FRs would be meaningless.",d:"Easy"},
+   {q:"Which article makes laws violating FRs void?",o:["Article 12","Article 13","Article 14","Article 32"],a:1,e:"Article 13 — unconstitutional laws are void — basis of Judicial Review.",d:"Medium"},
+   {q:"FRs are available against:",o:["Private individuals","The State (as defined in Article 12)","Foreign governments","All of the above"],a:1,e:"FRs are primarily available against the 'State' as defined in Article 12.",d:"Medium"},
+   {q:"Right to Property was removed from FRs by which Amendment?",o:["42nd Amendment","44th Amendment","46th Amendment","52nd Amendment"],a:1,e:"44th Constitutional Amendment (1978) removed Right to Property from Fundamental Rights.",d:"Medium"},
+ ]
+},
+{id:9,title:"Cultural and Educational Rights",icon:"📚",priority:"MEDIUM",articles:"Articles 29–30",
+ overview:"Cultural and Educational Rights (Articles 29-30) protect the rights of minorities to preserve their language, script, and culture, and to establish their own educational institutions.",
+ detailed:[
+   {h:"Article 29 — Protection of Minorities",c:"Any section of citizens having a distinct language, script, or culture has the right to conserve it.\n\nKey points:\n• Not just religious minorities — linguistic and cultural minorities included.\n• No citizen shall be denied admission to any state-aided educational institution on grounds of religion, race, caste, or language.\n• Both majorities and minorities can claim Article 29 protection."},
+   {h:"Article 30 — Right to Establish Educational Institutions",c:"All minorities — religious or linguistic — shall have the right to establish and administer educational institutions.\n\nKey points:\n• State shall not discriminate in granting aid to minority-managed institutions.\n• Government cannot take over a minority institution.\n• State CAN regulate to maintain educational standards."},
+ ],
+ history:"India is a land of extraordinary diversity. The Constitution makers wanted to ensure minorities would not be forced to abandon their cultural identity.",
+ timeline:[{y:"1950",e:"Articles 29-30 came into force"},{y:"1974",e:"St. Xavier's College case — SC clarified minority institution rights"},{y:"2002",e:"TMA Pai Foundation case — SC clarified minority institution rights"}],
+ examples:["🕌 Minority Example: Muslims have the right to establish Islamic schools (madrasas) under Article 30.","📖 Language Example: Tamil speaking community has right to preserve Tamil under Article 29.","✝️ Christian Example: Christian missionaries can establish and manage schools under Article 30."],
+ articles:[{a:"Article 29",m:"Right to conserve language, script, or culture. No denial of admission in state-aided institutions."},{a:"Article 30",m:"Only minorities (religious or linguistic) can establish and administer educational institutions."}],
+ keyPoints:["Articles 29-30 = Cultural and Educational Rights","Article 29: Right to preserve language, script, culture (any section)","Article 29(2): No denial of admission in state-aided schools on basis of religion/caste/race/language","Article 30: ONLY minorities (religious or linguistic) can establish institutions","State CAN regulate but CANNOT take over minority institutions"],
+ examAnswer:"Cultural and Educational Rights are under Articles 29 and 30.\n\n1. Article 29: Any section with distinct language, script, or culture has the right to conserve it. No citizen can be denied admission to state-aided institutions on grounds of religion, race, caste, or language.\n\n2. Article 30: All religious and linguistic minorities have the right to establish and administer educational institutions. State cannot discriminate in granting aid.\n\nSignificance: Protects India's cultural diversity and allows minorities to maintain their distinct identity.",
+ keywords:["Article 29","Article 30","Minority Rights","Cultural Rights","Educational Rights","Linguistic Minority","Religious Minority"],
+ faqs:[{q:"Who can claim Article 29?",a:"Any section of citizens — not just minorities. But Article 30 is only for minorities."},{q:"Can the government take over minority institutions?",a:"No. Under Article 30, government cannot take over a minority institution."},{q:"Can majority community claim Article 30?",a:"No. Article 30 is specifically for minorities — religious or linguistic."}],
+ revision:"• Art 29: ANY section can conserve culture/language • Art 29(2): No denial of admission in state-aided institutions • Art 30: ONLY minorities can establish & administer institutions • State can regulate but NOT take over",
+ memory:"📚 29 = Culture Conservation (any group)\n30 = 'Thirty = Three Zero = MINORITY ONLY!'\nRemember: 30 is ONLY for minorities!",
+ mcqs:[
+   {q:"Article 30 provides the right to establish institutions to:",o:["All citizens","Majority communities only","Minority communities only","Foreign nationals"],a:2,e:"Article 30 provides this right ONLY to minorities — religious and linguistic.",d:"Easy"},
+   {q:"Which article prohibits denial of admission to state-aided schools based on religion?",o:["Article 29(1)","Article 29(2)","Article 30(1)","Article 30(2)"],a:1,e:"Article 29(2) — no citizen shall be denied admission in state-aided institutions on grounds of religion, race, caste, or language.",d:"Medium"},
+   {q:"Can the government take over a minority educational institution?",o:["Yes, for public interest","No, Article 30 prevents this","Only with court permission","Yes, after compensation"],a:1,e:"Article 30 protects minority institutions from government takeover.",d:"Medium"},
+   {q:"Article 29 protects interests of:",o:["Only religious minorities","Only linguistic minorities","Any section of citizens with distinct culture/language","Only SC/ST communities"],a:2,e:"Article 29 protects any section of citizens having a distinct language, script, or culture.",d:"Medium"},
+ ]
+},
+{id:10,title:"Right to Constitutional Remedies",icon:"🔨",priority:"HIGH",articles:"Article 32",
+ overview:"Right to Constitutional Remedies (Article 32) is called the 'Heart and Soul of the Constitution' by Dr. B.R. Ambedkar. It allows every person to approach the Supreme Court directly if any Fundamental Right is violated.",
+ detailed:[
+   {h:"5 Types of Writs",c:"1. HABEAS CORPUS ('to have the body'):\nIssued to release a person who has been illegally detained. Most important writ for personal freedom.\n\n2. MANDAMUS ('we command'):\nCommands a public official to perform a duty they are legally obligated to perform.\n\n3. PROHIBITION:\nIssued by a higher court to a lower court — prohibiting it from exceeding its jurisdiction.\n\n4. CERTIORARI ('to be certified'):\nIssued by a higher court to quash the order of a lower court that exceeded jurisdiction.\n\n5. QUO WARRANTO ('by what authority'):\nChallenges the appointment of a person to a public office."},
+   {h:"Article 32 vs Article 226",c:"Article 32: Supreme Court only; only for Fundamental Rights violations.\nArticle 226: High Courts; for Fundamental Rights AND any other legal right (wider scope).\n\nKey: Article 32 is itself a Fundamental Right — it cannot be taken away."},
+ ],
+ history:"During British rule, Indians had no effective remedy against illegal state actions. The Constitution makers wanted these remedies available to all citizens nationwide.",
+ timeline:[{y:"1950",e:"Article 32 came into force — SC empowered to issue writs"},{y:"1976",e:"Article 32 suspended during Emergency (controversial)"},{y:"2017",e:"Puttaswamy — reinforced Article 21 cannot be suspended"}],
+ examples:["🔓 Habeas Corpus: Family can file Habeas Corpus if a person is illegally detained by police.","🏛️ Mandamus: If a government officer refuses to register a birth certificate, Mandamus can compel them.","👤 Quo Warranto: If an unqualified person is appointed to a constitutional office, Quo Warranto can challenge it.","⚖️ Certiorari: If a lower tribunal makes an order beyond its powers, SC can issue Certiorari to quash it."],
+ articles:[{a:"Article 32",m:"Right to move Supreme Court for FR enforcement. SC can issue 5 writs. This itself is a FR."},{a:"Article 226",m:"High Courts can issue writs for FR violations AND other legal rights — wider than Article 32."}],
+ keyPoints:["Article 32 = 'Heart and Soul' (Ambedkar)","Article 32 itself is a Fundamental Right","5 Writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto","Habeas Corpus = most important for personal liberty","Article 226 = High Courts, wider scope than Article 32"],
+ examAnswer:"Right to Constitutional Remedies is under Article 32. Dr. Ambedkar called it 'Heart and Soul of the Constitution.'\n\n5 Writs:\na) Habeas Corpus — release illegally detained person\nb) Mandamus — compel public official to perform duty\nc) Prohibition — stop lower court from exceeding jurisdiction\nd) Certiorari — quash orders of lower courts/tribunals\ne) Quo Warranto — challenge illegal occupation of public office\n\nArticle 226 gives High Courts similar but wider powers.\n\nSignificance: Article 32 makes all other Fundamental Rights enforceable.",
+ keywords:["Article 32","Heart and Soul","Habeas Corpus","Mandamus","Prohibition","Certiorari","Quo Warranto","Writ","Article 226"],
+ faqs:[{q:"Why is Article 32 called 'Heart and Soul'?",a:"Without Article 32, no other Fundamental Right can be enforced in court."},{q:"Difference between Article 32 and 226?",a:"Art 32: SC only, only for FRs. Art 226: HCs, for FRs AND other legal rights (wider scope)."},{q:"Which writ releases illegally detained persons?",a:"Habeas Corpus — 'to have the body'."}],
+ revision:"• Art 32 = Heart & Soul (Ambedkar) • 5 Writs: HC (illegal detention), Mandamus (compel duty), Prohibition (stop lower court), Certiorari (quash order), QW (challenge appointment) • Art 226 = HCs, wider scope • Art 32 is itself a FR",
+ memory:"⚖️ 5 Writs = 'Have Many People Committed Quorum'\n= Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto!\nOr 'HMPCQ' — 'How Many People Can Question?'",
+ mcqs:[
+   {q:"Which writ is issued to release a person from illegal detention?",o:["Mandamus","Prohibition","Habeas Corpus","Certiorari"],a:2,e:"Habeas Corpus ('to have the body') — releases illegally detained persons.",d:"Easy"},
+   {q:"Which article allows High Courts to issue writs?",o:["Article 32","Article 226","Article 143","Article 131"],a:1,e:"Article 226 empowers High Courts to issue writs — for FRs AND other legal rights.",d:"Medium"},
+   {q:"Quo Warranto writ is used to:",o:["Release detained persons","Compel officials to perform duty","Challenge illegal holding of public office","Quash lower court orders"],a:2,e:"Quo Warranto ('by what authority') challenges a person's right to hold a public office.",d:"Medium"},
+   {q:"Mandamus writ commands:",o:["Release of prisoner","A public official to perform a legal duty","Higher court to review a case","Challenge a public appointment"],a:1,e:"Mandamus ('we command') compels a public official to perform a legally obligated duty.",d:"Easy"},
+   {q:"Article 32 described as 'heart and soul' by:",o:["Jawaharlal Nehru","Mahatma Gandhi","Dr. B.R. Ambedkar","Dr. Rajendra Prasad"],a:2,e:"Dr. B.R. Ambedkar called Article 32 the 'heart and soul of the Constitution'.",d:"Easy"},
+   {q:"Which of the following is NOT a writ?",o:["Habeas Corpus","Mandamus","Subpoena","Certiorari"],a:2,e:"Subpoena is NOT one of the 5 constitutional writs.",d:"Hard"},
+   {q:"Prohibition writ is directed to:",o:["A public official","Lower courts to stop exceeding jurisdiction","Supreme Court","The President"],a:1,e:"Prohibition is issued by a higher court to a lower court to stop it from exceeding its jurisdiction.",d:"Medium"},
+   {q:"Article 32 is itself a:",o:["Constitutional provision only","Directive Principle","Fundamental Right","Fundamental Duty"],a:2,e:"Article 32 is itself a Fundamental Right — it cannot be taken away by ordinary legislation.",d:"Medium"},
+ ]
+},
+{id:11,title:"Rights of the Accused",icon:"👨‍⚖️",priority:"MEDIUM",articles:"Articles 20, 22",
+ overview:"Articles 20 and 22 ensure that even accused persons have rights and cannot be punished unfairly. The Constitution introduces humane treatment for the accused.",
+ detailed:[
+   {h:"Article 20 — Three Protections",c:"1. No Ex-Post Facto Law (Article 20(1)):\n• Cannot be convicted for an act not an offence when committed.\n• Cannot be given greater penalty than what existed when offence was committed.\n\n2. No Double Jeopardy (Article 20(2)):\n• No person shall be prosecuted/punished for same offence more than once.\n• Latin maxim: 'nemo debet bis puniri'\n\n3. No Self-Incrimination (Article 20(3)):\n• Cannot be forced to be a witness against oneself.\n• Police cannot force an accused to confess.\n\nThese CANNOT be suspended even during Emergency."},
+   {h:"Article 22 — Protection Against Arrest",c:"Rights of arrested persons:\n1. Right to be informed of grounds of arrest\n2. Right to consult and defend by a legal practitioner\n3. Must be produced before magistrate within 24 hours\n4. Cannot be detained beyond 24 hours without magistrate's authority\n\nPreventive Detention:\n1. Cannot be detained beyond 3 months unless Advisory Board approves\n2. Must communicate grounds of detention\n3. Right to make a representation against detention"},
+ ],
+ history:"During British rule, accused Indians had no rights. Police could beat confessions out of people. The Rowlatt Act (1919) allowed imprisonment without trial. The Constitution introduced humane treatment for the accused.",
+ timeline:[{y:"1919",e:"Rowlatt Act — imprisonment without trial (Colonial abuse)"},{y:"1950",e:"Articles 20 and 22 came into force"},{y:"2017",e:"Puttaswamy — right to life always protected"}],
+ examples:["⚖️ Ex-Post Facto: A 2024 law cannot punish for pollution done in 2020 when it was legal.","🔄 Double Jeopardy: If acquitted in a murder trial, cannot be tried again for same murder.","🤐 Self-Incrimination: During interrogation, you cannot be legally forced to confess.","👮 Arrest: Police MUST tell you why they're arresting you (Article 22(1))."],
+ articles:[{a:"Article 20(1)",m:"No ex-post facto law — cannot be punished for past acts that weren't crimes then"},{a:"Article 20(2)",m:"No double jeopardy — cannot be tried twice for same offence"},{a:"Article 20(3)",m:"No self-incrimination — cannot be forced to testify against oneself"},{a:"Article 22",m:"Rights of arrested: grounds + lawyer + 24-hour magistrate"}],
+ keyPoints:["Article 20: 3 protections — Ex-post facto, Double Jeopardy, Self-Incrimination","Article 20 CANNOT be suspended during Emergency","Article 22: Rights of arrested — grounds + lawyer + 24-hour magistrate rule","Preventive detention: max 3 months without Advisory Board","Article 22 does NOT apply to enemy aliens"],
+ examAnswer:"The Constitution provides special protections to accused persons:\n\n1. Article 20 — Three Protections:\na) No Ex-Post Facto Law\nb) No Double Jeopardy\nc) No Self-Incrimination\n(Cannot be suspended even during Emergency)\n\n2. Article 22 — Protection Against Arrest:\na) Right to be informed of grounds of arrest\nb) Right to legal counsel\nc) Must be produced before magistrate within 24 hours\nd) Preventive detention: max 3 months without Advisory Board approval\n\nThese rights reflect the principle that an accused is innocent until proven guilty.",
+ keywords:["Article 20","Article 22","Ex-Post Facto","Double Jeopardy","Self-Incrimination","24-Hour Rule","Preventive Detention","Advisory Board"],
+ faqs:[{q:"What is ex-post facto law?",a:"A law that criminalizes an act after it was committed. Article 20(1) prohibits retrospective criminal laws."},{q:"Does Article 22 apply to preventive detention?",a:"Partially. Different rules apply — 24-hour magistrate rule doesn't apply for preventive detention."},{q:"Who is not entitled to Article 22 protection?",a:"Enemy aliens and persons detained under certain preventive detention laws."}],
+ revision:"• Art 20: Ex-post facto (no), Double jeopardy (no), Self-incrimination (no) — CANNOT be suspended • Art 22: Grounds + Lawyer + 24-hour Magistrate • Preventive detention: Max 3 months without Advisory Board",
+ memory:"👨‍⚖️ EDS for Article 20\n= Ex-post facto, Double jeopardy, Self-incrimination\n= 'Every Defendant Stays safe!'\n\nArticle 22 = 'GLP-24'\n= Grounds, Lawyer, Produce within 24 hours!",
+ mcqs:[
+   {q:"No person can be tried twice for same offence — this is:",o:["Ex-Post Facto protection","Double Jeopardy protection","Self-Incrimination protection","Right to Silence"],a:1,e:"Double Jeopardy under Article 20(2) — cannot be prosecuted/punished twice for same offence.",d:"Easy"},
+   {q:"Which articles cannot be suspended even during National Emergency?",o:["Articles 19 and 20","Articles 20 and 21","Articles 21 and 22","Articles 14 and 19"],a:1,e:"Articles 20 and 21 cannot be suspended even during National Emergency.",d:"Hard"},
+   {q:"An arrested person must be produced before a magistrate within:",o:["12 hours","24 hours","48 hours","72 hours"],a:1,e:"Article 22(2) — must be produced within 24 hours (excluding travel time).",d:"Easy"},
+   {q:"No Self-Incrimination under Article 20(3) means:",o:["You cannot be arrested","You cannot be tried","You cannot be forced to testify against yourself","You cannot be punished twice"],a:2,e:"Article 20(3) — no person accused of an offence can be compelled to be a witness against himself.",d:"Medium"},
+   {q:"Ex-Post Facto law is prohibited because:",o:["It is too expensive","People cannot be punished for acts that were legal when done","It takes too long","Courts don't have time"],a:1,e:"Ex-post facto law is prohibited because people cannot be expected to know that future laws will criminalize their past acts.",d:"Medium"},
+ ]
+},
+{id:12,title:"Directive Principles of State Policy",icon:"🧭",priority:"HIGH",articles:"Articles 36–51 (Part IV)",
+ overview:"DPSPs are guidelines in Part IV (Articles 36-51) that direct the government to create a welfare state. Unlike Fundamental Rights, they are NOT enforceable in courts, but are 'fundamental in governance.'",
+ detailed:[
+   {h:"What are DPSPs?",c:"Instructions to the government on how to govern the country. Tell the State what it should do to create a just, equal, and fair society. Not enforceable in court — a citizen cannot sue the government for not implementing a DPSP. But they are important for legislation and policy-making."},
+   {h:"Classification — Socialistic Principles",c:"• Article 38: State to promote welfare of people\n• Article 39: Equal pay for equal work; adequate means of livelihood\n• Article 39A: Free legal aid\n• Article 41: Right to work, education, public assistance\n• Article 42: Just working conditions, maternity relief\n• Article 43: Living wage for workers"},
+   {h:"Classification — Gandhian Principles",c:"• Article 40: Organize village panchayats\n• Article 43: Promote cottage industries\n• Article 46: Promote educational/economic interests of SC/ST\n• Article 47: Prohibition of intoxicating drinks and drugs\n• Article 48A: Protection of environment"},
+   {h:"Classification — Liberal-Intellectual Principles",c:"• Article 44: Uniform Civil Code\n• Article 49: Protection of monuments\n• Article 50: Separation of judiciary from executive\n• Article 51: International peace and security"},
+ ],
+ history:"After independence, India faced massive poverty, inequality, and social problems. DPSPs were included to guide the government in creating economic equality and social justice.",
+ timeline:[{y:"1937",e:"Irish Constitution — source of DPSP idea"},{y:"1950",e:"DPSPs came into force"},{y:"1980",e:"Minerva Mills — balance between FR and DPSP"},{y:"1992",e:"73rd Amendment — Panchayati Raj (implementing Article 40)"},{y:"2002",e:"86th Amendment — Art 21A (from DPSP Art 45 to FR)"}],
+ examples:["💼 MGNREGA: Implements Article 41 (right to work).","🍱 Midday Meal Scheme: Implements Articles 39 and 45.","⚖️ NALSA: Implements Article 39A (free legal aid).","🏥 Ayushman Bharat: Implements Articles 41, 47.","🌳 Forest Conservation Act: Implements Article 48A."],
+ articles:[{a:"Article 38",m:"State to promote welfare; reduce inequality"},{a:"Article 39A",m:"Free legal aid and equal justice"},{a:"Article 40",m:"Organize Gram Panchayats — Gandhian principle"},{a:"Article 44",m:"Uniform Civil Code — one law for all Indians"},{a:"Article 48A",m:"Protect environment, forests, wildlife"},{a:"Article 51",m:"Promote international peace and security"}],
+ keyPoints:["DPSPs = Part IV, Articles 36-51","Borrowed from Irish Constitution","Non-justiciable (not enforceable in court)","Fundamental in GOVERNANCE","3 categories: Socialistic, Gandhian, Liberal-Intellectual","Many DPSPs implemented as laws (MGNREGA, etc.)","Article 44 (Uniform Civil Code) — most debated DPSP"],
+ examAnswer:"DPSPs are in Part IV (Articles 36-51), borrowed from the Irish Constitution. Non-justiciable but 'fundamental in governance.'\n\nClassification:\n1. Socialistic (38-43A): Welfare state, equal wages, legal aid, right to work.\n2. Gandhian (40-48A): Village panchayats, cottage industries, prohibition.\n3. Liberal-Intellectual (44-51): Uniform Civil Code, separation of judiciary, international peace.\n\nDifference from FRs: FRs are justiciable; DPSPs are not.\n\nSignificance: DPSPs guide major legislation — MGNREGA, Midday Meal, NALSA.",
+ keywords:["DPSP","Part IV","Non-justiciable","Article 36-51","Socialistic","Gandhian","Welfare State","Article 44","Uniform Civil Code","Irish Constitution"],
+ faqs:[{q:"Why are DPSPs non-justiciable?",a:"Implementing them requires resources and political will — courts cannot order the government to spend money."},{q:"Can DPSPs override FRs?",a:"No. Minerva Mills (1980) — FRs and DPSPs must be harmoniously balanced."},{q:"Most controversial DPSP?",a:"Article 44 — Uniform Civil Code — one common law for all Indians, not yet implemented."}],
+ revision:"• DPSPs = Part IV (Art 36-51) • Non-justiciable • Borrowed from Ireland • 3 types: Socialist, Gandhian, Liberal • Art 38=welfare, 39A=legal aid, 40=panchayat, 44=UCC, 48A=environment, 51=peace",
+ memory:"🧭 'DPSPs = Directions, not Demands'\nThey DIRECT the govt, unlike FRs that DEMAND rights!\n\n3 types: SGL = Socialist, Gandhian, Liberal\n= 'Some Great Leaders'",
+ mcqs:[
+   {q:"DPSPs are contained in which Part?",o:["Part III","Part IV","Part IVA","Part V"],a:1,e:"DPSPs are in Part IV (Articles 36-51). Part III has FRs. Part IVA has Fundamental Duties.",d:"Easy"},
+   {q:"DPSPs were borrowed from the Constitution of:",o:["USA","UK","Ireland","Canada"],a:2,e:"DPSP concept borrowed from the Irish Constitution (1937).",d:"Medium"},
+   {q:"Which article of DPSP relates to Uniform Civil Code?",o:["Article 39","Article 40","Article 44","Article 51"],a:2,e:"Article 44 directs the State to secure a Uniform Civil Code.",d:"Medium"},
+   {q:"Which DPSP was implemented through the 73rd Constitutional Amendment?",o:["Article 39A","Article 40","Article 44","Article 48A"],a:1,e:"Article 40 (village panchayats) — 73rd Amendment (1992) gave constitutional status to Panchayati Raj.",d:"Hard"},
+   {q:"MGNREGA implements which Directive Principle?",o:["Article 38","Article 39","Article 41","Article 43"],a:2,e:"MGNREGA implements Article 41 — right to work.",d:"Hard"},
+   {q:"Which of the following is a Gandhian Directive Principle?",o:["Article 44 (UCC)","Article 40 (Village Panchayats)","Article 39A (Free Legal Aid)","Article 51 (International Peace)"],a:1,e:"Article 40 (organizing village panchayats) is a Gandhian Directive Principle.",d:"Medium"},
+   {q:"DPSPs are 'fundamental in governance' means:",o:["Courts can enforce them","Parliament must follow them strictly","They guide policy and legislation","They override Fundamental Rights"],a:2,e:"DPSPs are 'fundamental in governance' — they guide the government in making laws and policies.",d:"Medium"},
+   {q:"Article 39A directs the state to provide:",o:["Right to property","Free and compulsory education","Equal pay for equal work","Free legal aid"],a:3,e:"Article 39A directs the State to ensure equal justice and free legal aid to economically weaker sections.",d:"Medium"},
+ ]
+},
+{id:13,title:"Fundamental Duties",icon:"🤝",priority:"MEDIUM",articles:"Article 51A (Part IVA)",
+ overview:"Fundamental Duties are the responsibilities of every Indian citizen. Added by the 42nd Amendment (1976) in Part IVA under Article 51A. There are 11 duties. They are NOT enforceable in court — they are moral obligations.",
+ detailed:[
+   {h:"How Fundamental Duties Were Added",c:"Added by the 42nd Constitutional Amendment Act, 1976, during the Emergency period, on the recommendation of the Swaran Singh Committee. An 11th duty was added by the 86th Amendment Act, 2002."},
+   {h:"The 11 Fundamental Duties",c:"Every citizen of India must:\n1. Abide by the Constitution, respect national flag and anthem.\n2. Cherish ideals of the freedom struggle.\n3. Uphold sovereignty, unity, and integrity of India.\n4. Defend the country — national service when called upon.\n5. Promote harmony and brotherhood; renounce derogatory practices against women.\n6. Value and preserve composite culture heritage.\n7. Protect natural environment (forests, rivers, wildlife).\n8. Develop scientific temper, humanism, spirit of inquiry.\n9. Safeguard public property; abjure violence.\n10. Strive for excellence in individual and collective activity.\n11. Provide opportunities for education to children aged 6-14 (86th Amendment, 2002)."},
+   {h:"Features",c:"1. Non-justiciable: Not enforceable in courts.\n2. Only for citizens: Applies to Indian citizens, not foreigners.\n3. Moral obligations: Create moral responsibility, not legal.\n4. Part IVA: Added after Part IV as a separate chapter.\n5. Inspired by constitutions of Russia/China."},
+ ],
+ history:"During the 1970s Emergency period, the government added Fundamental Duties to balance Fundamental Rights. The idea was that with rights come responsibilities.",
+ timeline:[{y:"1976",e:"42nd Amendment — 10 Fundamental Duties added (Art 51A, Part IVA)"},{y:"1976",e:"Swaran Singh Committee recommendation implemented"},{y:"2002",e:"86th Amendment — 11th Fundamental Duty added (education for children)"}],
+ examples:["🏫 Duty 11: Parents must ensure children aged 6-14 get education.","🌳 Duty 7: Participating in tree plantation drives.","🎤 Duty 1: Standing for the national anthem in a cinema hall.","🏥 Duty 9: Not destroying public hospital furniture during protests."],
+ articles:[{a:"Article 51A",m:"Lists all 11 Fundamental Duties of Indian citizens"},{a:"Part IVA",m:"Added by 42nd Amendment — contains Fundamental Duties"}],
+ keyPoints:["Fundamental Duties in Article 51A, Part IVA","Added by 42nd Amendment 1976","Recommended by Swaran Singh Committee","11 duties (10 in 1976 + 1 in 2002 by 86th Amendment)","Non-justiciable — not enforceable in court","Apply ONLY to citizens (not foreigners)","Inspired by constitutions of USSR/Russia"],
+ examAnswer:"Fundamental Duties are in Article 51A, Part IVA, added by the 42nd Constitutional Amendment Act, 1976, on the recommendation of the Swaran Singh Committee.\n\n11 Fundamental Duties:\n1. Respect Constitution, flag, anthem\n2. Freedom struggle ideals\n3. Uphold sovereignty and integrity\n4. Defend the country\n5. Promote harmony and brotherhood\n6. Preserve composite culture\n7. Protect natural environment\n8. Develop scientific temper\n9. Safeguard public property\n10. Strive for excellence\n11. Provide education to children 6-14 (86th Amendment 2002)\n\nFeatures: Non-justiciable, apply only to citizens, represent moral obligations.",
+ keywords:["Article 51A","Part IVA","42nd Amendment","Swaran Singh Committee","Fundamental Duties","Non-justiciable","Moral Obligation","86th Amendment","11 Duties"],
+ faqs:[{q:"When were Fundamental Duties added?",a:"1976 (42nd Amendment) — 10 duties. 2002 (86th Amendment) — 11th duty."},{q:"Are Fundamental Duties enforceable?",a:"No. They are non-justiciable — moral obligations, not legal."},{q:"Who recommended Fundamental Duties?",a:"Swaran Singh Committee"},{q:"Do Fundamental Duties apply to foreigners?",a:"No. Only Indian citizens."}],
+ revision:"• Article 51A, Part IVA • 42nd Amendment 1976 • Swaran Singh Committee • 11 duties (10+1) • Non-justiciable • Citizens only • 11th duty: Education for children 6-14 (86th Amendment 2002)",
+ memory:"🤝 42nd = Duties Added | 86th = Education Duty Added\nSwaran Singh = Who recommended\n\nRemember: Rights and Duties go TOGETHER!\nRight to Education (FR) ↔ Duty to Educate Children (FD)",
+ mcqs:[
+   {q:"Fundamental Duties were added by:",o:["44th Amendment","42nd Amendment","52nd Amendment","86th Amendment"],a:1,e:"42nd Constitutional Amendment Act, 1976 added Fundamental Duties.",d:"Easy"},
+   {q:"How many Fundamental Duties are there currently?",o:["9","10","11","12"],a:2,e:"11 Duties. Originally 10 in 1976; 11th added by 86th Amendment in 2002.",d:"Easy"},
+   {q:"Fundamental Duties were recommended by:",o:["Mandal Commission","Swaran Singh Committee","Balwant Rai Mehta Committee","Sarkaria Commission"],a:1,e:"The Swaran Singh Committee recommended adding Fundamental Duties.",d:"Medium"},
+   {q:"Which article contains Fundamental Duties?",o:["Article 51","Article 51A","Article 52","Article 368"],a:1,e:"Article 51A under Part IVA lists all 11 Fundamental Duties.",d:"Easy"},
+   {q:"Are Fundamental Duties enforceable in courts?",o:["Yes, always","No, they are non-justiciable","Only during Emergency","Only for government employees"],a:1,e:"Fundamental Duties are non-justiciable — moral obligations, not legally enforceable directly.",d:"Medium"},
+   {q:"The 11th Fundamental Duty (education for children) was added by:",o:["42nd Amendment 1976","44th Amendment 1978","86th Amendment 2002","93rd Amendment 2005"],a:2,e:"86th Constitutional Amendment Act, 2002 added the 11th duty.",d:"Medium"},
+   {q:"Fundamental Duties apply to:",o:["All persons in India","Only Indian citizens","Only government servants","Only adults"],a:1,e:"Fundamental Duties apply only to Indian citizens, not to foreigners.",d:"Easy"},
+ ]
+},
+{id:14,title:"FRs vs Directive Principles",icon:"🔄",priority:"HIGH",articles:"Part III vs Part IV",
+ overview:"Fundamental Rights (Part III) and Directive Principles (Part IV) are both essential. FRs protect individuals from state action while DPSPs guide the state toward a welfare society. They are complementary.",
+ detailed:[
+   {h:"Key Differences",c:"FUNDAMENTAL RIGHTS:\n• Location: Part III (Articles 12-35)\n• Justiciable (enforceable in courts)\n• Negative — restrict state from doing something\n• Focus: Individual rights\n• Borrowed from US Constitution\n\nDIRECTIVE PRINCIPLES:\n• Location: Part IV (Articles 36-51)\n• Non-justiciable\n• Positive — direct state to do something\n• Focus: Social welfare\n• Borrowed from Irish Constitution"},
+   {h:"Historical Conflict and Resolution",c:"Key Cases:\n1. Champakam Dorairajan case (1951): SC held FRs prevail over DPSPs.\n2. Golak Nath case (1967): SC held Parliament cannot amend FRs.\n3. Kesavananda Bharati case (1973): Parliament CAN amend FRs but CANNOT destroy Basic Structure.\n4. Minerva Mills case (1980): FRs and DPSPs are complementary — balance is part of Basic Structure."},
+   {h:"Complementary Relationship",c:"Today, FRs and DPSPs are COMPLEMENTARY:\n• DPSPs give social and economic substance to FRs.\n• FRs give legal protection to the goals of DPSPs.\n• Together they create a 'Welfare State with Rule of Law.'"},
+ ],
+ history:"The conflict arose soon after 1950. Parliament wanted to implement land reforms (DPSP) but courts struck them down as violating Right to Property (FR). This led to multiple Constitutional Amendments and important Supreme Court cases.",
+ timeline:[{y:"1951",e:"1st Amendment — 9th Schedule added to protect land reform laws"},{y:"1951",e:"Champakam — SC: FRs prevail over DPSPs"},{y:"1967",e:"Golak Nath — Parliament cannot amend FRs"},{y:"1973",e:"Kesavananda Bharati — Basic Structure doctrine"},{y:"1980",e:"Minerva Mills — FRs + DPSPs complementary, both part of Basic Structure"}],
+ examples:["🏠 Property vs Land Reform: Right to Property (former FR) conflicted with land reform DPSPs.","📚 Education Example: Right to Education (DPSP Art 45) became a FR (Art 21A) — DPSP upgraded.","⚖️ Legal Aid Example: DPSP Article 39A strengthens FR Article 21 (right to life includes fair trial)."],
+ articles:[{a:"Article 12-35 (Part III)",m:"Fundamental Rights — justiciable, protect individuals"},{a:"Article 36-51 (Part IV)",m:"DPSPs — non-justiciable, guide state toward welfare"},{a:"Article 37",m:"DPSPs are fundamental in governance but non-justiciable"}],
+ keyPoints:["FRs = Justiciable | DPSPs = Non-justiciable","FRs = Negative (limit state) | DPSPs = Positive (guide state)","Champakam (1951): FRs prevail over DPSPs","Kesavananda (1973): Parliament cannot destroy Basic Structure","Minerva Mills (1980): FRs + DPSPs complementary, balance = Basic Structure","Today: Harmonious construction — both must coexist"],
+ examAnswer:"FRs and DPSPs are both essential parts of the Indian Constitution.\n\nKey Differences:\n1. Enforceability: FRs are justiciable; DPSPs are not.\n2. Nature: FRs are negative rights; DPSPs are positive.\n3. Focus: FRs protect individuals; DPSPs promote social welfare.\n\nRelationship: They are complementary — FRs provide legal protection while DPSPs provide social and economic substance.\n\nKey Judicial Decisions:\n• Champakam (1951): FRs prevail over DPSPs.\n• Kesavananda (1973): Parliament cannot destroy Basic Structure.\n• Minerva Mills (1980): Balance between FRs and DPSPs is part of Basic Structure.\n\nConclusion: Together they create a 'Welfare State with Rule of Law.'",
+ keywords:["Fundamental Rights","DPSP","Justiciable","Basic Structure","Kesavananda Bharati","Minerva Mills","Champakam","Complementary","Welfare State"],
+ faqs:[{q:"Which prevails — FR or DPSP?",a:"Courts cannot enforce DPSPs. If a law implementing DPSP violates FRs, it may be struck down. Post-Minerva Mills, both must be harmoniously balanced."},{q:"Has any DPSP become a FR?",a:"Yes! Article 45 (free education) became Article 21A through 86th Amendment 2002."}],
+ revision:"• FRs (Part III) vs DPSPs (Part IV) • FRs=Justiciable, Negative, Individual • DPSPs=Non-justiciable, Positive, Society • Champakam 1951, Golak Nath 1967, Kesavananda 1973, Minerva Mills 1980 • Today: Complementary, harmonious balance",
+ memory:"🔄 FRs PROTECT the individual\nDPSPs DIRECT the government\n\nFRs = Shield (protect you)\nDPSPs = Compass (guide the govt)\n\nKesavananda 1973 = 'Keys to understanding' the balance!",
+ mcqs:[
+   {q:"In which case did SC establish that DPSPs cannot override FRs?",o:["Kesavananda Bharati 1973","Champakam Dorairajan 1951","Minerva Mills 1980","Golak Nath 1967"],a:1,e:"Champakam Dorairajan (1951) — SC held FRs prevail over DPSPs.",d:"Hard"},
+   {q:"In Minerva Mills case (1980), SC held:",o:["DPSPs prevail over FRs","Parliament can amend any FR","Balance between FRs and DPSPs is part of Basic Structure","DPSPs are justiciable"],a:2,e:"Minerva Mills held that balance between FRs and DPSPs is part of the Basic Structure.",d:"Hard"},
+   {q:"Which DPSP was converted into a Fundamental Right?",o:["Article 44 (UCC)","Article 40 (Panchayats)","Article 45 (Free Education)","Article 51 (International Peace)"],a:2,e:"Article 45 (free education) converted into FR through 86th Amendment 2002 as Article 21A.",d:"Medium"},
+   {q:"Directive Principles are described as 'fundamental in governance' in:",o:["Article 36","Article 37","Article 38","Article 13"],a:1,e:"Article 37 states DPSPs are not enforceable but are 'fundamental in governance.'",d:"Medium"},
+   {q:"FRs are 'negative rights' because they:",o:["Have negative consequences","Restrict the state from doing something","Cannot be enforced","Are not important"],a:1,e:"FRs are 'negative rights' because they restrict or prohibit the state from doing something (e.g., cannot discriminate).",d:"Medium"},
+ ]
+},
+{id:15,title:"National Human Rights Commission",icon:"🏛️",priority:"MEDIUM",articles:"Protection of Human Rights Act, 1993",
+ overview:"The NHRC is a statutory body established under the Protection of Human Rights Act, 1993. It investigates human rights violations and recommends action to the government.",
+ detailed:[
+   {h:"Composition of NHRC",c:"• Chairperson: Retired Chief Justice of India\n• 4 Members: Retired judges of Supreme Court or High Courts\n• Ex-officio members: Chairpersons of National Commissions (SC, ST, Women, Minorities)\n• Appointed by President on recommendation of PM-chaired committee\n• Tenure: 3 years or until age 70 (whichever earlier)\n• Not eligible for further government employment"},
+   {h:"Powers and Functions",c:"1. Investigate complaints of human rights violations by public servants.\n2. Visit any government institution to assess conditions.\n3. Review constitutional safeguards for human rights.\n4. Recommend immediate interim relief to victims.\n5. Recommend prosecution of officials found guilty.\n6. Promote human rights awareness.\n\nLimitations:\n• Cannot investigate armed forces complaints.\n• Can only RECOMMEND — cannot enforce.\n• Complaints must be filed within 1 year of incident."},
+ ],
+ history:"India signed the Paris Principles in 1993, requiring nations to establish independent human rights bodies. Parliament passed the Protection of Human Rights Act, 1993.",
+ timeline:[{y:"1948",e:"Universal Declaration of Human Rights (UN)"},{y:"1991",e:"Paris Principles — standards for national HR institutions"},{y:"1993",e:"Protection of Human Rights Act passed; NHRC established"},{y:"Oct 12, 1993",e:"NHRC officially constituted"}],
+ examples:["🏥 Medical Negligence: Patient dies due to government hospital negligence — family can complain to NHRC.","👮 Police Brutality: Illegal torture by police — NHRC can investigate and recommend compensation.","🏚️ Displacement: People displaced by government projects without compensation — NHRC can take suo motu cognizance."],
+ articles:[{a:"Protection of Human Rights Act, 1993",m:"The statute that established NHRC (not a constitutional body — statutory body)"}],
+ keyPoints:["NHRC = Statutory body (NOT a constitutional body)","Established: October 1993","Act: Protection of Human Rights Act, 1993","Chairperson: Retired Chief Justice of India","Cannot investigate: Armed Forces","Can only RECOMMEND — cannot enforce","Complaints must be within 1 year","State Human Rights Commissions for state-level matters"],
+ examAnswer:"NHRC was established in October 1993 under the Protection of Human Rights Act, 1993.\n\nComposition:\n• Chairperson = Retired CJI\n• Members = Retired SC judges/HC Chief Justices\n• Appointed by President on PM committee's recommendation\n\nPowers: Investigate violations by public servants; visit government institutions; recommend relief.\n\nLimitations: Cannot investigate armed forces; can only recommend; complaints within 1 year.\n\nImportance: Provides accessible, non-judicial mechanism for human rights protection, complementing the judiciary.",
+ keywords:["NHRC","Protection of Human Rights Act 1993","Statutory body","Retired Chief Justice","Paris Principles","Recommend","State Human Rights Commission"],
+ faqs:[{q:"Is NHRC a constitutional body?",a:"No. NHRC is a statutory body under Protection of Human Rights Act, 1993."},{q:"Can NHRC order compensation?",a:"NHRC can only RECOMMEND compensation — not legally binding."},{q:"Can NHRC take suo motu cognizance?",a:"Yes, based on media reports."},{q:"What are the Paris Principles?",a:"International standards (1991) for national human rights institutions — independence, broad mandate, adequate resources."}],
+ revision:"• NHRC = Statutory body • Act: Protection of HR Act 1993 • Chair: Retired CJI • Cannot investigate: Armed Forces • Can only RECOMMEND • Complaints within 1 year • State HRCs for state matters",
+ memory:"🏛️ NHRC = 'Nobody Has Real Consequences' — it can only RECOMMEND, not enforce!\n\nChairperson = Retired CJI\n= C-J-I = Commission's Judicial Inspector!",
+ mcqs:[
+   {q:"NHRC was established under:",o:["The Constitution of India","Protection of Human Rights Act 1993","Human Rights Act 1948","Civil Rights Protection Act 1955"],a:1,e:"NHRC established under the Protection of Human Rights Act, 1993.",d:"Easy"},
+   {q:"The Chairperson of NHRC must be:",o:["Retired Chief Justice of India","Sitting Chief Justice","Retired HC Chief Justice","A distinguished jurist"],a:0,e:"Chairperson must be a retired Chief Justice of India.",d:"Medium"},
+   {q:"NHRC CANNOT investigate complaints against:",o:["State government employees","Central government officials","Armed Forces","Police officers"],a:2,e:"Protection of Human Rights Act specifically excludes armed forces from NHRC jurisdiction.",d:"Medium"},
+   {q:"NHRC was established in:",o:["1991","1993","1995","1998"],a:1,e:"NHRC was established in October 1993.",d:"Easy"},
+   {q:"NHRC can:",o:["Punish human rights violators","Only recommend compensation","Issue writs","Amend laws"],a:1,e:"NHRC can only RECOMMEND — it cannot enforce its recommendations.",d:"Medium"},
+   {q:"The tenure of NHRC Chairperson is:",o:["2 years","3 years or age 70 (whichever earlier)","5 years","Until age 65"],a:1,e:"The Chairperson serves for 3 years or until age 70, whichever is earlier.",d:"Hard"},
+ ]
+},
+{id:16,title:"Right to Life and Personal Liberty",icon:"❤️",priority:"HIGH",articles:"Article 21",
+ overview:"Article 21 — Right to Life and Personal Liberty — is the most important Fundamental Right. No person shall be deprived of life or personal liberty except according to procedure established by law.",
+ detailed:[
+   {h:"Text of Article 21",c:"'No person shall be deprived of his life or personal liberty except according to procedure established by law.'\n\nKey words:\n• 'No person' — citizens AND non-citizens\n• 'Life' — not just physical existence but quality of life\n• 'Personal Liberty' — freedom from bodily restraint\n• 'Procedure established by law' — must be fair, just, and reasonable (Maneka Gandhi 1978)"},
+   {h:"Rights Implied under Article 21",c:"• Right to Privacy (Puttaswamy case, 2017)\n• Right to Education (till it became Article 21A)\n• Right to Health and Emergency Medical Care\n• Right to Livelihood (Olga Tellis case, 1985)\n• Right to Clean Environment\n• Right to Legal Aid (Hussainara Khatoon, 1979)\n• Right to Speedy Trial\n• Right to Dignity\n• Right to Sleep\n• Right to Shelter\n• Right against Solitary Confinement\n• Right against Handcuffing\n• Right to Die with Dignity (Passive Euthanasia — Aruna Shanbaug, 2011)"},
+   {h:"Article 21A — Right to Education",c:"Added by 86th Constitutional Amendment Act, 2002:\n'The State shall provide free and compulsory education to all children of the age of 6 to 14 years.'\n\nImplementing law: Right to Education Act (RTE Act), 2009\n• Free education for all children 6-14 years\n• No capitation fee or screening for admission\n• 25% reservation for disadvantaged children in private unaided schools\n• No detention policy up to Class 8"},
+ ],
+ history:"Article 21 initially narrowly interpreted (A.K. Gopalan case, 1950). Dramatically expanded by Maneka Gandhi case (1978) which required the procedure to be 'right, just, and fair.'",
+ timeline:[{y:"1950",e:"A.K. Gopalan case — narrow interpretation of Article 21"},{y:"1978",e:"Maneka Gandhi case — 'due process' expansion"},{y:"1979",e:"Hussainara Khatoon — right to speedy trial and legal aid"},{y:"1985",e:"Olga Tellis — right to livelihood under Art 21"},{y:"2002",e:"86th Amendment — Article 21A (Right to Education)"},{y:"2009",e:"RTE Act enacted"},{y:"2017",e:"Puttaswamy — Right to Privacy under Art 21"}],
+ examples:["🏥 Medical Emergency: Government hospital cannot refuse emergency treatment — violates Art 21.","📱 Privacy: Puttaswamy (2017) — Aadhaar cannot be mandatory for all purposes.","🏫 Education: Under Art 21A and RTE Act, private school must reserve 25% seats for EWS.","⚖️ Undertrial Example: Hussainara Khatoon — undertrials in jail for years without trial — SC ordered release."],
+ articles:[{a:"Article 21",m:"Right to life and personal liberty — most expansive FR, applies to all persons"},{a:"Article 21A",m:"Right to free and compulsory education for children 6-14 (86th Amendment 2002)"}],
+ keyPoints:["Article 21 = Most important Fundamental Right","Applies to ALL persons (citizens + non-citizens)","Maneka Gandhi case (1978) — procedure must be 'right, just, and fair'","Includes 20+ implied rights (privacy, livelihood, education, health)","Article 21A — Right to Education (6-14 years) — added 2002","RTE Act 2009 implements Article 21A","Cannot be suspended even during Emergency","Puttaswamy (2017) — Right to Privacy under Art 21"],
+ examAnswer:"Article 21 guarantees the Right to Life and Personal Liberty.\n\n'No person shall be deprived of his life or personal liberty except according to procedure established by law.'\n\nKey Interpretations:\n1. Maneka Gandhi (1978): Procedure must be 'right, just, and fair.'\n2. Right to Life includes: privacy, livelihood, health, education, clean environment, dignity.\n\nImplied Rights:\n• Right to Privacy (Puttaswamy 2017)\n• Right to Livelihood (Olga Tellis 1985)\n• Right to Legal Aid (Hussainara Khatoon 1979)\n• Right to Speedy Trial\n\nArticle 21A: Free and compulsory education for children 6-14 (86th Amendment 2002). RTE Act 2009 implements this.\n\nImportance: Article 21 is the most expansive FR, protecting not just physical existence but quality of life for all persons in India.",
+ keywords:["Article 21","Right to Life","Personal Liberty","Maneka Gandhi 1978","Puttaswamy 2017","Olga Tellis 1985","Article 21A","RTE Act 2009","Right to Privacy","Due Process"],
+ faqs:[{q:"Who can claim Article 21?",a:"ALL persons — both citizens and non-citizens. Article 21 says 'no person'."},{q:"Significance of Maneka Gandhi case?",a:"1978 — SC held the procedure must be 'right, just, and fair' — revolutionized Article 21."},{q:"When does Article 21A apply?",a:"For children between 6 and 14 years (added by 86th Amendment 2002)."},{q:"Can Article 21 be suspended?",a:"No. Article 21 cannot be suspended even during a National Emergency (44th Amendment 1978)."}],
+ revision:"• Art 21 = 'No person' (all persons) • Maneka Gandhi 1978 = procedure must be fair • 20+ implied rights: Privacy, Livelihood, Health, Education, Dignity • Art 21A = Education 6-14 (86th Amdt 2002) • RTE Act 2009 • CANNOT be suspended",
+ memory:"❤️ Article 21 = The 'EXPANDING UNIVERSE' of rights!\nStarts with life and liberty, expands to EVERYTHING:\nPrivacy, Health, Education, Livelihood, Dignity, Clean Environment...\n\nManeka Gandhi 1978 = The 'Big Bang' that expanded Article 21!",
+ mcqs:[
+   {q:"Article 21 provides Right to Life to:",o:["Only citizens","Only Indian-born","All persons (citizens and non-citizens)","Only adults"],a:2,e:"Article 21 uses 'no person' — protecting EVERYONE in India.",d:"Medium"},
+   {q:"Which case expanded Article 21 to require 'fair and just procedure'?",o:["A.K. Gopalan 1950","Maneka Gandhi 1978","Kesavananda Bharati 1973","Olga Tellis 1985"],a:1,e:"Maneka Gandhi v. Union of India (1978) — procedure must be 'right, just, and fair.'",d:"Medium"},
+   {q:"Right to Privacy was declared fundamental under Article 21 in:",o:["Maneka Gandhi 1978","Vishaka 1997","Puttaswamy 2017","Navtej Johar 2018"],a:2,e:"K.S. Puttaswamy v. Union of India (2017) — 9-judge bench unanimously declared Right to Privacy fundamental.",d:"Medium"},
+   {q:"Article 21A provides right to education for children aged:",o:["5 to 14 years","6 to 14 years","6 to 16 years","5 to 18 years"],a:1,e:"Article 21A — free and compulsory education to all children between 6 and 14 years.",d:"Easy"},
+   {q:"Right to Livelihood as part of Article 21 was established in:",o:["Hussainara Khatoon 1979","Olga Tellis 1985","Maneka Gandhi 1978","Puttaswamy 2017"],a:1,e:"Olga Tellis v. Bombay Municipal Corporation (1985) — right to livelihood is part of Article 21.",d:"Hard"},
+   {q:"Can Article 21 be suspended during National Emergency?",o:["Yes, like Article 19","No, it cannot be suspended","Only during external emergency","With President's proclamation"],a:1,e:"Article 21 cannot be suspended even during National Emergency (44th Amendment 1978 made this explicit).",d:"Hard"},
+   {q:"The RTE Act was enacted in:",o:["2002","2005","2009","2012"],a:2,e:"The Right of Children to Free and Compulsory Education Act (RTE Act) was enacted in 2009.",d:"Medium"},
+   {q:"A.K. Gopalan case (1950) related to Article 21 held:",o:["Procedure must be fair","Any procedure established by law is sufficient","Article 21 cannot be suspended","Right to privacy exists"],a:1,e:"In A.K. Gopalan (1950), SC held narrowly that any 'procedure established by law' is sufficient — later overruled by Maneka Gandhi (1978).",d:"Hard"},
+ ]
+},
+];
+
+// ===================== STATE =====================
+let state={
+  dark:true,
+  view:"topics",// topics|topic|quiz|mock|bookmarks
+  selectedId:null,
+  activeSection:"overview",
+  search:"",
+  bookmarks:[],
+  completed:[],
+  sidebarOpen:true,
+  quiz:{q:0,answers:[],done:false,shuffled:[],revealed:null},
+  mock:{q:0,answers:[],done:false,all:[]},
+  expandedFaq:null,
+  staticMcqAnswers:{},
+  speaking:false,
+};
+
+function C(){return state.dark?DARK_COLORS:LIGHT_COLORS;}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function selectedTopic(){return TOPICS.find(t=>t.id===state.selectedId)||null;}
+function render(){document.getElementById("root").innerHTML=html();}
+
+// ===================== EVENTS =====================
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");
+  if(!el)return;
+  const action=el.dataset.action;
+  const id=el.dataset.id?parseInt(el.dataset.id):null;
+
+  if(action==="toggleDark"){state.dark=!state.dark;render();}
+  else if(action==="toggleSidebar"){state.sidebarOpen=!state.sidebarOpen;render();}
+  else if(action==="goTopics"){state.view="topics";state.selectedId=null;render();}
+  else if(action==="goBookmarks"){state.view="bookmarks";render();}
+  else if(action==="selectTopic"){state.view="topic";state.selectedId=id;state.activeSection="overview";state.expandedFaq=null;state.staticMcqAnswers={};render();}
+  else if(action==="setSection"){state.activeSection=el.dataset.sec;render();}
+  else if(action==="toggleBookmark"){state.bookmarks=state.bookmarks.includes(id)?state.bookmarks.filter(x=>x!==id):[...state.bookmarks,id];render();}
+  else if(action==="toggleComplete"){state.completed=state.completed.includes(id)?state.completed.filter(x=>x!==id):[...state.completed,id];render();}
+  else if(action==="startQuiz"){
+    const t=TOPICS.find(t=>t.id===id);
+    state.view="quiz";state.selectedId=id;
+    state.quiz={q:0,answers:[],done:false,shuffled:shuffle(t.mcqs),revealed:null};
+    render();
+  }
+  else if(action==="startMock"){
+    const all=TOPICS.flatMap(t=>t.mcqs.map(q=>({...q,topicTitle:t.title})));
+    state.mock={q:0,answers:[],done:false,all:shuffle(all).slice(0,40)};
+    state.view="mock";render();
+  }
+  else if(action==="quizAnswer"){
+    const idx=parseInt(el.dataset.idx);
+    if(state.quiz.revealed!==null)return;
+    state.quiz.revealed=idx;render();
+  }
+  else if(action==="quizNext"){
+    const idx=state.quiz.revealed;
+    const answers=[...state.quiz.answers,idx];
+    const done=state.quiz.q+1>=state.quiz.shuffled.length;
+    state.quiz={...state.quiz,q:done?state.quiz.q:state.quiz.q+1,answers,done,revealed:null};
+    render();
+  }
+  else if(action==="retakeQuiz"){
+    const t=selectedTopic();
+    state.quiz={q:0,answers:[],done:false,shuffled:shuffle(t.mcqs),revealed:null};render();
+  }
+  else if(action==="mockAnswer"){
+    const idx=parseInt(el.dataset.idx);
+    if(state.mock.revealed!==undefined&&state.mock.revealed!==null)return;
+    state.mock={...state.mock,revealed:idx};render();
+  }
+  else if(action==="mockNext"){
+    const idx=state.mock.revealed;
+    const answers=[...state.mock.answers,idx];
+    const done=state.mock.q+1>=state.mock.all.length;
+    state.mock={...state.mock,q:done?state.mock.q:state.mock.q+1,answers,done,revealed:null};
+    render();
+  }
+  else if(action==="toggleFaq"){
+    const fi=parseInt(el.dataset.fi);
+    state.expandedFaq=state.expandedFaq===fi?null:fi;render();
+  }
+  else if(action==="selectStaticMcqOption"){
+    const key=el.dataset.key;
+    const idx=parseInt(el.dataset.idx);
+    if(state.staticMcqAnswers[key]!==undefined)return; // already answered
+    state.staticMcqAnswers={...state.staticMcqAnswers,[key]:idx};render();
+  }
+  else if(action==="resetStaticMcq"){
+    const key=el.dataset.key;
+    const newAnswers={...state.staticMcqAnswers};
+    delete newAnswers[key];
+    state.staticMcqAnswers=newAnswers;render();
+  }
+  else if(action==="speak"){
+    const t=selectedTopic();
+    if(!t)return;
+    if(state.speaking){window.speechSynthesis.cancel();state.speaking=false;render();return;}
+    const text=`${t.title}. ${t.overview}. ${t.detailed.map(d=>d.h+'. '+d.c).join('. ')}`;
+    const u=new SpeechSynthesisUtterance(text);
+    u.onend=()=>{state.speaking=false;render();};
+    window.speechSynthesis.speak(u);
+    state.speaking=true;render();
+  }
+  else if(action==="backToTopic"){state.view="topic";render();}
+  else if(action==="backToTopics"){state.view="topics";render();}
+});
+
+// ===================== HTML GENERATORS =====================
+function html(){
+  const C_=C();
+  return `
+<div style="min-height:100vh;background:${C_.bg};color:${C_.txt};font-family:Georgia,serif;display:flex;flex-direction:column">
+  ${navHtml(C_)}
+  <div style="display:flex;flex:1;overflow:hidden;height:calc(100vh - 56px)">
+    ${sidebarHtml(C_)}
+    <div id="main" style="flex:1;overflow-y:auto;min-width:0">
+      ${mainHtml(C_)}
+    </div>
+  </div>
+</div>`;
+}
+
+function navHtml(C_){
+  const prog=Math.round((state.completed.length/TOPICS.length)*100);
+  return `
+<nav style="background:${C_.surf};border-bottom:1px solid ${C_.bord};padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;flex-shrink:0">
+  <button class="btn" data-action="toggleSidebar" style="background:none;border:none;color:${C_.txt};padding:6px;display:flex;flex-direction:column;gap:4px;border-radius:6px">
+    <div style="width:18px;height:2px;background:currentColor;border-radius:2px"></div>
+    <div style="width:18px;height:2px;background:currentColor;border-radius:2px"></div>
+    <div style="width:18px;height:2px;background:currentColor;border-radius:2px"></div>
+  </button>
+  <span style="font-size:20px">🇮🇳</span>
+  <span style="font-weight:bold;color:#f59e0b;font-size:17px">ConstitutionPrep</span>
+  <span style="color:${C_.mut};font-size:12px;display:none">— Indian Polity Exam Guide</span>
+  <div style="flex:1"></div>
+  <input oninput="state.search=this.value;render()" value="${state.search}" placeholder="🔍 Search topics..." 
+    style="padding:6px 12px;border-radius:8px;border:1px solid ${C_.bord};background:${C_.surf2};color:${C_.txt};font-size:13px;width:170px;outline:none;font-family:Georgia,serif"/>
+  <button class="btn" data-action="startMock" style="padding:6px 12px;border-radius:8px;background:#f59e0b;color:#000;font-weight:bold;font-size:12px;border:none">🎯 Mock Test</button>
+  <button class="btn" data-action="toggleDark" style="background:none;border:1px solid ${C_.bord};border-radius:8px;padding:6px 10px;color:${C_.txt};font-size:14px">${state.dark?"☀️":"🌙"}</button>
+</nav>`;
+}
+
+function sidebarHtml(C_){
+  const topics=TOPICS.filter(t=>t.title.toLowerCase().includes(state.search.toLowerCase())||t.articles.toLowerCase().includes(state.search.toLowerCase()));
+  const prog=Math.round((state.completed.length/TOPICS.length)*100);
+  const w=state.sidebarOpen?"260px":"0";
+  return `
+<div id="sidebar" style="width:${w};transition:width 0.3s;overflow:hidden;border-right:1px solid ${C_.bord};background:${C_.surf};flex-shrink:0">
+  <div style="width:260px;padding:14px;height:100%;overflow-y:auto">
+    <div style="background:${state.dark?"rgba(245,158,11,0.08)":"#fffbeb"};border:1px solid ${state.dark?"rgba(245,158,11,0.3)":"#fde68a"};border-radius:12px;padding:12px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+        <span style="color:${C_.mut}">Progress</span>
+        <span style="color:#f59e0b;font-weight:bold">${state.completed.length}/${TOPICS.length}</span>
+      </div>
+      <div style="background:${C_.surf2};border-radius:99px;height:5px">
+        <div style="width:${prog}%;height:5px;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#fcd34d);transition:width 0.3s"></div>
+      </div>
+      <div style="font-size:11px;color:${C_.mut};margin-top:4px">${prog}% Complete</div>
+    </div>
+    ${["📚 All Topics|goTopics|topics","🔖 Bookmarks|goBookmarks|bookmarks"].map(x=>{
+      const[label,action,v]=x.split("|");
+      const active=state.view===v;
+      return `<button class="btn" data-action="${action}" style="width:100%;text-align:left;padding:7px 10px;border-radius:8px;border:none;font-size:13px;font-weight:${active?"600":"400"};background:${active?"rgba(245,158,11,0.15)":"transparent"};color:${active?"#f59e0b":C_.mut};margin-bottom:2px;display:block;font-family:Georgia,serif">${label}</button>`;
+    }).join("")}
+    <div style="font-size:10px;font-weight:bold;letter-spacing:2px;color:${C_.mut};margin:12px 0 6px;padding:0 4px">TOPICS</div>
+    ${topics.map(t=>{
+      const active=state.selectedId===t.id&&(state.view==="topic"||state.view==="quiz");
+      return `<button class="btn" data-action="selectTopic" data-id="${t.id}" style="width:100%;text-align:left;padding:6px 10px;border-radius:8px;border:none;font-size:12px;background:${active?"rgba(245,158,11,0.15)":"transparent"};color:${active?"#f59e0b":C_.mut};display:flex;align-items:center;gap:6px;margin-bottom:1px;font-family:Georgia,serif">
+        <span style="flex-shrink:0">${t.icon}</span>
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left">${t.title}</span>
+        ${state.completed.includes(t.id)?`<span style="color:#22c55e;font-size:10px;flex-shrink:0">✓</span>`:""}
+        ${t.priority==="HIGH"?`<span style="background:rgba(239,68,68,0.15);color:#f87171;font-size:8px;padding:1px 5px;border-radius:99px;flex-shrink:0">HOT</span>`:""}
+      </button>`;
+    }).join("")}
+  </div>
+</div>`;
+}
+
+function mainHtml(C_){
+  if(state.view==="topics")return topicsGridHtml(C_);
+  if(state.view==="bookmarks")return bookmarksHtml(C_);
+  if(state.view==="topic")return topicViewHtml(C_);
+  if(state.view==="quiz")return quizHtml(C_);
+  if(state.view==="mock")return mockHtml(C_);
+  return "";
+}
+
+function topicsGridHtml(C_){
+  const topics=TOPICS.filter(t=>t.title.toLowerCase().includes(state.search.toLowerCase())||t.articles.toLowerCase().includes(state.search.toLowerCase()));
+  const prog=Math.round((state.completed.length/TOPICS.length)*100);
+  const stats=[["📚","Total Topics",TOPICS.length],["✅","Completed",state.completed.length],["🔖","Bookmarked",state.bookmarks.length],["📈","Progress",prog+"%"]];
+  return `
+<div style="padding:24px;animation:fadeIn 0.3s ease">
+  <div style="margin-bottom:20px">
+    <h1 style="font-size:24px;font-weight:bold;color:#f59e0b;margin-bottom:6px">🇮🇳 Indian Constitution — Exam Preparation</h1>
+    <p style="color:${C_.mut};font-size:14px">Complete study guide with MCQs, explanations, timelines & revision notes for all 16 important topics</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
+    ${stats.map(([icon,label,val])=>`
+    <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:12px;padding:14px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">${icon}</div>
+      <div style="font-size:20px;font-weight:bold;color:#f59e0b">${val}</div>
+      <div style="font-size:11px;color:${C_.mut}">${label}</div>
+    </div>`).join("")}
+  </div>
+  <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+    <button class="btn" data-action="startMock" style="padding:9px 18px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-size:13px;font-family:Georgia,serif">🎯 Full Mock Test (40 Qs)</button>
+    <button class="btn" data-action="goBookmarks" style="padding:9px 18px;border-radius:10px;background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.3);font-size:13px;font-family:Georgia,serif">🔖 My Bookmarks</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
+    ${topics.map(t=>`
+    <div data-action="selectTopic" data-id="${t.id}" style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:14px;padding:18px;cursor:pointer;transition:all 0.2s" 
+      onmouseenter="this.style.borderColor='#f59e0b';this.style.transform='translateY(-2px)'" 
+      onmouseleave="this.style.borderColor='${C_.bord}';this.style.transform='translateY(0)'">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <span style="font-size:26px">${t.icon}</span>
+        <div style="display:flex;gap:5px;align-items:center">
+          ${t.priority==="HIGH"?`<span style="background:rgba(239,68,68,0.15);color:#f87171;font-size:9px;padding:2px 6px;border-radius:99px;font-weight:600">HIGH</span>`:""}
+          <button class="btn" data-action="toggleBookmark" data-id="${t.id}" style="background:none;border:none;color:${state.bookmarks.includes(t.id)?"#f59e0b":C_.mut};font-size:15px;padding:2px" onclick="event.stopPropagation()">${state.bookmarks.includes(t.id)?"🔖":"🏷️"}</button>
+          <button class="btn" data-action="toggleComplete" data-id="${t.id}" style="background:none;border:none;color:${state.completed.includes(t.id)?"#22c55e":C_.mut};font-size:15px;padding:2px" onclick="event.stopPropagation()">${state.completed.includes(t.id)?"✅":"⬜"}</button>
+        </div>
+      </div>
+      <h3 style="font-weight:bold;font-size:13px;margin-bottom:3px;color:${C_.txt}">${t.title}</h3>
+      <p style="font-size:11px;color:${C_.mut};margin-bottom:8px">📜 ${t.articles}</p>
+      <p style="font-size:12px;color:${C_.mut};margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${t.overview}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:11px;background:${C_.surf2};color:${C_.mut};padding:3px 8px;border-radius:99px">${t.mcqs.length} MCQs</span>
+        <button class="btn" data-action="startQuiz" data-id="${t.id}" style="font-size:11px;background:rgba(245,158,11,0.15);color:#f59e0b;border:1px solid rgba(245,158,11,0.3);padding:4px 10px;border-radius:99px;font-weight:600;font-family:Georgia,serif" onclick="event.stopPropagation()">Quiz →</button>
+      </div>
+    </div>`).join("")}
+  </div>
+</div>`;
+}
+
+function bookmarksHtml(C_){
+  const bk=TOPICS.filter(t=>state.bookmarks.includes(t.id));
+  return `
+<div style="padding:24px">
+  <h2 style="font-size:20px;font-weight:bold;color:#f59e0b;margin-bottom:16px">🔖 Bookmarked Topics</h2>
+  ${bk.length===0?`<div style="text-align:center;padding:60px;color:${C_.mut}"><p style="font-size:36px;margin-bottom:12px">📖</p><p>No bookmarks yet. Start reading and bookmark topics!</p></div>`:`
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px">
+    ${bk.map(t=>`
+    <div data-action="selectTopic" data-id="${t.id}" style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:14px;padding:18px;cursor:pointer" 
+      onmouseenter="this.style.borderColor='#f59e0b'" onmouseleave="this.style.borderColor='${C_.bord}'">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:24px">${t.icon}</span>
+        <div><p style="font-weight:bold;color:${C_.txt};font-size:13px">${t.title}</p><p style="font-size:11px;color:${C_.mut}">${t.articles}</p></div>
+      </div>
+    </div>`).join("")}
+  </div>`}
+</div>`;
+}
+
+function topicViewHtml(C_){
+  const t=selectedTopic();
+  if(!t)return "";
+  const sections=[
+    ["overview","📋 Overview"],["detailed","📖 Detailed"],["history","🏛️ History"],
+    ["timeline","📅 Timeline"],["examples","💡 Examples"],["articles","⚖️ Articles"],
+    ["keypoints","🔑 Key Points"],["exam","✍️ Exam Answer"],["keywords","🔤 Keywords"],
+    ["faqs","❓ FAQs"],["revision","⚡ Revision"],["memory","🧠 Memory"],["mcqs","🎯 MCQs"]
+  ];
+  return `
+<div style="padding:18px;animation:fade 0.3s ease">
+  <button class="btn" data-action="backToTopics" style="background:none;border:none;color:${C_.mut};font-size:13px;margin-bottom:12px;cursor:pointer;font-family:Georgia,serif">← Back to Topics</button>
+  
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:14px;padding:18px;margin-bottom:14px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:32px">${t.icon}</span>
+        <div>
+          <h1 style="font-size:18px;font-weight:bold;color:${C_.txt};margin-bottom:3px">${t.title}</h1>
+          <p style="font-size:11px;color:${C_.mut}">📜 ${t.articles}</p>
+          ${t.priority==="HIGH"?`<span style="font-size:10px;background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);padding:2px 7px;border-radius:99px;font-weight:600;margin-top:4px;display:inline-block">⭐ HIGH PRIORITY</span>`:""}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        <button class="btn" data-action="speak" style="background:none;border:1px solid ${C_.bord};border-radius:8px;padding:5px 10px;color:${state.speaking?"#f59e0b":C_.mut};font-size:12px;font-family:Georgia,serif">${state.speaking?"🔇 Stop":"🔊 Listen"}</button>
+        <button class="btn" data-action="toggleBookmark" data-id="${t.id}" style="background:none;border:1px solid ${C_.bord};border-radius:8px;padding:5px 10px;color:${state.bookmarks.includes(t.id)?"#f59e0b":C_.mut};font-size:14px">${state.bookmarks.includes(t.id)?"🔖":"🏷️"}</button>
+        <button class="btn" data-action="toggleComplete" data-id="${t.id}" style="border:1px solid ${state.completed.includes(t.id)?"#22c55e":C_.bord};border-radius:8px;padding:5px 10px;color:${state.completed.includes(t.id)?"#22c55e":C_.mut};font-size:12px;background:${state.completed.includes(t.id)?"rgba(34,197,94,0.1)":"transparent"};font-family:Georgia,serif">
+          ${state.completed.includes(t.id)?"✅ Done!":"⬜ Mark Done"}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:${C_.surf};border:1px solid ${C_.bord};border-radius:12px;padding:5px;margin-bottom:14px;overflow-x:auto;white-space:nowrap">
+    ${sections.map(([id,label])=>`
+    <button class="btn" data-action="setSection" data-sec="${id}" style="padding:6px 11px;border-radius:8px;border:none;font-size:11px;font-weight:600;background:${state.activeSection===id?"#f59e0b":"transparent"};color:${state.activeSection===id?"#000":C_.mut};display:inline-block;white-space:nowrap;font-family:Georgia,serif">${label}</button>`).join("")}
+  </div>
+
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:14px;padding:22px;animation:fade 0.25s ease">
+    ${sectionContent(t,C_)}
+  </div>
+</div>`;
+}
+
+function sectionContent(t,C_){
+  const sec=state.activeSection;
+  if(sec==="overview")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">📋 Topic Overview</h2>
+    <p style="line-height:1.8;color:${C_.txt};font-size:14px">${t.overview}</p>`;
+
+  if(sec==="detailed")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">📖 Detailed Explanation</h2>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      ${t.detailed.map(d=>`
+      <div style="border-left:3px solid #f59e0b;padding-left:14px">
+        <h3 style="font-weight:bold;margin-bottom:7px;color:${C_.txt};font-size:14px">${d.h}</h3>
+        <p style="color:${C_.mut};line-height:1.8;white-space:pre-line;font-size:13px">${d.c}</p>
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="history")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">🏛️ Historical Background</h2>
+    <p style="line-height:1.8;color:${C_.txt};font-size:14px">${t.history}</p>`;
+
+  if(sec==="timeline")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">📅 Important Timeline</h2>
+    <div style="position:relative;padding-left:30px">
+      <div style="position:absolute;left:8px;top:0;bottom:0;width:2px;background:${C_.surf2}"></div>
+      ${t.timeline.map(item=>`
+      <div style="position:relative;margin-bottom:14px">
+        <div style="position:absolute;left:-26px;top:5px;width:14px;height:14px;border-radius:50%;background:#f59e0b;border:2px solid #fcd34d"></div>
+        <div style="background:${C_.surf2};border-radius:9px;padding:9px 12px">
+          <span style="color:#f59e0b;font-weight:bold;font-size:12px">${item.y}</span>
+          <p style="color:${C_.txt};font-size:12px;margin-top:2px">${item.e}</p>
+        </div>
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="examples")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">💡 Real-Life Examples</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${t.examples.map(ex=>`
+      <div style="background:${state.dark?"rgba(30,58,138,0.2)":"#eff6ff"};border:1px solid ${state.dark?"#1e3a5f":"#bfdbfe"};border-radius:10px;padding:12px">
+        <p style="font-size:13px;line-height:1.7;color:${C_.txt}">${ex}</p>
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="articles")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">⚖️ Constitutional Articles</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${t.articles.map(a=>`
+      <div style="background:${state.dark?"rgba(245,158,11,0.08)":"#fffbeb"};border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:12px">
+        <p style="color:#f59e0b;font-weight:bold;margin-bottom:4px;font-size:13px">${a.a}</p>
+        <p style="color:${C_.txt};font-size:13px;line-height:1.6">${a.m}</p>
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="keypoints")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">🔑 Key Points</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px">
+      ${t.keyPoints.map(p=>`
+      <div style="display:flex;align-items:flex-start;gap:8px;background:${C_.surf2};border-radius:9px;padding:10px">
+        <span style="color:#f59e0b;flex-shrink:0;margin-top:1px">✦</span>
+        <p style="font-size:12px;color:${C_.txt};line-height:1.5">${p}</p>
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="exam")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">✍️ Exam Answer Format (5 Marks)</h2>
+    <div style="background:${state.dark?"rgba(5,46,22,0.4)":"#f0fdf4"};border:1px solid ${state.dark?"#166534":"#bbf7d0"};border-radius:12px;padding:18px;margin-bottom:12px">
+      <p style="font-size:10px;font-weight:bold;color:#4ade80;margin-bottom:10px">⭐ EXAM-READY ANSWER — Study and practice this format</p>
+      <p style="font-size:13px;line-height:1.8;white-space:pre-line;color:${C_.txt}">${t.examAnswer}</p>
+    </div>
+    <div style="background:${state.dark?"rgba(113,63,18,0.3)":"#fffbeb"};border:1px solid ${state.dark?"#854d0e":"#fde68a"};border-radius:10px;padding:12px">
+      <p style="font-size:11px;font-weight:bold;color:#f59e0b;margin-bottom:7px">✍️ Writing Tips:</p>
+      ${["Start with definition/meaning","Mention relevant article numbers","Give at least 2 examples","Write a conclusion","Use bullet points for clarity"].map(tip=>`<p style="font-size:12px;color:${C_.mut};margin-bottom:3px">• ${tip}</p>`).join("")}
+    </div>`;
+
+  if(sec==="keywords")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">🔤 Important Keywords</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${t.keywords.map(kw=>`<span style="padding:6px 13px;border-radius:99px;font-size:13px;font-weight:600;background:${state.dark?"rgba(245,158,11,0.15)":"#fffbeb"};color:#f59e0b;border:1px solid rgba(245,158,11,0.3)">${kw}</span>`).join("")}
+    </div>`;
+
+  if(sec==="faqs")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">❓ Frequently Asked Questions</h2>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      ${t.faqs.map((faq,i)=>`
+      <div style="border:1px solid ${C_.bord};border-radius:10px;overflow:hidden">
+        <button class="btn" data-action="toggleFaq" data-fi="${i}" style="width:100%;text-align:left;padding:12px;background:none;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:${C_.txt};font-weight:600;font-size:13px;font-family:Georgia,serif">
+          ${faq.q} <span style="font-size:12px;transition:transform 0.2s;transform:${state.expandedFaq===i?"rotate(180deg)":"none"}">${state.expandedFaq===i?"▲":"▼"}</span>
+        </button>
+        ${state.expandedFaq===i?`<div style="padding:0 12px 12px;font-size:13px;color:${C_.mut};line-height:1.6">${faq.a}</div>`:""}
+      </div>`).join("")}
+    </div>`;
+
+  if(sec==="revision")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">⚡ Quick Revision Notes</h2>
+    <div style="background:${state.dark?"rgba(88,28,135,0.2)":"#faf5ff"};border:1px solid ${state.dark?"#6b21a8":"#e9d5ff"};border-radius:12px;padding:18px">
+      <p style="font-size:13px;line-height:1.8;white-space:pre-line;color:${C_.txt}">${t.revision}</p>
+    </div>`;
+
+  if(sec==="memory")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:14px">🧠 Memory Tricks</h2>
+    <div style="background:${state.dark?"rgba(131,24,67,0.2)":"#fff1f2"};border:1px solid ${state.dark?"#9f1239":"#fecdd3"};border-radius:12px;padding:18px">
+      <p style="font-size:13px;line-height:1.8;white-space:pre-line;color:${C_.txt}">${t.memory}</p>
+    </div>
+    ${mindMapHtml(t,C_)}`;
+
+  if(sec==="mcqs")return `
+    <h2 style="font-size:17px;font-weight:bold;color:#f59e0b;margin-bottom:8px">🎯 MCQ Practice Bank (${t.mcqs.length} Questions)</h2>
+    <button class="btn" data-action="startQuiz" data-id="${t.id}" style="margin-bottom:18px;padding:9px 18px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-size:13px;font-family:Georgia,serif">🚀 Start Interactive Quiz Mode</button>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      ${t.mcqs.map((q,i)=>{
+        const key=`${t.id}-${i}`;
+        const selected=state.staticMcqAnswers[key];
+        const answered=selected!==undefined;
+        const isCorrect=answered&&selected===q.a;
+        const diffCls=q.d==="Easy"?"tag-easy":q.d==="Medium"?"tag-med":"tag-hard";
+        return `
+        <div style="border:1px solid ${answered?(isCorrect?"rgba(34,197,94,0.4)":"rgba(239,68,68,0.4)"):C_.bord};border-radius:12px;padding:15px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:7px">
+            <span style="font-size:11px;font-weight:bold;color:${C_.mut}">Q${i+1}.</span>
+            <span class="${diffCls}" style="font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600">${q.d}</span>
+          </div>
+          <p style="font-weight:600;font-size:13px;margin-bottom:12px;color:${C_.txt}">${q.q}</p>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
+            ${q.o.map((opt,j)=>{
+              let bg=C_.surf2, border=`1px solid ${C_.bord}`, color=C_.mut, cursor="pointer", suffix="";
+              if(answered){
+                cursor="default";
+                if(j===q.a){bg=state.dark?"rgba(34,197,94,0.15)":"#f0fdf4";border="1px solid rgba(34,197,94,0.5)";color="#4ade80";suffix=`<span style="margin-left:auto">✅</span>`;}
+                else if(j===selected){bg=state.dark?"rgba(239,68,68,0.15)":"#fff1f2";border="1px solid rgba(239,68,68,0.5)";color="#f87171";suffix=`<span style="margin-left:auto">❌</span>`;}
+              } else {
+                // hover hint via title
+              }
+              return `<button class="btn" data-action="${answered?"":"selectStaticMcqOption"}" data-key="${key}" data-idx="${j}" 
+                style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:8px;font-size:12px;width:100%;text-align:left;
+                background:${bg};border:${border};color:${color};cursor:${cursor};font-family:Georgia,serif;
+                transition:border-color 0.15s,background 0.15s">
+                <span style="font-family:monospace;font-weight:bold;flex-shrink:0">${["A","B","C","D"][j]}.</span>
+                <span style="flex:1">${opt}</span>
+                ${suffix}
+              </button>`;
+            }).join("")}
+          </div>
+          ${answered?`
+          <div style="padding:10px;border-radius:8px;background:${state.dark?"rgba(30,58,138,0.2)":"#eff6ff"};border:1px solid ${state.dark?"#1e3a5f":"#bfdbfe"};font-size:12px;margin-bottom:8px">
+            <p style="color:${isCorrect?"#4ade80":"#f87171"};font-weight:bold;margin-bottom:4px">${isCorrect?"✅ Correct!":"❌ Incorrect!"}</p>
+            <p style="color:#60a5fa;font-weight:bold;margin-bottom:3px">💡 Explanation:</p>
+            <p style="color:${C_.mut}">${q.e}</p>
+          </div>
+          <button class="btn" data-action="resetStaticMcq" data-key="${key}" style="font-size:11px;color:${C_.mut};background:none;border:none;cursor:pointer;text-decoration:underline;font-family:Georgia,serif">
+            🔄 Try Again
+          </button>`:`
+          <p style="font-size:11px;color:${C_.mut};font-style:italic">👆 Click an option to check your answer</p>`}
+        </div>`;
+      }).join("")}
+    </div>`;
+
+  return `<p style="color:${C_.mut}">Select a section above.</p>`;
+}
+
+function mindMapHtml(t,C_){
+  const pts=t.keyPoints.slice(0,6);
+  const r=130;
+  const lines=pts.map((_,i)=>{
+    const a=(i/pts.length)*2*Math.PI-Math.PI/2;
+    const nx=250+r*Math.cos(a),ny=200+r*Math.sin(a);
+    return `<line x1="250" y1="200" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.5"/>`;
+  }).join("");
+  const nodes=pts.map((p,i)=>{
+    const a=(i/pts.length)*2*Math.PI-Math.PI/2;
+    const nx=250+r*Math.cos(a),ny=200+r*Math.sin(a);
+    const words=p.split(" ").slice(0,4).join(" ");
+    return `<ellipse cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" rx="58" ry="20" fill="${state.dark?"#1e293b":"#fff7ed"}" stroke="#f59e0b" stroke-width="1"/>
+    <text x="${nx.toFixed(1)}" y="${(ny+4).toFixed(1)}" text-anchor="middle" fill="${state.dark?"#e2e8f0":"#1c1917"}" font-size="7.5" font-family="Georgia,serif">${words}</text>`;
+  }).join("");
+  return `
+<div style="margin-top:20px">
+  <h3 style="font-size:14px;font-weight:bold;color:#f59e0b;margin-bottom:10px">🗺️ Mind Map</h3>
+  <div style="overflow-x:auto">
+    <svg viewBox="0 0 500 400" style="width:100%;max-width:500px;display:block;margin:0 auto">
+      <rect width="500" height="400" fill="${state.dark?"#0f172a":"#f8fafc"}" rx="14"/>
+      ${lines}
+      <ellipse cx="250" cy="200" rx="72" ry="34" fill="#f59e0b"/>
+      <text x="250" y="195" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Georgia,serif">${t.icon}</text>
+      <text x="250" y="211" text-anchor="middle" fill="white" font-size="8" font-family="Georgia,serif">${t.title.split(" ").slice(0,3).join(" ")}</text>
+      ${nodes}
+    </svg>
+  </div>
+</div>`;
+}
+
+function quizHtml(C_){
+  const t=selectedTopic();
+  if(!t)return "";
+  const {q,shuffled,answers,done,revealed}=state.quiz;
+  if(!shuffled||shuffled.length===0)return `<div style="padding:24px;text-align:center;color:${C_.mut}">Loading quiz...</div>`;
+
+  if(done){
+    const score=answers.reduce((acc,a,i)=>acc+(a===shuffled[i].a?1:0),0);
+    const pct=Math.round((score/shuffled.length)*100);
+    return `
+<div style="padding:24px;max-width:620px;margin:0 auto">
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:18px;padding:36px;text-align:center;margin-bottom:20px">
+    <div style="font-size:60px;margin-bottom:14px">${pct>=80?"🏆":pct>=60?"👍":"📚"}</div>
+    <h2 style="font-size:22px;font-weight:bold;color:#f59e0b;margin-bottom:7px">Quiz Complete!</h2>
+    <p style="font-size:38px;font-weight:bold;color:${C_.txt};margin-bottom:4px">${score}/${shuffled.length}</p>
+    <p style="color:${C_.mut};margin-bottom:20px">${pct}% Score — ${pct>=80?"Excellent! 🎉":pct>=60?"Good work! Review weak points.":"Keep practicing!"}</p>
+    <div style="background:${C_.surf2};border-radius:99px;height:7px;margin-bottom:20px">
+      <div style="height:7px;border-radius:99px;background:${pct>=80?"#22c55e":pct>=60?"#f59e0b":"#ef4444"};width:${pct}%;transition:width 0.5s"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn" data-action="retakeQuiz" style="padding:9px 18px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-family:Georgia,serif">🔄 Retake Quiz</button>
+      <button class="btn" data-action="backToTopic" style="padding:9px 18px;border-radius:10px;border:1px solid ${C_.bord};color:${C_.mut};background:none;font-family:Georgia,serif">← Back to Topic</button>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    ${shuffled.map((sq,i)=>`
+    <div style="background:${C_.cardBg};border:1px solid ${answers[i]===sq.a?"rgba(34,197,94,0.4)":"rgba(239,68,68,0.4)"};border-radius:10px;padding:12px">
+      <p style="font-size:12px;font-weight:600;margin-bottom:5px;color:${C_.txt}">Q${i+1}. ${sq.q}</p>
+      <p style="font-size:11px;color:${answers[i]===sq.a?"#4ade80":"#f87171"}">${answers[i]===sq.a?"✅ Correct":`❌ Your: ${sq.o[answers[i]]} | Correct: ${sq.o[sq.a]}`}</p>
+      <p style="font-size:11px;color:${C_.mut};margin-top:3px">${sq.e}</p>
+    </div>`).join("")}
+  </div>
+</div>`;
+  }
+
+  const curr=shuffled[q];
+  return `
+<div style="padding:24px;max-width:620px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <button class="btn" data-action="backToTopic" style="background:none;border:none;color:${C_.mut};font-size:13px;font-family:Georgia,serif">← Exit</button>
+    <span style="font-size:13px;font-weight:bold;color:#f59e0b">${t.title}</span>
+    <span style="font-size:13px;color:${C_.mut}">${q+1}/${shuffled.length}</span>
+  </div>
+  <div style="background:${C_.surf2};border-radius:99px;height:4px;margin-bottom:18px">
+    <div style="width:${(q/shuffled.length)*100}%;height:4px;border-radius:99px;background:#f59e0b;transition:width 0.3s"></div>
+  </div>
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:16px;padding:22px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+      <span style="font-size:11px;color:${C_.mut}">Question ${q+1}</span>
+      <span class="${curr.d==="Easy"?"tag-easy":curr.d==="Medium"?"tag-med":"tag-hard"}" style="font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600">${curr.d}</span>
+    </div>
+    <p style="font-weight:600;font-size:14px;margin-bottom:18px;color:${C_.txt};line-height:1.5">${curr.q}</p>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      ${curr.o.map((opt,j)=>{
+        let bg=C_.surf2,border=`1px solid ${C_.bord}`,color=C_.mut;
+        if(revealed!==null){
+          if(j===curr.a){bg=state.dark?"rgba(34,197,94,0.15)":"#f0fdf4";border="1px solid rgba(34,197,94,0.5)";color="#4ade80";}
+          else if(j===revealed){bg=state.dark?"rgba(239,68,68,0.15)":"#fff1f2";border="1px solid rgba(239,68,68,0.5)";color="#f87171";}
+        }
+        return `<button class="btn" data-action="quizAnswer" data-idx="${j}" style="text-align:left;padding:11px 14px;border-radius:10px;border:${border};background:${bg};color:${color};font-size:13px;cursor:${revealed===null?"pointer":"default"};font-family:Georgia,serif;width:100%">
+          <span style="font-family:monospace;font-weight:bold;margin-right:7px">${["A","B","C","D"][j]}.</span>${opt}
+        </button>`;
+      }).join("")}
+    </div>
+    ${revealed!==null?`
+    <div style="margin-top:14px;padding:12px;border-radius:10px;background:${state.dark?"rgba(30,58,138,0.2)":"#eff6ff"};border:1px solid ${state.dark?"#1e3a5f":"#bfdbfe"};font-size:12px">
+      <p style="color:#60a5fa;font-weight:bold;margin-bottom:5px">💡 Explanation:</p>
+      <p style="color:${C_.mut}">${curr.e}</p>
+    </div>
+    <button class="btn" data-action="quizNext" style="margin-top:12px;width:100%;padding:11px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-size:13px;font-family:Georgia,serif">
+      ${q+1<shuffled.length?"Next Question →":"See Results 🏆"}
+    </button>`:""}
+  </div>
+</div>`;
+}
+
+function mockHtml(C_){
+  const {q,all,answers,done,revealed}=state.mock;
+  if(!all||all.length===0)return `<div style="padding:24px;text-align:center;color:${C_.mut}">Loading mock test...</div>`;
+
+  if(done){
+    const score=answers.reduce((acc,a,i)=>acc+(a===all[i].a?1:0),0);
+    const pct=Math.round((score/all.length)*100);
+    return `
+<div style="padding:24px;max-width:620px;margin:0 auto">
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:18px;padding:36px;text-align:center">
+    <div style="font-size:60px;margin-bottom:14px">${pct>=80?"🏆":pct>=60?"🌟":"📖"}</div>
+    <h2 style="font-size:22px;font-weight:bold;color:#f59e0b;margin-bottom:7px">Full Mock Test Complete!</h2>
+    <p style="font-size:36px;font-weight:bold;color:${C_.txt};margin-bottom:4px">${score}/${all.length}</p>
+    <p style="color:${C_.mut};font-size:16px;margin-bottom:7px">${pct}%</p>
+    <p style="color:${C_.mut};font-size:12px;margin-bottom:22px">${pct>=80?"Excellent! Ready for exam! 🎉":pct>=60?"Good effort! Review weak areas.":"Keep practicing! Review all topics."}</p>
+    <div style="background:${C_.surf2};border-radius:99px;height:7px;margin-bottom:22px">
+      <div style="height:7px;border-radius:99px;background:${pct>=80?"#22c55e":pct>=60?"#f59e0b":"#ef4444"};width:${pct}%"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" data-action="startMock" style="padding:9px 18px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-family:Georgia,serif">🔄 New Mock Test</button>
+      <button class="btn" data-action="backToTopics" style="padding:9px 18px;border-radius:10px;border:1px solid ${C_.bord};color:${C_.mut};background:none;font-family:Georgia,serif">← Topics</button>
+    </div>
+  </div>
+</div>`;
+  }
+
+  const curr=all[q];
+  return `
+<div style="padding:24px;max-width:620px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <button class="btn" data-action="backToTopics" style="background:none;border:none;color:${C_.mut};font-size:13px;font-family:Georgia,serif">← Exit</button>
+    <span style="font-weight:bold;color:#f59e0b;font-size:15px">🎯 Full Mock Test</span>
+    <span style="font-size:12px;color:${C_.mut}">${q+1}/${all.length}</span>
+  </div>
+  <div style="background:${C_.surf2};border-radius:99px;height:4px;margin-bottom:6px">
+    <div style="width:${(q/all.length)*100}%;height:4px;border-radius:99px;background:#f59e0b;transition:width 0.3s"></div>
+  </div>
+  <p style="font-size:11px;color:${C_.mut};text-align:right;margin-bottom:14px">${all.length-q} questions remaining</p>
+  <div style="background:${C_.cardBg};border:1px solid ${C_.bord};border-radius:16px;padding:22px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+      <span style="font-size:10px;color:${C_.mut}">From: ${curr.topicTitle}</span>
+      <span class="${curr.d==="Easy"?"tag-easy":curr.d==="Medium"?"tag-med":"tag-hard"}" style="font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600">${curr.d}</span>
+    </div>
+    <p style="font-weight:600;font-size:14px;margin-bottom:18px;color:${C_.txt};line-height:1.5">${curr.q}</p>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      ${curr.o.map((opt,j)=>{
+        let bg=C_.surf2,border=`1px solid ${C_.bord}`,color=C_.mut;
+        if(revealed!==null&&revealed!==undefined){
+          if(j===curr.a){bg=state.dark?"rgba(34,197,94,0.15)":"#f0fdf4";border="1px solid rgba(34,197,94,0.5)";color="#4ade80";}
+          else if(j===revealed){bg=state.dark?"rgba(239,68,68,0.15)":"#fff1f2";border="1px solid rgba(239,68,68,0.5)";color="#f87171";}
+        }
+        return `<button class="btn" data-action="mockAnswer" data-idx="${j}" style="text-align:left;padding:11px 14px;border-radius:10px;border:${border};background:${bg};color:${color};font-size:13px;cursor:${revealed==null?"pointer":"default"};font-family:Georgia,serif;width:100%">
+          <span style="font-family:monospace;font-weight:bold;margin-right:7px">${["A","B","C","D"][j]}.</span>${opt}
+        </button>`;
+      }).join("")}
+    </div>
+    ${revealed!==null&&revealed!==undefined?`
+    <div style="margin-top:12px;padding:11px;border-radius:9px;background:${state.dark?"rgba(30,58,138,0.2)":"#eff6ff"};border:1px solid ${state.dark?"#1e3a5f":"#bfdbfe"};font-size:12px">
+      <p style="color:${revealed===curr.a?"#4ade80":"#f87171"};font-weight:bold;margin-bottom:4px">${revealed===curr.a?"✅ Correct!":"❌ Incorrect!"}</p>
+      <p style="color:${C_.mut}">${curr.e}</p>
+    </div>
+    <button class="btn" data-action="mockNext" style="margin-top:11px;width:100%;padding:11px;border-radius:10px;background:#f59e0b;color:#000;font-weight:bold;border:none;font-size:13px;font-family:Georgia,serif">
+      ${q+1<all.length?"Next →":"Finish Test 🏆"}
+    </button>`:""}
+  </div>
+</div>`;
+}
+
+// ===================== INIT =====================
+render();
+</script>
+</body>
+</html>

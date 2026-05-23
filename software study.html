@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering – BCA Sem 4 | Premium Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT TOKENS
+============================================================ */
+:root {
+  --bg:        #080c14;
+  --bg2:       #0d1220;
+  --bg3:       #111827;
+  --card:      #131b2e;
+  --card2:     #1a2540;
+  --border:    rgba(99,179,237,0.14);
+  --border2:   rgba(99,179,237,0.08);
+  --accent:    #3b82f6;
+  --accent2:   #60a5fa;
+  --cyan:      #22d3ee;
+  --gold:      #f59e0b;
+  --green:     #10b981;
+  --red:       #ef4444;
+  --purple:    #a78bfa;
+  --text:      #e2e8f0;
+  --muted:     #64748b;
+  --muted2:    #94a3b8;
+  --sidebar-w: 260px;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius:    12px;
+  --radius-lg: 18px;
+}
+
+/* ============================================================
+   RESET
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 3px; }
+a { color: var(--accent2); text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+
+/* ============================================================
+   LAYOUT
+============================================================ */
+.shell { display: flex; min-height: 100vh; }
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 200;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+.sidebar-logo {
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo .logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #1d4ed8, #0891b2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 10px;
+}
+.sidebar-logo h1 {
+  font-family: var(--font-head);
+  font-size: 17px; font-weight: 800;
+  background: linear-gradient(90deg, var(--accent2), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.2; margin-bottom: 3px;
+}
+.sidebar-logo p { font-size: 11px; color: var(--muted); }
+
+.sidebar-section { padding: 12px 12px 4px; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  font-size: 13.5px; font-weight: 600;
+  color: var(--muted2);
+  border: none; background: none;
+  width: 100%; text-align: left;
+  border-radius: 8px; margin: 1px 8px; width: calc(100% - 16px);
+  transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(59,130,246,0.08); color: var(--text); }
+.nav-item.active { background: rgba(59,130,246,0.15); color: var(--accent2); }
+.nav-item .ni { font-size: 18px; width: 22px; text-align: center; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--card2); border-radius: 10px; padding: 2px 7px; font-size: 10px; color: var(--muted2); }
+
+/* MAIN */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* TOP BAR */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.topbar-title {
+  font-family: var(--font-head);
+  font-size: 15px; font-weight: 700; color: var(--text);
+  flex: 1;
+}
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  width: 260px;
+}
+.search-box input {
+  background: none; border: none; color: var(--text);
+  font-family: var(--font-body); font-size: 13px; outline: none; flex: 1;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-icon { color: var(--muted); font-size: 16px; }
+.topbar-btn {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted2); border-radius: 8px; padding: 7px 12px;
+  font-size: 13px; transition: all 0.15s;
+}
+.topbar-btn:hover { border-color: var(--accent); color: var(--accent2); }
+.hamburger { display: none; background: none; border: none; color: var(--accent2); font-size: 22px; }
+
+/* CONTENT */
+.content { padding: 32px; flex: 1; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================================
+   TYPOGRAPHY
+============================================================ */
+.page-header { margin-bottom: 28px; }
+.page-header h2 {
+  font-family: var(--font-head);
+  font-size: 28px; font-weight: 800;
+  background: linear-gradient(135deg, var(--text), var(--muted2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+.page-header p { font-size: 14px; color: var(--muted2); }
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: 16px; font-weight: 700; color: var(--accent2);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ============================================================
+   CARDS / GRID
+============================================================ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+.card-hover { transition: all 0.2s; }
+.card-hover:hover { transform: translateY(-2px); border-color: rgba(59,130,246,0.3); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+/* ============================================================
+   HOME PAGE
+============================================================ */
+.hero-banner {
+  background: linear-gradient(135deg, #0f1f3d 0%, #0d1f33 40%, #0c1a2e 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 40px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-banner::after {
+  content: '';
+  position: absolute; bottom: -40px; left: 30%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(34,211,238,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-banner h1 {
+  font-family: var(--font-head);
+  font-size: 36px; font-weight: 800;
+  background: linear-gradient(90deg, #93c5fd, #22d3ee, #818cf8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+  position: relative; z-index: 1;
+}
+.hero-banner .hero-sub { font-size: 15px; color: var(--muted2); margin-bottom: 20px; position: relative; z-index: 1; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+.badge {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid;
+}
+.badge-blue { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.3); color: var(--accent2); }
+.badge-gold { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.3); color: var(--gold); }
+.badge-cyan { background: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.25); color: var(--cyan); }
+.badge-purple { background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.25); color: var(--purple); }
+.badge-green { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.25); color: var(--green); }
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+  transition: all 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--sc-color, var(--accent));
+  border-radius: 3px 3px 0 0;
+}
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 32px; font-weight: 800;
+  color: var(--sc-color, var(--accent2));
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.nav-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.nav-card:hover { border-color: rgba(59,130,246,0.4); background: var(--card2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.nav-card .icon { font-size: 32px; }
+.nav-card h3 { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--text); }
+.nav-card p { font-size: 12px; color: var(--muted); }
+
+.tip-box {
+  background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(34,211,238,0.06));
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.tip-box p { font-size: 14px; color: var(--muted2); line-height: 1.7; }
+.tip-box strong { color: var(--cyan); }
+
+/* ============================================================
+   SYLLABUS PAGE
+============================================================ */
+.unit-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.unit-card:hover { border-color: rgba(59,130,246,0.25); }
+.unit-header {
+  padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+.unit-left { display: flex; align-items: center; gap: 14px; }
+.unit-num {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 14px; font-weight: 800; color: white;
+  flex-shrink: 0;
+}
+.unit-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); }
+.unit-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.unit-body { padding: 0 22px 18px; display: none; }
+.unit-body.open { display: block; }
+.topic-chip {
+  display: inline-block;
+  background: var(--card2); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 4px 12px;
+  font-size: 12px; color: var(--muted2);
+  margin: 4px 4px 0 0;
+}
+.chevron { transition: transform 0.25s; color: var(--muted); font-size: 18px; }
+.chevron.open { transform: rotate(180deg); }
+
+/* ============================================================
+   NOTES PAGE
+============================================================ */
+.note-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.note-header {
+  padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+}
+.note-header h3 { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); }
+.note-body { padding: 0 22px 20px; display: none; }
+.note-body.open { display: block; }
+.note-body p { font-size: 14px; color: #cbd5e1; line-height: 1.8; margin-bottom: 12px; }
+.note-body h4 { font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--accent2); margin: 16px 0 8px; }
+.note-body h5 { font-size: 13px; font-weight: 700; color: var(--cyan); margin: 12px 0 6px; }
+
+.def-box {
+  background: rgba(34,211,238,0.07);
+  border-left: 3px solid var(--cyan);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.def-box p { font-size: 13px; color: var(--cyan); font-style: italic; margin: 0; }
+
+.exam-tag {
+  display: inline-block;
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--gold);
+  border-radius: 6px; padding: 3px 10px;
+  font-size: 11px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.exam-tag-green {
+  background: rgba(16,185,129,0.12);
+  border-color: rgba(16,185,129,0.25);
+  color: var(--green);
+}
+
+.kp-list { list-style: none; margin: 8px 0; }
+.kp-list li {
+  font-size: 13.5px; color: #cbd5e1;
+  padding: 5px 0;
+  display: flex; align-items: flex-start; gap: 10px;
+  line-height: 1.6;
+}
+.kp-list li::before {
+  content: '▸';
+  color: var(--accent2); font-size: 12px; margin-top: 3px; flex-shrink: 0;
+}
+
+.compare-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.compare-table th { background: rgba(59,130,246,0.15); color: var(--accent2); padding: 10px 14px; text-align: left; font-weight: 700; }
+.compare-table td { padding: 9px 14px; border-bottom: 1px solid var(--border2); color: var(--muted2); }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.note-divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+.formula-box {
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 13px; color: var(--purple);
+}
+
+.memory-box {
+  background: rgba(245,158,11,0.07);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 10px;
+  padding: 12px 16px; margin: 10px 0;
+}
+.memory-box p { font-size: 13px; color: var(--gold); margin: 0; }
+
+/* ============================================================
+   QUESTIONS PAGE
+============================================================ */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.filter-btn {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 7px 16px;
+  font-size: 12px; font-weight: 600; color: var(--muted2);
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent2); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.q-card:hover { border-color: rgba(59,130,246,0.3); }
+.q-card.open { border-color: rgba(59,130,246,0.3); background: var(--card2); }
+.q-stars { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+.q-text { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 8px; }
+.q-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.q-chip {
+  font-size: 11px; padding: 3px 10px; border-radius: 10px;
+  background: rgba(59,130,246,0.12); color: var(--accent2);
+}
+.q-chip.gold { background: rgba(245,158,11,0.12); color: var(--gold); }
+.q-chip.green { background: rgba(16,185,129,0.12); color: var(--green); }
+.q-answer { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.q-answer.open { display: block; }
+.q-answer p { font-size: 13.5px; color: var(--muted2); line-height: 1.8; margin-bottom: 10px; }
+.q-answer h5 { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--cyan); margin: 12px 0 6px; }
+.q-answer ul { list-style: none; }
+.q-answer ul li { font-size: 13.5px; color: var(--muted2); padding: 4px 0; padding-left: 14px; position: relative; line-height: 1.6; }
+.q-answer ul li::before { content: '›'; color: var(--accent2); position: absolute; left: 0; }
+.q-answer .conclusion { 
+  background: rgba(16,185,129,0.07);
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px; margin-top: 10px;
+  font-size: 13px; color: var(--green); font-style: italic;
+}
+
+/* ============================================================
+   MCQ PAGE
+============================================================ */
+.mcq-wrapper { max-width: 800px; }
+.mcq-topbar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.mcq-timer { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--gold); }
+.mcq-score { font-size: 14px; color: var(--muted2); text-align: right; }
+.mcq-score span { font-family: var(--font-head); font-size: 22px; font-weight: 800; color: var(--green); }
+.prog-track { height: 5px; background: var(--card2); border-radius: 3px; margin-bottom: 20px; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 3px; transition: width 0.4s ease; }
+.mcq-q-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 16px;
+}
+.mcq-q-num { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.mcq-q-text { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.6; margin-bottom: 20px; }
+.mcq-opt {
+  display: block; width: 100%; text-align: left;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 16px;
+  margin-bottom: 10px;
+  font-size: 14px; color: var(--text);
+  font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.mcq-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(59,130,246,0.08); }
+.mcq-opt.correct { background: rgba(16,185,129,0.12); border-color: var(--green); color: var(--green); }
+.mcq-opt.wrong { background: rgba(239,68,68,0.1); border-color: var(--red); color: var(--red); }
+.mcq-explanation {
+  display: none;
+  background: rgba(34,211,238,0.07);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13px; color: var(--cyan); margin-top: 6px;
+  line-height: 1.6;
+}
+.mcq-explanation.show { display: block; }
+.mcq-nav { display: flex; gap: 10px; }
+.mcq-nav button {
+  flex: 1; padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card2); color: var(--text);
+  font-size: 14px; font-weight: 600;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.mcq-nav button:hover { background: var(--accent); border-color: var(--accent); color: white; }
+.mcq-result {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center; display: none;
+}
+.mcq-result.show { display: block; }
+.result-score { font-family: var(--font-head); font-size: 64px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.result-msg { font-size: 16px; color: var(--muted2); margin-bottom: 24px; }
+.result-restart {
+  background: var(--accent); border: none; border-radius: 10px;
+  padding: 12px 28px; color: white;
+  font-family: var(--font-head); font-size: 15px; font-weight: 700;
+  transition: all 0.15s;
+}
+.result-restart:hover { background: #2563eb; transform: translateY(-1px); }
+
+/* ============================================================
+   STRATEGY PAGE
+============================================================ */
+.strategy-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.strategy-card h3 {
+  font-family: var(--font-head);
+  font-size: 16px; font-weight: 700; color: var(--accent2);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.week-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; }
+.day-cell {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+}
+.day-cell .day-label { font-size: 11px; font-weight: 700; color: var(--accent2); margin-bottom: 6px; }
+.day-cell .day-content { font-size: 11px; color: var(--muted2); line-height: 1.4; }
+.tip-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border2);
+  font-size: 13.5px; color: var(--muted2); line-height: 1.6;
+}
+.tip-row:last-child { border-bottom: none; }
+.tip-num {
+  background: var(--accent); color: white;
+  border-radius: 50%; width: 22px; height: 22px;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.weight-row { margin-bottom: 12px; }
+.weight-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted2); margin-bottom: 5px; }
+.weight-bar { height: 7px; background: var(--card2); border-radius: 4px; }
+.weight-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); border-radius: 4px; }
+
+/* ============================================================
+   DIAGRAMS PAGE
+============================================================ */
+.diagram-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.diagram-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+.diagram-card h3 {
+  font-family: var(--font-head);
+  font-size: 15px; font-weight: 700; color: var(--accent2);
+  margin-bottom: 16px;
+}
+.diagram-svg { width: 100%; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 1100px) {
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .week-grid { grid-template-columns: repeat(4,1fr); }
+  .diagram-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { transform: translateX(-260px); width: 260px; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .hamburger { display: flex; }
+  .content { padding: 20px 16px; }
+  .topbar { padding: 12px 16px; }
+  .search-box { width: 180px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(2,1fr); }
+  .hero-banner { padding: 24px 22px; }
+  .hero-banner h1 { font-size: 26px; }
+}
+@media (max-width: 600px) {
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .search-box { display: none; }
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.page.active { animation: fadeIn 0.25s ease; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+.pulse { animation: pulse 2s infinite; }
+
+/* ============================================================
+   OVERLAY
+============================================================ */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 150; }
+.overlay.open { display: block; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📘</div>
+    <h1>SE Exam Prep</h1>
+    <p>BCA Sem 4 · C4461C3 · ITM(SLS) Baroda</p>
+  </div>
+
+  <div class="sidebar-section">Main</div>
+  <button class="nav-item active" id="n0" onclick="goPage(0)"><span class="ni">🏠</span> Dashboard</button>
+  <button class="nav-item" id="n1" onclick="goPage(1)"><span class="ni">📖</span> Syllabus <span class="nav-badge">8</span></button>
+
+  <div class="sidebar-section">Study</div>
+  <button class="nav-item" id="n2" onclick="goPage(2)"><span class="ni">📝</span> Detailed Notes <span class="nav-badge">8</span></button>
+  <button class="nav-item" id="n3" onclick="goPage(3)"><span class="ni">⭐</span> Important Qs <span class="nav-badge">24</span></button>
+  <button class="nav-item" id="n4" onclick="goPage(4)"><span class="ni">🧠</span> MCQ Quiz <span class="nav-badge">25</span></button>
+
+  <div class="sidebar-section">Tools</div>
+  <button class="nav-item" id="n5" onclick="goPage(5)"><span class="ni">🎯</span> Exam Strategy</button>
+  <button class="nav-item" id="n6" onclick="goPage(6)"><span class="ni">🗺️</span> Diagrams</button>
+</aside>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search topics…" id="searchInput" oninput="handleSearch(this.value)">
+    </div>
+    <button class="topbar-btn" id="themeBtn" onclick="toggleDark()">🌙 Dark</button>
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content">
+
+    <!-- ============ PAGE 0: HOME ============ -->
+    <div class="page active" id="page0">
+      <div class="hero-banner">
+        <h1>Software Engineering</h1>
+        <p class="hero-sub">BCA Semester 4 · Course Code: C4461C3 · ITM(SLS) Baroda University</p>
+        <div class="badge-row">
+          <span class="badge badge-gold">8 Units</span>
+          <span class="badge badge-cyan">40 Hours</span>
+          <span class="badge badge-blue">150 Total Marks</span>
+          <span class="badge badge-purple">3 Credits</span>
+          <span class="badge badge-green">25 MCQs</span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="stat-card" style="--sc-color:#3b82f6">
+          <div class="stat-num">20</div>
+          <div class="stat-label">Section A – MCQs</div>
+        </div>
+        <div class="stat-card" style="--sc-color:#10b981">
+          <div class="stat-num">80</div>
+          <div class="stat-label">Sections B–E Descriptive</div>
+        </div>
+        <div class="stat-card" style="--sc-color:#f59e0b">
+          <div class="stat-num">60</div>
+          <div class="stat-label">Internal Assessment</div>
+        </div>
+        <div class="stat-card" style="--sc-color:#a78bfa">
+          <div class="stat-num">40</div>
+          <div class="stat-label">External Theory</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <p>🔥 Focus on <strong>SDLC, Agile Model, SRS, UML Diagrams, COCOMO, Testing Types, and Software Maintenance</strong> — these topics appear in almost every section of the exam. Ensure you can draw diagrams for SDLC, Spiral Model, Agile Cycle, and Testing Pyramid.</p>
+      </div>
+
+      <div class="section-title">📌 Quick Navigation</div>
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="nav-card" onclick="goPage(1)">
+          <div class="icon">📖</div>
+          <h3>Syllabus</h3>
+          <p>Unit-wise expandable topics</p>
+        </div>
+        <div class="nav-card" onclick="goPage(2)">
+          <div class="icon">📝</div>
+          <h3>Detailed Notes</h3>
+          <p>Full explanations + tables</p>
+        </div>
+        <div class="nav-card" onclick="goPage(3)">
+          <div class="icon">⭐</div>
+          <h3>Important Questions</h3>
+          <p>Rated by exam priority</p>
+        </div>
+        <div class="nav-card" onclick="goPage(4)">
+          <div class="icon">🧠</div>
+          <h3>MCQ Quiz</h3>
+          <p>25 Questions · 20 min timer</p>
+        </div>
+        <div class="nav-card" onclick="goPage(5)">
+          <div class="icon">🎯</div>
+          <h3>Exam Strategy</h3>
+          <p>Study plan + writing tips</p>
+        </div>
+        <div class="nav-card" onclick="goPage(6)">
+          <div class="icon">🗺️</div>
+          <h3>Diagrams</h3>
+          <p>SDLC, UML, Testing, Agile</p>
+        </div>
+      </div>
+
+      <div class="section-title">🏆 Top Priority Topics</div>
+      <div class="grid-2">
+        <div class="card">
+          <h4 style="font-family:var(--font-head);font-size:14px;color:var(--gold);margin-bottom:12px;">⭐ Must Know</h4>
+          <ul class="kp-list">
+            <li>SDLC – All 6 phases with diagram</li>
+            <li>Agile Model – 4 Values + 12 Principles</li>
+            <li>SRS – Structure, Contents, Characteristics</li>
+            <li>Black-box vs White-box Testing</li>
+            <li>COCOMO – 3 types with formula</li>
+            <li>Cohesion and Coupling – definitions + types</li>
+            <li>Software Maintenance – 4 types</li>
+            <li>UML – any 3 diagrams with examples</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4 style="font-family:var(--font-head);font-size:14px;color:var(--cyan);margin-bottom:12px;">🔁 Repeated in Exams</h4>
+          <ul class="kp-list">
+            <li>Waterfall vs Agile – comparison table</li>
+            <li>Spiral Model with diagram + phases</li>
+            <li>Functional vs Non-functional Requirements</li>
+            <li>CASE Tools – types + examples</li>
+            <li>Software Metrics – product, process, project</li>
+            <li>Reverse Engineering vs Forward Engineering</li>
+            <li>Regression Testing – when and why</li>
+            <li>SCM Process – activities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PAGE 1: SYLLABUS ============ -->
+    <div class="page" id="page1">
+      <div class="page-header">
+        <h2>📖 Unit-wise Syllabus</h2>
+        <p>Click on any unit to expand and view all topics covered</p>
+      </div>
+      <div id="syllabusContainer"></div>
+    </div>
+
+    <!-- ============ PAGE 2: NOTES ============ -->
+    <div class="page" id="page2">
+      <div class="page-header">
+        <h2>📝 Detailed Study Notes</h2>
+        <p>Comprehensive notes for all 8 units — exam-oriented with definitions, comparisons & key points</p>
+      </div>
+      <div id="notesContainer"></div>
+    </div>
+
+    <!-- ============ PAGE 3: QUESTIONS ============ -->
+    <div class="page" id="page3">
+      <div class="page-header">
+        <h2>⭐ Important Questions</h2>
+        <p>Rated by importance — click any question to reveal a full exam-style answer</p>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div id="qContainer"></div>
+    </div>
+
+    <!-- ============ PAGE 4: MCQ ============ -->
+    <div class="page" id="page4">
+      <div class="page-header">
+        <h2>🧠 MCQ Quiz</h2>
+        <p>25 questions · 20-minute timer · Explanations after each answer</p>
+      </div>
+      <div class="mcq-wrapper">
+        <div class="mcq-topbar">
+          <div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;">Time Left</div>
+            <div class="mcq-timer" id="timerDisp">20:00</div>
+          </div>
+          <div class="mcq-score">
+            Score: <span id="scoreDisp">0</span>/25<br>
+            <span style="font-size:12px;color:var(--muted);">Q <span id="qNumDisp">1</span> of 25</span>
+          </div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill" style="width:4%"></div></div>
+        <div id="mcqBox"></div>
+        <div class="mcq-result" id="mcqResult">
+          <div class="result-score" id="resultScore">0/25</div>
+          <div class="result-msg" id="resultMsg">Quiz complete!</div>
+          <button class="result-restart" onclick="restartQuiz()">🔄 Restart Quiz</button>
+        </div>
+        <div class="mcq-nav" id="mcqNav">
+          <button onclick="prevQ()">← Prev</button>
+          <button onclick="nextQ()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PAGE 5: STRATEGY ============ -->
+    <div class="page" id="page5">
+      <div class="page-header">
+        <h2>🎯 Exam Strategy</h2>
+        <p>Smart preparation plan, writing tips, and memory tricks</p>
+      </div>
+
+      <div class="strategy-card">
+        <h3>📅 7-Day Study Plan</h3>
+        <div class="week-grid">
+          <div class="day-cell"><div class="day-label">Day 1</div><div class="day-content">Unit 1 & 2<br>Intro + Process Models</div></div>
+          <div class="day-cell"><div class="day-label">Day 2</div><div class="day-content">Unit 3 & 4<br>SRS + Project Planning</div></div>
+          <div class="day-cell"><div class="day-label">Day 3</div><div class="day-content">Unit 5 & 6<br>Design + UML</div></div>
+          <div class="day-cell"><div class="day-label">Day 4</div><div class="day-content">Unit 7<br>Testing Strategies</div></div>
+          <div class="day-cell"><div class="day-label">Day 5</div><div class="day-content">Unit 8<br>Maintenance + SCM</div></div>
+          <div class="day-cell"><div class="day-label">Day 6</div><div class="day-content">Revise All<br>+ MCQ Practice</div></div>
+          <div class="day-cell"><div class="day-label">Day 7</div><div class="day-content">Diagrams<br>+ Important Qs</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="strategy-card">
+          <h3>📊 Unit Weightage</h3>
+          <div id="weightageList"></div>
+        </div>
+        <div class="strategy-card">
+          <h3>✍️ Writing Tips – 5-Mark Answers</h3>
+          <div class="tip-row"><div class="tip-num">1</div><div>Start with a definition: <em style="color:var(--accent2)">"SDLC is a systematic process…"</em></div></div>
+          <div class="tip-row"><div class="tip-num">2</div><div>Add a diagram wherever possible — examiners reward visuals (+2 marks impact)</div></div>
+          <div class="tip-row"><div class="tip-num">3</div><div>Write 3–4 key points in structured bullet format</div></div>
+          <div class="tip-row"><div class="tip-num">4</div><div>Add advantages/disadvantages if applicable</div></div>
+          <div class="tip-row"><div class="tip-num">5</div><div>End with a one-line conclusion summarizing the concept</div></div>
+          <div class="tip-row"><div class="tip-num">6</div><div>For 10-mark: add comparison table + real-world example</div></div>
+        </div>
+      </div>
+
+      <div class="strategy-card">
+        <h3>💡 Memory Tricks</h3>
+        <div class="tip-row"><div style="color:var(--gold);font-size:18px;">💡</div><div><strong style="color:var(--accent2)">SDLC phases:</strong> <em>"Please Rush Development, Testing, Maintenance"</em> → Planning, Requirements, Design, Testing, Maintenance</div></div>
+        <div class="tip-row"><div style="color:var(--gold);font-size:18px;">💡</div><div><strong style="color:var(--accent2)">Agile 4 values:</strong> Individuals > Processes · Working SW > Documentation · Customer Collab > Contract · Responding to Change > Plans</div></div>
+        <div class="tip-row"><div style="color:var(--gold);font-size:18px;">💡</div><div><strong style="color:var(--accent2)">High Cohesion = GOOD · Low Coupling = GOOD</strong> — think "tight team, independent modules"</div></div>
+        <div class="tip-row"><div style="color:var(--gold);font-size:18px;">💡</div><div><strong style="color:var(--accent2)">COCOMO:</strong> COnstructive COst MOdel — Organic / Semi-detached / Embedded based on complexity</div></div>
+        <div class="tip-row"><div style="color:var(--gold);font-size:18px;">💡</div><div><strong style="color:var(--accent2)">Testing order (bottom-up):</strong> Unit → Integration → System → Acceptance</div></div>
+      </div>
+
+      <div class="strategy-card">
+        <h3>🏷️ Top MCQ Topics</h3>
+        <div class="badge-row">
+          <span class="badge badge-gold">SDLC</span>
+          <span class="badge badge-blue">COCOMO</span>
+          <span class="badge badge-cyan">Testing Types</span>
+          <span class="badge badge-blue">CASE Tools</span>
+          <span class="badge badge-gold">Agile Manifesto</span>
+          <span class="badge badge-purple">UML Diagrams</span>
+          <span class="badge badge-cyan">Cohesion/Coupling</span>
+          <span class="badge badge-green">SCM</span>
+          <span class="badge badge-blue">Maintenance Types</span>
+          <span class="badge badge-purple">WinRunner/LoadRunner</span>
+          <span class="badge badge-gold">Software Metrics</span>
+          <span class="badge badge-green">Reverse Engineering</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PAGE 6: DIAGRAMS ============ -->
+    <div class="page" id="page6">
+      <div class="page-header">
+        <h2>🗺️ Visual Diagrams</h2>
+        <p>All key diagrams for Software Engineering — memorize these for exam</p>
+      </div>
+      <div class="diagram-grid">
+
+        <div class="diagram-card">
+          <h3>SDLC – Software Development Life Cycle</h3>
+          <svg viewBox="0 0 300 360" class="diagram-svg">
+            <defs>
+              <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#3b82f6"/>
+              </marker>
+            </defs>
+            <g><rect x="80" y="10" width="140" height="40" rx="8" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="150" y="35" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="bold" font-family="Syne,sans-serif">1. Planning</text></g>
+            <line x1="150" y1="50" x2="150" y2="72" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a1)"/>
+            <g><rect x="80" y="72" width="140" height="40" rx="8" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="150" y="97" text-anchor="middle" fill="#67e8f9" font-size="13" font-weight="bold" font-family="Syne,sans-serif">2. Requirements</text></g>
+            <line x1="150" y1="112" x2="150" y2="134" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a1)"/>
+            <g><rect x="80" y="134" width="140" height="40" rx="8" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="150" y="159" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="bold" font-family="Syne,sans-serif">3. Design</text></g>
+            <line x1="150" y1="174" x2="150" y2="196" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a1)"/>
+            <g><rect x="80" y="196" width="140" height="40" rx="8" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="150" y="221" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="bold" font-family="Syne,sans-serif">4. Development</text></g>
+            <line x1="150" y1="236" x2="150" y2="258" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a1)"/>
+            <g><rect x="80" y="258" width="140" height="40" rx="8" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="150" y="283" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="bold" font-family="Syne,sans-serif">5. Testing</text></g>
+            <line x1="150" y1="298" x2="150" y2="318" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a1)"/>
+            <g><rect x="80" y="318" width="140" height="36" rx="8" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="150" y="341" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="bold" font-family="Syne,sans-serif">6. Maintenance</text></g>
+            <path d="M80,336 Q18,336 18,186 Q18,30 80,30" stroke="#3b82f6" stroke-width="1" stroke-dasharray="5,3" fill="none" marker-end="url(#a1)"/>
+            <text x="10" y="188" fill="#3b82f6" font-size="11" text-anchor="middle">↺</text>
+          </svg>
+        </div>
+
+        <div class="diagram-card">
+          <h3>Waterfall Model</h3>
+          <svg viewBox="0 0 300 320" class="diagram-svg">
+            <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#22d3ee"/></marker></defs>
+            <rect x="60" y="10" width="180" height="36" rx="6" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="150" y="33" text-anchor="middle" fill="#93c5fd" font-size="12" font-family="Syne,sans-serif" font-weight="bold">Requirements</text>
+            <line x1="150" y1="46" x2="150" y2="64" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#a2)"/>
+            <rect x="60" y="64" width="180" height="36" rx="6" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="150" y="87" text-anchor="middle" fill="#67e8f9" font-size="12" font-family="Syne,sans-serif" font-weight="bold">System Design</text>
+            <line x1="150" y1="100" x2="150" y2="118" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#a2)"/>
+            <rect x="60" y="118" width="180" height="36" rx="6" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="150" y="141" text-anchor="middle" fill="#6ee7b7" font-size="12" font-family="Syne,sans-serif" font-weight="bold">Implementation</text>
+            <line x1="150" y1="154" x2="150" y2="172" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#a2)"/>
+            <rect x="60" y="172" width="180" height="36" rx="6" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="150" y="195" text-anchor="middle" fill="#fcd34d" font-size="12" font-family="Syne,sans-serif" font-weight="bold">Integration &amp; Testing</text>
+            <line x1="150" y1="208" x2="150" y2="226" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#a2)"/>
+            <rect x="60" y="226" width="180" height="36" rx="6" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="150" y="249" text-anchor="middle" fill="#fca5a5" font-size="12" font-family="Syne,sans-serif" font-weight="bold">Deployment</text>
+            <line x1="150" y1="262" x2="150" y2="280" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#a2)"/>
+            <rect x="60" y="280" width="180" height="36" rx="6" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="150" y="303" text-anchor="middle" fill="#c4b5fd" font-size="12" font-family="Syne,sans-serif" font-weight="bold">Maintenance</text>
+          </svg>
+        </div>
+
+        <div class="diagram-card">
+          <h3>Testing Pyramid (Bottom-Up)</h3>
+          <svg viewBox="0 0 300 230" class="diagram-svg">
+            <polygon points="150,15 285,205 15,205" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <rect x="10" y="170" width="280" height="38" rx="5" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="150" y="194" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="bold" font-family="Syne,sans-serif">Unit Testing</text>
+            <rect x="40" y="120" width="220" height="38" rx="5" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="150" y="144" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="bold" font-family="Syne,sans-serif">Integration Testing</text>
+            <rect x="75" y="70" width="150" height="38" rx="5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="150" y="94" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="bold" font-family="Syne,sans-serif">System Testing</text>
+            <rect x="105" y="20" width="90" height="38" rx="5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="150" y="44" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="bold" font-family="Syne,sans-serif">Acceptance</text>
+          </svg>
+        </div>
+
+        <div class="diagram-card">
+          <h3>Agile Sprint Cycle</h3>
+          <svg viewBox="0 0 300 230" class="diagram-svg">
+            <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#22d3ee"/></marker></defs>
+            <ellipse cx="150" cy="115" rx="48" ry="30" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="150" y="111" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="bold" font-family="Syne,sans-serif">Sprint</text>
+            <text x="150" y="125" text-anchor="middle" fill="#64748b" font-size="10">2–4 weeks</text>
+            <circle cx="150" cy="24" r="26" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="150" y="21" text-anchor="middle" fill="#67e8f9" font-size="10" font-weight="bold">Plan &amp;</text>
+            <text x="150" y="33" text-anchor="middle" fill="#67e8f9" font-size="10">Backlog</text>
+            <circle cx="255" cy="115" r="26" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="255" y="112" text-anchor="middle" fill="#6ee7b7" font-size="10" font-weight="bold">Build &amp;</text>
+            <text x="255" y="124" text-anchor="middle" fill="#6ee7b7" font-size="10">Test</text>
+            <circle cx="150" cy="205" r="26" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="150" y="202" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="bold">Review</text>
+            <text x="150" y="214" text-anchor="middle" fill="#fcd34d" font-size="10">&amp; Demo</text>
+            <circle cx="45" cy="115" r="26" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="45" y="112" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="bold">Retro-</text>
+            <text x="45" y="124" text-anchor="middle" fill="#fca5a5" font-size="10">spective</text>
+            <path d="M170,46 Q218,70 234,91" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
+            <path d="M238,141 Q218,174 176,196" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
+            <path d="M124,198 Q82,176 63,143" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
+            <path d="M60,89 Q88,56 128,34" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
+          </svg>
+        </div>
+
+        <div class="diagram-card">
+          <h3>Spiral Model</h3>
+          <svg viewBox="0 0 300 260" class="diagram-svg">
+            <ellipse cx="150" cy="130" rx="28" ry="18" fill="rgba(59,130,246,0.3)" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="150" y="134" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">Risk Analysis</text>
+            <ellipse cx="150" cy="130" rx="55" ry="40" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <ellipse cx="150" cy="130" rx="82" ry="62" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <ellipse cx="150" cy="130" rx="110" ry="86" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,3"/>
+            <text x="212" y="92" fill="#67e8f9" font-size="11" font-weight="bold">Planning</text>
+            <text x="215" y="148" fill="#6ee7b7" font-size="11" font-weight="bold">Engineering</text>
+            <text x="22" y="155" fill="#fcd34d" font-size="11" font-weight="bold">Evaluation</text>
+            <text x="28" y="100" fill="#c4b5fd" font-size="11" font-weight="bold">Communication</text>
+            <text x="150" y="252" text-anchor="middle" fill="#64748b" font-size="10">Each loop = one full iteration/phase</text>
+          </svg>
+        </div>
+
+        <div class="diagram-card">
+          <h3>UML Diagram Types</h3>
+          <svg viewBox="0 0 300 200" class="diagram-svg">
+            <rect x="88" y="5" width="124" height="34" rx="6" fill="rgba(59,130,246,0.25)" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="150" y="27" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="bold" font-family="Syne,sans-serif">UML Diagrams</text>
+            <rect x="10" y="58" width="120" height="30" rx="5" fill="rgba(34,211,238,0.15)" stroke="#22d3ee" stroke-width="1"/>
+            <text x="70" y="78" text-anchor="middle" fill="#67e8f9" font-size="11" font-weight="bold">Structural</text>
+            <line x1="150" y1="39" x2="70" y2="58" stroke="#3b82f6" stroke-width="1"/>
+            <rect x="172" y="58" width="120" height="30" rx="5" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1"/>
+            <text x="232" y="78" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">Behavioral</text>
+            <line x1="150" y1="39" x2="232" y2="58" stroke="#3b82f6" stroke-width="1"/>
+            <text x="70" y="112" text-anchor="middle" fill="#94a3b8" font-size="10">Class · Object</text>
+            <text x="70" y="126" text-anchor="middle" fill="#94a3b8" font-size="10">Component · Deployment</text>
+            <text x="232" y="112" text-anchor="middle" fill="#94a3b8" font-size="10">Use Case · Sequence</text>
+            <text x="232" y="126" text-anchor="middle" fill="#94a3b8" font-size="10">Activity · Collaboration</text>
+            <text x="150" y="168" text-anchor="middle" fill="#a78bfa" font-size="11">🔁 Used throughout all SDLC phases</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const syllabus = [
+  {num:1, title:'Introduction to Software Engineering', hours:'4 hrs', topics:['Types of Software (System, Application, Embedded, Web)', 'Characteristics of Good Software (Correctness, Reliability, Efficiency, Maintainability)', 'Attributes of Good Software', 'Software Engineering Costs', 'Software Myths (Management, Developer, Customer)', 'Key Challenges in SE', 'Layered Approach to SE (Process, Methods, Tools, Quality)']},
+  {num:2, title:'Software Development Process Models', hours:'7 hrs', topics:['SDLC – 6 phases with diagram', 'Waterfall Model – sequential, advantages/disadvantages', 'Incremental Model – increments of functionality', 'Spiral Model – risk-driven, 4 quadrants', 'Agile Model – 4 values, 12 principles, Scrum', 'RAD (Rapid Application Development) Model', 'CBSE – Component-Based Software Engineering', 'CASE Tools – types, examples, advantages', 'Roles and Responsibilities in a software team']},
+  {num:3, title:'Requirement Analysis & Specification', hours:'5 hrs', topics:['Functional Requirements – what the system should do', 'Non-functional Requirements – quality attributes', 'Domain Requirements', 'Requirement Elicitation – interviews, surveys, prototyping', 'Requirement Validation – reviews, model checks', 'SRS Document – structure, contents, characteristics', 'Use Case Diagrams – actors, relationships']},
+  {num:4, title:'Software Project Planning', hours:'4 hrs', topics:['Software Metrics – overview and classification', 'Project Metrics – LOC, function points', 'Product Metrics – complexity, coupling', 'Process Metrics – defect density, velocity', 'COCOMO Model – Organic/Semi-detached/Embedded', 'Project Scheduling – Gantt charts, milestones', 'Resource and Risk Management']},
+  {num:5, title:'Software Design Principles', hours:'4 hrs', topics:['Abstraction – procedural, data, control', 'Software Architecture – layered, pipe-and-filter, client-server', 'Modularity – module size and complexity', 'Cohesion – 7 types (coincidental to functional)', 'Coupling – 6 types (content to data)', 'Information Hiding – encapsulation', 'GUI Design – usability heuristics, elements']},
+  {num:6, title:'Overview of UML', hours:'4 hrs', topics:['Class Diagram – attributes, methods, relationships', 'Object Diagram – instance-level view', 'Use Case Diagram – actors, use cases, include/extend', 'Sequence Diagram – time-ordered messages', 'Activity Diagram – workflow and decision flow', 'Component Diagram – physical components', 'Collaboration Diagram – object interactions']},
+  {num:7, title:'Software Coding & Testing', hours:'7 hrs', topics:['Coding Standards – naming, formatting, documentation', 'Code Review – walkthrough, inspection', 'Black-box Testing – boundary value, equivalence partitioning', 'White-box Testing – path testing, basis path', 'Unit Testing – stubs and drivers', 'Integration Testing – top-down, bottom-up, sandwich', 'Regression Testing – re-running test suites', 'Alpha & Beta Testing – pre-release testing', 'WinRunner & LoadRunner – automated testing tools']},
+  {num:8, title:'Software Maintenance & Configuration Management', hours:'5 hrs', topics:['Corrective Maintenance – fixing bugs', 'Adaptive Maintenance – adapting to environment', 'Perfective Maintenance – enhancing performance', 'Preventive Maintenance – avoiding future failures', 'Quick Fix Model', 'Reverse Engineering – recovering design', 'Forward Engineering – redesigning system', 'Re-engineering – restructuring codebase', 'SCM Process – version control, change management']},
+];
+
+const notesData = [
+  {
+    title:'Unit 1 – Introduction to Software Engineering',
+    content:`<span class="exam-tag">⭐ Important for MCQs</span>
+<div class="def-box"><p>Software Engineering is the application of engineering principles to the development of software in a systematic, disciplined, and quantifiable approach to ensure reliability, efficiency, and maintainability.</p></div>
+<h4>Types of Software</h4>
+<ul class="kp-list">
+<li><strong>System Software</strong> – Operating systems, compilers, device drivers (e.g. Windows, Linux, GCC)</li>
+<li><strong>Application Software</strong> – End-user programs (e.g. MS Word, Chrome, Tally)</li>
+<li><strong>Embedded Software</strong> – Software inside hardware devices (ATMs, washing machines, cars)</li>
+<li><strong>Product-line Software</strong> – Software targeting a specific market segment (e.g. SAP for ERP)</li>
+<li><strong>Web/Mobile Applications</strong> – Internet-based apps, SaaS platforms (e.g. Gmail, Swiggy)</li>
+<li><strong>Scientific Software</strong> – Engineering simulations, mathematical computation (e.g. MATLAB)</li>
+</ul>
+<h4>Characteristics of Good Software (CREAM-P)</h4>
+<ul class="kp-list">
+<li><strong>Correctness</strong> – Performs exactly the functions it is supposed to</li>
+<li><strong>Reliability</strong> – Works consistently over time without failure</li>
+<li><strong>Efficiency</strong> – Optimum use of CPU, memory, and bandwidth</li>
+<li><strong>Adaptability</strong> – Easy to modify for new environments</li>
+<li><strong>Maintainability</strong> – Easy to understand and change</li>
+<li><strong>Portability</strong> – Can run on different platforms without major changes</li>
+</ul>
+<div class="memory-box"><p>💡 Memory trick: <strong>C R E A M P</strong> → Correctness, Reliability, Efficiency, Adaptability, Maintainability, Portability</p></div>
+<h4>Software Myths (Very Important – Exam Favourite)</h4>
+<table class="compare-table">
+<tr><th>Type</th><th>Myth</th><th>Reality</th></tr>
+<tr><td>Management</td><td>"Adding more programmers speeds up delivery"</td><td>Adding people late increases coordination overhead (Brooks' Law)</td></tr>
+<tr><td>Developer</td><td>"Once software works, the job is done"</td><td>60–80% of effort goes into maintenance</td></tr>
+<tr><td>Customer</td><td>"General statement of objectives is enough to start"</td><td>Detailed SRS is essential before development</td></tr>
+</table>
+<h4>Layered Approach to SE</h4>
+<ul class="kp-list">
+<li><strong>Quality Focus</strong> – Foundation: commitment to quality</li>
+<li><strong>Process</strong> – Defines the framework holding all layers</li>
+<li><strong>Methods</strong> – Techniques used in each process activity</li>
+<li><strong>Tools</strong> – Automated support for process and methods (CASE tools)</li>
+</ul>`
+  },
+  {
+    title:'Unit 2 – SDLC & Process Models',
+    content:`<span class="exam-tag">⭐ Very Important – Most Questions Come From Here</span>
+<h4>SDLC – Software Development Life Cycle</h4>
+<p>SDLC is a structured process that defines the phases for planning, creating, testing, and deploying software. It provides a systematic methodology to ensure quality and correctness.</p>
+<ul class="kp-list">
+<li><strong>Phase 1 – Planning:</strong> Define scope, feasibility study, resource estimation</li>
+<li><strong>Phase 2 – Requirements:</strong> Gather functional & non-functional requirements, produce SRS</li>
+<li><strong>Phase 3 – Design:</strong> System design (architecture), detailed design (modules, DB schema)</li>
+<li><strong>Phase 4 – Development/Coding:</strong> Write source code, follow coding standards</li>
+<li><strong>Phase 5 – Testing:</strong> Unit, integration, system, and acceptance testing</li>
+<li><strong>Phase 6 – Maintenance:</strong> Corrective, adaptive, perfective, preventive maintenance</li>
+</ul>
+<h4>Waterfall Model</h4>
+<div class="def-box"><p>The Waterfall Model is a linear sequential model where each phase must be completed before the next begins. It is the oldest and most widely known process model.</p></div>
+<ul class="kp-list">
+<li><strong>Advantages:</strong> Simple to understand, well-documented, easy to manage</li>
+<li><strong>Disadvantages:</strong> No working software until late, inflexible to changes, no customer feedback during development</li>
+<li><strong>Best for:</strong> Projects with well-understood, fixed requirements (e.g. embedded systems)</li>
+</ul>
+<h4>Agile Model</h4>
+<div class="def-box"><p>Agile is an iterative and incremental development approach that focuses on delivering working software in short cycles (sprints), with continuous customer collaboration and adaptability to change.</p></div>
+<h5>4 Core Values of Agile Manifesto</h5>
+<ul class="kp-list">
+<li>Individuals and interactions <strong>over</strong> processes and tools</li>
+<li>Working software <strong>over</strong> comprehensive documentation</li>
+<li>Customer collaboration <strong>over</strong> contract negotiation</li>
+<li>Responding to change <strong>over</strong> following a plan</li>
+</ul>
+<h4>Waterfall vs Agile – Comparison</h4>
+<table class="compare-table">
+<tr><th>Feature</th><th>Waterfall</th><th>Agile</th></tr>
+<tr><td>Approach</td><td>Sequential / Linear</td><td>Iterative / Incremental</td></tr>
+<tr><td>Flexibility</td><td>Rigid – hard to change</td><td>Flexible – change welcome</td></tr>
+<tr><td>Customer Involvement</td><td>Low – only at start and end</td><td>High – continuous collaboration</td></tr>
+<tr><td>Documentation</td><td>Heavy documentation required</td><td>Minimal but sufficient</td></tr>
+<tr><td>Testing</td><td>Done at end</td><td>Continuous throughout</td></tr>
+<tr><td>Delivery</td><td>Single delivery at project end</td><td>Frequent working releases</td></tr>
+<tr><td>Best For</td><td>Fixed, clear requirements</td><td>Evolving requirements</td></tr>
+<tr><td>Risk</td><td>High (late discovery)</td><td>Low (early feedback loops)</td></tr>
+</table>
+<h4>Spiral Model</h4>
+<p>The Spiral Model combines iterative development with systematic risk analysis. Each loop of the spiral covers 4 quadrants:</p>
+<ul class="kp-list">
+<li><strong>Quadrant 1 – Communication/Planning:</strong> Define objectives, constraints</li>
+<li><strong>Quadrant 2 – Risk Analysis:</strong> Identify and resolve risks, build prototype if needed</li>
+<li><strong>Quadrant 3 – Engineering:</strong> Develop and test the software</li>
+<li><strong>Quadrant 4 – Evaluation:</strong> Customer evaluates, plan next iteration</li>
+</ul>
+<h4>CASE Tools</h4>
+<div class="def-box"><p>CASE (Computer-Aided Software Engineering) tools are software applications that automate various activities of the software development process.</p></div>
+<table class="compare-table">
+<tr><th>Type</th><th>Example</th><th>Use</th></tr>
+<tr><td>Upper CASE</td><td>Rational Rose, ERWin</td><td>Requirements & Design phase</td></tr>
+<tr><td>Lower CASE</td><td>Eclipse, Visual Studio</td><td>Coding, testing, debugging</td></tr>
+<tr><td>Integrated CASE</td><td>IBM Rational, Enterprise Architect</td><td>Entire SDLC support</td></tr>
+</table>`
+  },
+  {
+    title:'Unit 3 – Requirement Analysis & SRS',
+    content:`<span class="exam-tag">⭐ Very Important</span>
+<h4>Types of Requirements</h4>
+<table class="compare-table">
+<tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+<tr><td>Functional</td><td>What the system MUST DO</td><td>"User can login with email/password"</td></tr>
+<tr><td>Non-Functional</td><td>Quality attributes of the system</td><td>"System responds in under 2 seconds"</td></tr>
+<tr><td>Domain</td><td>Requirements specific to the problem domain</td><td>Banking: "Interest calculated at compound rate"</td></tr>
+</table>
+<h4>Non-Functional Requirement Categories</h4>
+<ul class="kp-list">
+<li><strong>Performance:</strong> Response time, throughput</li>
+<li><strong>Security:</strong> Authentication, encryption</li>
+<li><strong>Reliability:</strong> Mean time between failures</li>
+<li><strong>Usability:</strong> Ease of use, accessibility</li>
+<li><strong>Scalability:</strong> Handle growing users/data</li>
+</ul>
+<h4>Requirement Elicitation Techniques</h4>
+<ul class="kp-list">
+<li><strong>Interviews:</strong> One-on-one discussion with stakeholders</li>
+<li><strong>Surveys/Questionnaires:</strong> Written questions to many users</li>
+<li><strong>Observation:</strong> Watching users in their natural environment</li>
+<li><strong>Prototyping:</strong> Build a rough model and get feedback</li>
+<li><strong>Workshops/JAD:</strong> Joint Application Development sessions</li>
+<li><strong>Document Analysis:</strong> Review existing system documents</li>
+</ul>
+<h4>SRS Document – Software Requirements Specification</h4>
+<div class="def-box"><p>SRS is a formal document that completely describes the behavior of the system to be developed. It serves as a contract between the development team and the client.</p></div>
+<h5>Contents of SRS</h5>
+<ul class="kp-list">
+<li>Introduction – purpose, scope, definitions</li>
+<li>Overall Description – product perspective, functions, constraints</li>
+<li>Specific Requirements – functional and non-functional requirements</li>
+<li>External Interfaces – user, hardware, software interfaces</li>
+<li>Design Constraints – standards, hardware limitations</li>
+</ul>
+<h5>Characteristics of a Good SRS (IEEE 830)</h5>
+<ul class="kp-list">
+<li>Correct – reflects what the system will actually do</li>
+<li>Unambiguous – only one interpretation per requirement</li>
+<li>Complete – all requirements included</li>
+<li>Consistent – no conflicting requirements</li>
+<li>Verifiable – can be tested or validated</li>
+<li>Modifiable – easy to change structure</li>
+<li>Traceable – each requirement traceable to origin</li>
+</ul>`
+  },
+  {
+    title:'Unit 4 – Software Project Planning & COCOMO',
+    content:`<span class="exam-tag">⭐ COCOMO is Exam Favourite</span>
+<h4>Software Metrics</h4>
+<div class="def-box"><p>Software metrics are quantitative measures used to assess the attributes of software processes, products, and projects. They help in planning, controlling, and improving software development.</p></div>
+<h4>Types of Metrics</h4>
+<table class="compare-table">
+<tr><th>Type</th><th>What it Measures</th><th>Examples</th></tr>
+<tr><td>Product Metrics</td><td>Attributes of the software product</td><td>LOC, Function Points, Cyclomatic Complexity</td></tr>
+<tr><td>Process Metrics</td><td>Attributes of the development process</td><td>Defect density, Test coverage, Review rate</td></tr>
+<tr><td>Project Metrics</td><td>Project management attributes</td><td>Cost, schedule, team size, effort</td></tr>
+</table>
+<h4>COCOMO – COnstructive COst MOdel</h4>
+<div class="def-box"><p>COCOMO is a cost estimation model proposed by Barry Boehm (1981). It uses Lines of Code (KLOC) as the primary size measure to estimate effort (person-months) and schedule.</p></div>
+<div class="formula-box">E = a × (KLOC)^b  person-months
+D = c × E^d  months
+P = E / D  persons
+(where a, b, c, d are constants based on project type)</div>
+<table class="compare-table">
+<tr><th>Mode</th><th>Description</th><th>a</th><th>b</th></tr>
+<tr><td>Organic</td><td>Small, well-understood projects</td><td>2.4</td><td>1.05</td></tr>
+<tr><td>Semi-detached</td><td>Medium complexity, mixed experience</td><td>3.0</td><td>1.12</td></tr>
+<tr><td>Embedded</td><td>Complex, tight constraints</td><td>3.6</td><td>1.20</td></tr>
+</table>
+<h4>Project Scheduling</h4>
+<ul class="kp-list">
+<li>Breaking project into tasks and assigning timelines</li>
+<li>Uses Gantt charts, PERT charts, CPM</li>
+<li>Identifies critical path – sequence of tasks with zero slack</li>
+<li>Helps in resource allocation and milestone tracking</li>
+</ul>`
+  },
+  {
+    title:'Unit 5 – Software Design Principles',
+    content:`<span class="exam-tag">⭐ Cohesion & Coupling – Very Important</span>
+<h4>Abstraction</h4>
+<p>Abstraction allows designers to focus on essential details while hiding irrelevant complexity. Types:</p>
+<ul class="kp-list">
+<li><strong>Procedural Abstraction:</strong> Named sequence of instructions (a function/method)</li>
+<li><strong>Data Abstraction:</strong> Named collection of data (a class/struct)</li>
+</ul>
+<h4>Modularity</h4>
+<div class="def-box"><p>Modularity is the design principle of dividing a software system into smaller, independent, manageable modules, each responsible for a specific function.</p></div>
+<ul class="kp-list">
+<li>Reduces complexity by "divide and conquer" approach</li>
+<li>Increases reusability and maintainability</li>
+<li>Allows parallel development by different teams</li>
+</ul>
+<h4>Cohesion – Measure of Module Strength</h4>
+<div class="def-box"><p>Cohesion measures how closely the elements within a single module are related. HIGH cohesion is desirable — it means a module has a single, well-defined purpose.</p></div>
+<table class="compare-table">
+<tr><th>Type</th><th>Description</th><th>Quality</th></tr>
+<tr><td>Functional (Best)</td><td>Module performs a single specific task</td><td>✅ Highest</td></tr>
+<tr><td>Sequential</td><td>Output of one element feeds the next</td><td>✅ High</td></tr>
+<tr><td>Communicational</td><td>Elements operate on same data</td><td>✅ Good</td></tr>
+<tr><td>Procedural</td><td>Elements execute in a sequence</td><td>⚠️ Medium</td></tr>
+<tr><td>Temporal</td><td>Elements related by time of execution</td><td>⚠️ Medium</td></tr>
+<tr><td>Logical</td><td>Elements do similar activities (categorized)</td><td>❌ Low</td></tr>
+<tr><td>Coincidental (Worst)</td><td>No meaningful relationship</td><td>❌ Lowest</td></tr>
+</table>
+<h4>Coupling – Measure of Module Dependency</h4>
+<div class="def-box"><p>Coupling measures how much one module depends on another. LOW coupling is desirable — it means modules are independent and changes in one don't affect others.</p></div>
+<table class="compare-table">
+<tr><th>Type</th><th>Description</th><th>Quality</th></tr>
+<tr><td>Data Coupling (Best)</td><td>Modules share data through parameters only</td><td>✅ Best</td></tr>
+<tr><td>Stamp Coupling</td><td>Modules share composite data structures</td><td>✅ Good</td></tr>
+<tr><td>Control Coupling</td><td>One module passes control flag to another</td><td>⚠️ Medium</td></tr>
+<tr><td>External Coupling</td><td>Modules share external data format</td><td>❌ Poor</td></tr>
+<tr><td>Common Coupling</td><td>Modules share global data</td><td>❌ Poor</td></tr>
+<tr><td>Content Coupling (Worst)</td><td>One module directly modifies another</td><td>❌ Worst</td></tr>
+</table>
+<div class="memory-box"><p>💡 Rule: HIGH Cohesion = GOOD (tight team), LOW Coupling = GOOD (independent modules)</p></div>`
+  },
+  {
+    title:'Unit 6 – UML Diagrams',
+    content:`<span class="exam-tag">⭐ Explain any 3 UML Diagrams – Common Exam Question</span>
+<div class="def-box"><p>UML (Unified Modeling Language) is a standardized visual language used to design, specify, visualize, and document the artifacts of a software system. It was standardized by OMG in 1997.</p></div>
+<h4>UML Diagram Categories</h4>
+<table class="compare-table">
+<tr><th>Category</th><th>Diagrams</th><th>Purpose</th></tr>
+<tr><td>Structural</td><td>Class, Object, Component, Deployment</td><td>Show static structure of system</td></tr>
+<tr><td>Behavioral</td><td>Use Case, Sequence, Activity, Collaboration, State</td><td>Show dynamic behavior of system</td></tr>
+</table>
+<h4>1. Class Diagram</h4>
+<p>Shows classes, their attributes, methods, and relationships (association, aggregation, composition, inheritance). Used throughout design and implementation phases.</p>
+<ul class="kp-list">
+<li><strong>Association</strong> – General relationship (solid line)</li>
+<li><strong>Aggregation</strong> – "Has-a" weak relationship (hollow diamond)</li>
+<li><strong>Composition</strong> – "Has-a" strong relationship (filled diamond)</li>
+<li><strong>Inheritance</strong> – "Is-a" relationship (arrow with triangle)</li>
+</ul>
+<h4>2. Use Case Diagram</h4>
+<p>Shows the interactions between users (actors) and the system's functionalities (use cases). Used for requirement gathering and understanding system scope.</p>
+<ul class="kp-list">
+<li><strong>Actor</strong> – External entity interacting with system (stick figure)</li>
+<li><strong>Use Case</strong> – Specific functionality of the system (ellipse)</li>
+<li><strong>Include</strong> – One use case always calls another (dashed arrow)</li>
+<li><strong>Extend</strong> – Optional extension of a use case</li>
+</ul>
+<h4>3. Sequence Diagram</h4>
+<p>Shows how objects interact with each other in a time-ordered sequence. Messages are shown chronologically from top to bottom.</p>
+<ul class="kp-list">
+<li>Lifelines represent objects (vertical dashed lines)</li>
+<li>Arrows represent messages between objects</li>
+<li>Used for designing interaction scenarios</li>
+</ul>
+<h4>4. Activity Diagram</h4>
+<p>Represents the workflow or business logic of a system. Similar to flowcharts but supports parallelism.</p>`
+  },
+  {
+    title:'Unit 7 – Software Testing',
+    content:`<span class="exam-tag">⭐ Black-box vs White-box – Must Know</span>
+<h4>Coding Standards</h4>
+<p>Coding standards are guidelines that programmers follow to write consistent, readable, and maintainable code. They cover naming conventions, indentation, commenting, and error handling.</p>
+<h4>Testing Fundamentals</h4>
+<div class="def-box"><p>Software testing is the process of evaluating a software system to detect differences between given input and expected output, ensuring the product meets requirements.</p></div>
+<h4>Black-box vs White-box Testing</h4>
+<table class="compare-table">
+<tr><th>Feature</th><th>Black-box Testing</th><th>White-box Testing</th></tr>
+<tr><td>Also called</td><td>Functional / Behavioral testing</td><td>Structural / Glass-box testing</td></tr>
+<tr><td>Knowledge required</td><td>No knowledge of internal code</td><td>Full knowledge of source code</td></tr>
+<tr><td>Focus</td><td>Inputs and outputs</td><td>Internal logic and paths</td></tr>
+<tr><td>Techniques</td><td>Boundary Value Analysis, EP</td><td>Path testing, Basis path testing</td></tr>
+<tr><td>Who performs</td><td>Testers (not developers)</td><td>Developers</td></tr>
+<tr><td>Coverage</td><td>Requirement coverage</td><td>Code coverage</td></tr>
+</table>
+<h4>Types of Testing</h4>
+<table class="compare-table">
+<tr><th>Type</th><th>Description</th></tr>
+<tr><td>Unit Testing</td><td>Testing individual components/modules in isolation using stubs and drivers</td></tr>
+<tr><td>Integration Testing</td><td>Testing interactions between integrated modules (top-down, bottom-up, sandwich)</td></tr>
+<tr><td>System Testing</td><td>Testing the complete integrated system against requirements</td></tr>
+<tr><td>Acceptance Testing</td><td>Final validation by the customer (Alpha/Beta testing)</td></tr>
+<tr><td>Regression Testing</td><td>Re-testing after changes to ensure existing functionality is not broken</td></tr>
+</table>
+<h4>Alpha vs Beta Testing</h4>
+<table class="compare-table">
+<tr><th>Feature</th><th>Alpha Testing</th><th>Beta Testing</th></tr>
+<tr><td>Location</td><td>Development site</td><td>Customer's location</td></tr>
+<tr><td>Who tests</td><td>Developers/internal testers</td><td>External real users</td></tr>
+<tr><td>Environment</td><td>Controlled</td><td>Real-world environment</td></tr>
+<tr><td>Stage</td><td>Before beta release</td><td>Before final release</td></tr>
+</table>
+<h4>WinRunner & LoadRunner</h4>
+<ul class="kp-list">
+<li><strong>WinRunner:</strong> GUI testing tool by Mercury Interactive — automates functional testing of desktop applications by recording and replaying user interactions</li>
+<li><strong>LoadRunner:</strong> Performance testing tool by HP — simulates thousands of concurrent users to test system performance under load, measures response time and throughput</li>
+</ul>`
+  },
+  {
+    title:'Unit 8 – Software Maintenance & SCM',
+    content:`<span class="exam-tag">⭐ Maintenance Types – Exam Favourite</span>
+<div class="def-box"><p>Software Maintenance is the process of modifying and updating software after it has been delivered. It accounts for 60–80% of the total software lifecycle cost.</p></div>
+<h4>Types of Software Maintenance</h4>
+<table class="compare-table">
+<tr><th>Type</th><th>Trigger</th><th>Example</th></tr>
+<tr><td>Corrective</td><td>Bug/defect found after delivery</td><td>Fixing a crash on login</td></tr>
+<tr><td>Adaptive</td><td>Change in environment (OS, hardware)</td><td>Upgrading for Windows 11 compatibility</td></tr>
+<tr><td>Perfective</td><td>User requests new features or better performance</td><td>Adding dark mode, improving speed</td></tr>
+<tr><td>Preventive</td><td>Anticipating future failures</td><td>Restructuring code before it becomes brittle</td></tr>
+</table>
+<h4>Quick Fix Model</h4>
+<ul class="kp-list">
+<li>Patch-based maintenance approach for urgent bug fixes</li>
+<li>Focus on speed — fix the symptom, not the root cause</li>
+<li>Risk: may introduce new bugs or technical debt</li>
+<li>Used when there is no time for proper re-engineering</li>
+</ul>
+<h4>Reverse Engineering</h4>
+<div class="def-box"><p>Reverse Engineering is the process of analyzing existing software to identify its components, design, and requirements — recovering design from code.</p></div>
+<h4>Forward Engineering</h4>
+<div class="def-box"><p>Forward Engineering is the traditional process of moving from high-level abstractions (design) to the physical implementation of a system.</p></div>
+<h4>Re-engineering</h4>
+<p>The process of restructuring existing software to improve maintainability or performance without changing external behavior. Combines reverse + forward engineering.</p>
+<h4>SCM – Software Configuration Management</h4>
+<div class="def-box"><p>SCM is a discipline for tracking and controlling changes in software, including version control, change management, and release management.</p></div>
+<ul class="kp-list">
+<li><strong>Version Control:</strong> Track all versions of software (Git, SVN)</li>
+<li><strong>Change Control:</strong> Formal process to approve/reject changes</li>
+<li><strong>Configuration Auditing:</strong> Verify software matches SRS</li>
+<li><strong>Status Accounting:</strong> Record and report configuration status</li>
+</ul>`
+  }
+];
+
+const importantQs = [
+  {stars:5, text:'Describe SDLC in detail. Explain all 6 phases with a neat diagram.', tag:'Unit 2', unit:'U2', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>SDLC (Software Development Life Cycle) is a structured process followed to develop software from inception to deployment and maintenance in a systematic, reliable, and timely manner.</p>
+<h5>The 6 Phases of SDLC</h5>
+<ul>
+<li><strong>1. Planning:</strong> Define the scope, goals, feasibility, resources, and timeline. Outputs: Project plan, feasibility report.</li>
+<li><strong>2. Requirements Analysis:</strong> Gather functional and non-functional requirements from stakeholders. Output: SRS document.</li>
+<li><strong>3. System Design:</strong> Architecture design, database schema, UI design. Outputs: Design documents, prototypes.</li>
+<li><strong>4. Development/Coding:</strong> Programmers write code based on design documents following coding standards.</li>
+<li><strong>5. Testing:</strong> Unit, integration, system, and acceptance testing to find and fix defects.</li>
+<li><strong>6. Maintenance:</strong> Corrective, adaptive, perfective, and preventive maintenance after deployment.</li>
+</ul>
+<div class="conclusion">Conclusion: SDLC provides a structured framework that ensures software is developed on time, within budget, and meets user requirements. It minimizes risks and improves quality through systematic phases.</div>`},
+  {stars:5, text:'Explain the Agile Model. What are the 4 values of Agile Manifesto and 12 principles?', tag:'Unit 2', unit:'U2', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>Agile is an iterative and incremental software development methodology that promotes adaptive planning, early delivery of working software, and continuous improvement through short development cycles called sprints.</p>
+<h5>4 Core Values of Agile Manifesto (2001)</h5>
+<ul>
+<li>Individuals and interactions <strong>over</strong> processes and tools</li>
+<li>Working software <strong>over</strong> comprehensive documentation</li>
+<li>Customer collaboration <strong>over</strong> contract negotiation</li>
+<li>Responding to change <strong>over</strong> following a plan</li>
+</ul>
+<h5>Key 12 Principles (Selected Most Important)</h5>
+<ul>
+<li>Highest priority is to satisfy the customer through early and continuous delivery of software</li>
+<li>Welcome changing requirements, even late in development</li>
+<li>Deliver working software frequently (weeks rather than months)</li>
+<li>Business people and developers must work together daily</li>
+<li>Build projects around motivated individuals</li>
+<li>Working software is the primary measure of progress</li>
+<li>Simplicity — maximizing the work NOT done</li>
+</ul>
+<div class="conclusion">Conclusion: The Agile model is ideal for projects with rapidly changing requirements. It improves customer satisfaction, reduces risk, and enables faster delivery through iterative cycles.</div>`},
+  {stars:5, text:'What is SRS? Explain its structure, contents, and characteristics of a good SRS.', tag:'Unit 3', unit:'U3', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>SRS (Software Requirements Specification) is a formal, structured document that describes the complete behavior, features, and constraints of the software system to be developed. It serves as a contract between developer and client.</p>
+<h5>Structure of SRS (IEEE 830 Standard)</h5>
+<ul>
+<li><strong>1. Introduction:</strong> Purpose, scope, definitions, acronyms, references</li>
+<li><strong>2. Overall Description:</strong> Product perspective, functions, user characteristics, constraints</li>
+<li><strong>3. Specific Requirements:</strong> Functional requirements, non-functional requirements</li>
+<li><strong>4. External Interfaces:</strong> User interface, hardware, software, communication interfaces</li>
+<li><strong>5. Other Requirements:</strong> Security, database, legal compliance</li>
+</ul>
+<h5>Characteristics of a Good SRS</h5>
+<ul>
+<li>Correct, Unambiguous, Complete, Consistent, Verifiable, Modifiable, Traceable</li>
+</ul>
+<div class="conclusion">Conclusion: A well-written SRS reduces ambiguity, prevents scope creep, and ensures that both developers and clients have a shared understanding of the system to be built.</div>`},
+  {stars:5, text:'What is the difference between Black-box and White-box testing? Explain with examples and techniques.', tag:'Unit 7', unit:'U7', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>Testing is fundamental to ensuring software quality. Black-box and White-box testing are two complementary approaches that together ensure both functional correctness and structural correctness.</p>
+<h5>Black-box Testing</h5>
+<ul>
+<li>Tests software without knowledge of internal code</li>
+<li>Focus: Does the system produce correct output for given inputs?</li>
+<li>Techniques: Boundary Value Analysis, Equivalence Partitioning, Decision Table Testing</li>
+<li>Example: Testing a login form — enter valid and invalid credentials without looking at authentication code</li>
+</ul>
+<h5>White-box Testing</h5>
+<ul>
+<li>Tests software with full knowledge of source code</li>
+<li>Focus: Are all code paths, branches, and conditions exercised?</li>
+<li>Techniques: Basis Path Testing, Control Flow Testing, Data Flow Testing</li>
+<li>Example: Writing test cases to ensure all branches of an if-else block are executed</li>
+</ul>
+<div class="conclusion">Conclusion: Black-box testing validates that requirements are met; white-box testing validates that implementation is correct. Both are complementary and necessary for comprehensive test coverage.</div>`},
+  {stars:5, text:'What is COCOMO? Explain the three types with formula and examples.', tag:'Unit 4', unit:'U4', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>COCOMO (Constructive Cost Model) was proposed by Barry Boehm in 1981. It is a cost estimation model that uses the size of the software (measured in KLOC — thousands of lines of code) to predict the effort, duration, and team size required for a project.</p>
+<h5>Basic COCOMO Formula</h5>
+<ul>
+<li>Effort (E) = a × (KLOC)^b person-months</li>
+<li>Duration (D) = c × E^d months</li>
+<li>People (P) = E / D persons</li>
+</ul>
+<h5>Three Modes of COCOMO</h5>
+<ul>
+<li><strong>Organic:</strong> Small, simple projects with experienced teams; a=2.4, b=1.05. Example: a simple payroll system</li>
+<li><strong>Semi-detached:</strong> Medium complexity, mixed experience; a=3.0, b=1.12. Example: database management system</li>
+<li><strong>Embedded:</strong> Complex projects with tight constraints; a=3.6, b=1.20. Example: flight control systems</li>
+</ul>
+<div class="conclusion">Conclusion: COCOMO provides a mathematical, repeatable way to estimate software costs early in the development process. It helps project managers plan resources and schedule effectively.</div>`},
+  {stars:5, text:'Explain Cohesion and Coupling in detail. Why should coupling be minimized?', tag:'Unit 5', unit:'U5', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>Cohesion and coupling are two fundamental metrics used to evaluate the quality of software module design. They directly impact the maintainability, reusability, and testability of software.</p>
+<h5>Cohesion (Strength of a Module)</h5>
+<ul>
+<li>Measures how related the functions within a single module are</li>
+<li>HIGH cohesion is desirable — indicates a module does one thing well</li>
+<li>Best type: Functional cohesion; Worst type: Coincidental cohesion</li>
+</ul>
+<h5>Coupling (Dependency Between Modules)</h5>
+<ul>
+<li>Measures how much one module depends on another</li>
+<li>LOW coupling is desirable — indicates modules are independent</li>
+<li>Best type: Data coupling; Worst type: Content coupling</li>
+</ul>
+<h5>Why Minimize Coupling?</h5>
+<ul>
+<li>Independent modules are easier to modify, test, and reuse</li>
+<li>Changes in one module don't cascade to others</li>
+<li>Parallel development by different team members becomes easier</li>
+<li>System is easier to understand in parts</li>
+</ul>
+<div class="conclusion">Conclusion: High cohesion + low coupling = functional independence, which is the primary goal of good software design. It leads to software that is modular, maintainable, and scalable.</div>`},
+  {stars:5, text:'Explain different types of Software Maintenance with real-world examples.', tag:'Unit 8', unit:'U8', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>Software Maintenance is the modification of a software product after delivery to correct faults, improve performance, or adapt to changed environments. It typically consumes 60–80% of the software lifecycle budget.</p>
+<h5>4 Types of Maintenance (ISO/IEC 14764)</h5>
+<ul>
+<li><strong>Corrective:</strong> Fixing defects/bugs found after deployment. Example: Patching a security vulnerability in a banking app.</li>
+<li><strong>Adaptive:</strong> Modifying software to work in a new or changed environment. Example: Updating an app to run on Android 14.</li>
+<li><strong>Perfective:</strong> Enhancing the software based on new user needs or improving performance. Example: Adding dark mode or improving search speed.</li>
+<li><strong>Preventive:</strong> Making changes to prevent future failures. Example: Refactoring spaghetti code before adding new features.</li>
+</ul>
+<div class="conclusion">Conclusion: Software is never truly "finished." Maintenance ensures that software continues to meet user needs and environmental changes throughout its operational life.</div>`},
+  {stars:5, text:'What is UML? Explain any 3 UML diagrams with examples.', tag:'Unit 6', unit:'U6', priority:'Very Important',
+   answer:`<h5>Introduction</h5><p>UML (Unified Modeling Language) is a standardized graphical language used to visualize, specify, construct, and document the artifacts of a software system. Standardized by OMG in 1997.</p>
+<h5>1. Use Case Diagram</h5>
+<ul>
+<li>Shows interactions between users (actors) and system functions (use cases)</li>
+<li>Used during requirements phase to define system scope</li>
+<li>Example: Online banking system — Actor: Customer; Use Cases: Login, Transfer Funds, View Balance</li>
+</ul>
+<h5>2. Class Diagram</h5>
+<ul>
+<li>Shows classes, their attributes, methods, and static relationships</li>
+<li>Used during design phase as the blueprint for implementation</li>
+<li>Example: Student class with attributes (name, rollNo) and methods (enroll(), getGrade())</li>
+</ul>
+<h5>3. Sequence Diagram</h5>
+<ul>
+<li>Shows time-ordered message passing between objects in a scenario</li>
+<li>Used to design and document system interactions</li>
+<li>Example: User logs in — Browser sends credentials to Server, Server queries DB, DB returns result</li>
+</ul>
+<div class="conclusion">Conclusion: UML provides a common visual language for developers, architects, and stakeholders to communicate system design effectively.</div>`},
+  {stars:4, text:'Compare Waterfall Model vs Agile Model in tabular form.', tag:'Unit 2', unit:'U2', priority:'Important', answer:`<h5>Definition</h5><p>Waterfall is a linear sequential model; Agile is iterative and incremental. Both are SDLC process models used for software development.</p><h5>Comparison Table</h5><table class="compare-table"><tr><th>Feature</th><th>Waterfall</th><th>Agile</th></tr><tr><td>Approach</td><td>Linear / Sequential</td><td>Iterative / Incremental</td></tr><tr><td>Flexibility</td><td>Rigid – hard to change</td><td>Flexible – changes welcome</td></tr><tr><td>Customer Involvement</td><td>Low – only at start &amp; end</td><td>High – continuous collaboration</td></tr><tr><td>Documentation</td><td>Heavy documentation required</td><td>Minimal but sufficient</td></tr><tr><td>Testing</td><td>Done at the end only</td><td>Continuous throughout sprints</td></tr><tr><td>Delivery</td><td>Single delivery at project end</td><td>Frequent working releases</td></tr><tr><td>Best For</td><td>Fixed, well-defined requirements</td><td>Evolving or unclear requirements</td></tr><tr><td>Risk</td><td>High – errors found late</td><td>Low – early feedback reduces risk</td></tr></table><ul><li>Waterfall follows strict phase order — no going back</li><li>Agile uses sprints of 2–4 weeks for incremental delivery</li><li>Waterfall suits embedded systems; Agile suits web/mobile apps</li></ul><div class="conclusion">Conclusion: Neither model is universally better. Waterfall excels in stable-requirement projects; Agile excels in dynamic, customer-driven environments.</div>`},
+  {stars:4, text:'Explain Spiral Model with diagram description and phases.', tag:'Unit 2', unit:'U2', priority:'Important', answer:`<h5>Definition</h5><p>The Spiral Model is a risk-driven process model proposed by Barry Boehm (1988). It combines iterative development with systematic risk analysis. Each loop of the spiral produces a more complete version of the software.</p><h5>4 Quadrants (Phases) of Each Spiral</h5><ul><li><strong>1. Planning/Communication:</strong> Define objectives, constraints, and alternatives for this iteration</li><li><strong>2. Risk Analysis:</strong> Identify risks, evaluate alternatives, build prototype if needed to reduce risk</li><li><strong>3. Engineering/Development:</strong> Design, code, and test the product for this iteration</li><li><strong>4. Evaluation:</strong> Customer reviews the prototype/increment and plans the next spiral</li></ul><h5>Advantages</h5><ul><li>Early risk detection and mitigation</li><li>Customer sees working software at each iteration</li><li>Handles changing requirements well</li></ul><h5>Disadvantages</h5><ul><li>Expensive — risk analysis requires expert knowledge</li><li>Not suitable for small, low-risk projects</li></ul><p><em>[Draw Diagram: Spiral with 4 quadrants, showing multiple loops radiating outward from center — each loop = one iteration]</em></p><div class="conclusion">Conclusion: The Spiral Model is ideal for large, mission-critical projects where risk management is a priority, such as military or banking software.</div>`},
+  {stars:4, text:'What are functional and non-functional requirements? Give 3 examples of each.', tag:'Unit 3', unit:'U3', priority:'Important', answer:`<h5>Definition</h5><p>Requirements describe what a system must do (functional) and how well it should perform (non-functional). Both are documented in the SRS document.</p><h5>Functional Requirements</h5><p>Describe specific behaviors or functions the system must perform. Answer: "What should the system do?"</p><ul><li>Example 1: "The user must be able to register using email and password"</li><li>Example 2: "The system must generate an invoice after every purchase"</li><li>Example 3: "Admin should be able to add, edit, and delete user accounts"</li></ul><h5>Non-Functional Requirements</h5><p>Describe quality attributes and constraints. Answer: "How well should the system perform?"</p><ul><li>Example 1 (Performance): "The system must respond within 2 seconds for any query"</li><li>Example 2 (Security): "All passwords must be encrypted using AES-256"</li><li>Example 3 (Availability): "The system must be available 99.9% of the time (24x7)"</li></ul><h5>Key Difference</h5><table class="compare-table"><tr><th>Functional</th><th>Non-Functional</th></tr><tr><td>Defines what system does</td><td>Defines how well system does it</td></tr><tr><td>Related to features</td><td>Related to quality</td></tr><tr><td>Tested with specific test cases</td><td>Measured using benchmarks/metrics</td></tr></table><div class="conclusion">Conclusion: Both types are essential. Missing non-functional requirements leads to software that works correctly but fails in real-world conditions due to poor performance or security.</div>`},
+  {stars:4, text:'Explain CASE Tools – classification and overview of Upper CASE, Lower CASE, and Integrated CASE.', tag:'Unit 2', unit:'U2', priority:'Important', answer:`<h5>Definition</h5><p>CASE (Computer-Aided Software Engineering) tools are software applications that provide automated support for software development activities. They improve quality, reduce development time, and enforce standards across the SDLC.</p><h5>Classification of CASE Tools</h5><table class="compare-table"><tr><th>Type</th><th>Supports Phase</th><th>Examples</th></tr><tr><td>Upper CASE</td><td>Planning, Requirements, Design</td><td>Rational Rose, ERwin, IBM DOORS</td></tr><tr><td>Lower CASE</td><td>Coding, Testing, Debugging</td><td>Eclipse, Visual Studio, Selenium</td></tr><tr><td>Integrated CASE (I-CASE)</td><td>Entire SDLC – all phases</td><td>IBM Rational Suite, Enterprise Architect</td></tr></table><h5>Benefits of CASE Tools</h5><ul><li>Improve productivity and consistency</li><li>Enforce coding standards automatically</li><li>Generate documentation automatically</li><li>Enable reuse of designs and code components</li></ul><h5>Disadvantages</h5><ul><li>High cost and steep learning curve</li><li>Not all tools integrate well with each other</li></ul><div class="conclusion">Conclusion: CASE tools are essential in professional software development to automate repetitive tasks, improve accuracy, and support the full software lifecycle from requirements to maintenance.</div>`},
+  {stars:4, text:'What are software metrics? Explain product, process, and project metrics with examples.', tag:'Unit 4', unit:'U4', priority:'Important', answer:`<h5>Definition</h5><p>Software metrics are quantitative measures used to assess the attributes of software products, processes, and projects. They help in planning, controlling quality, and making data-driven decisions.</p><h5>1. Product Metrics – Measure attributes of the software itself</h5><ul><li><strong>LOC (Lines of Code):</strong> Measures code size</li><li><strong>Cyclomatic Complexity:</strong> Measures logical complexity of code</li><li><strong>Defect Density:</strong> Number of defects per KLOC</li><li><strong>Function Points (FP):</strong> Measures functionality delivered</li></ul><h5>2. Process Metrics – Measure efficiency of the development process</h5><ul><li><strong>Defect Removal Efficiency:</strong> % of defects caught before delivery</li><li><strong>Test Coverage:</strong> % of code covered by test cases</li><li><strong>Review Rate:</strong> Pages reviewed per hour</li><li><strong>Time to Fix a Bug:</strong> Average bug resolution time</li></ul><h5>3. Project Metrics – Measure project management performance</h5><ul><li><strong>Cost Variance:</strong> Planned cost vs actual cost</li><li><strong>Schedule Variance:</strong> Planned vs actual timeline</li><li><strong>Effort:</strong> Person-months spent on the project</li><li><strong>Earned Value:</strong> Measure of project progress vs budget</li></ul><div class="conclusion">Conclusion: Software metrics allow teams to track progress, predict risks, and continuously improve processes. Without metrics, software project management becomes guesswork.</div>`},
+  {stars:4, text:'Explain abstraction and modularity in software design with examples.', tag:'Unit 5', unit:'U5', priority:'Important', answer:`<h5>Definition</h5><p>Abstraction and modularity are two fundamental principles of software design that help manage complexity by simplifying and dividing the system into manageable units.</p><h5>Abstraction</h5><p>Hiding unnecessary internal details and showing only essential features to the user.</p><ul><li><strong>Procedural Abstraction:</strong> A function hides its internal logic — e.g., <code>calculateSalary()</code> — user calls it without knowing the formula inside</li><li><strong>Data Abstraction:</strong> A class hides its data and exposes only methods — e.g., <code>BankAccount</code> class hides balance but provides <code>deposit()</code> and <code>withdraw()</code></li><li><strong>Benefit:</strong> Reduces complexity; allows focus on "what" not "how"</li></ul><h5>Modularity</h5><p>Dividing a software system into small, independent, manageable units called modules, each responsible for a specific function.</p><ul><li><strong>Example:</strong> An e-commerce system divided into: Login Module, Product Module, Cart Module, Payment Module, Order Module</li><li>Each module has a single, clear purpose — High Cohesion</li><li>Modules interact minimally with each other — Low Coupling</li><li>Modules can be developed, tested, and maintained independently</li></ul><h5>Benefits of Modularity</h5><ul><li>Easier to understand, debug, and test</li><li>Supports parallel development by different teams</li><li>Increases reusability across projects</li><li>Simplifies future maintenance</li></ul><div class="conclusion">Conclusion: Abstraction hides details at the function/class level; modularity organizes the overall system structure. Both are essential for building scalable, maintainable software.</div>`},
+  {stars:4, text:'What is reverse engineering and forward engineering? How do they differ?', tag:'Unit 8', unit:'U8', priority:'Important', answer:`<h5>Definitions</h5><ul><li><strong>Forward Engineering:</strong> The traditional process — starting from high-level requirements and moving through design, coding, and deployment to produce a software product. Follows the normal SDLC direction.</li><li><strong>Reverse Engineering:</strong> Analyzing existing software to recover its design, architecture, or requirements when documentation is lost or unavailable. Goes backward — from code to design to requirements.</li></ul><h5>Forward Engineering – Key Points</h5><ul><li>Direction: Requirements → Design → Code → Product</li><li>Used when building new software from scratch</li><li>Follows standard SDLC phases</li><li>Documentation is created during the process</li></ul><h5>Reverse Engineering – Key Points</h5><ul><li>Direction: Code → Recovers Design → Recovers Requirements</li><li>Used when legacy systems have no documentation</li><li>Helps in maintenance, migration, and security analysis</li><li>Documentation is recovered from existing code</li></ul><h5>Comparison Table</h5><table class="compare-table"><tr><th>Feature</th><th>Forward Engineering</th><th>Reverse Engineering</th></tr><tr><td>Direction</td><td>Requirements → Code</td><td>Code → Requirements</td></tr><tr><td>Purpose</td><td>Build new software</td><td>Understand existing software</td></tr><tr><td>When Used</td><td>New projects</td><td>Legacy system maintenance</td></tr><tr><td>Output</td><td>Executable software product</td><td>Design documents, architecture</td></tr></table><div class="conclusion">Conclusion: Forward engineering is the standard development approach. Reverse engineering is a valuable maintenance tool used to recover lost documentation or understand legacy systems.</div>`},
+  {stars:4, text:'Explain regression testing and when it should be performed.', tag:'Unit 7', unit:'U7', priority:'Important', answer:`<h5>Definition</h5><p>Regression testing is the process of re-executing test cases after any code change (bug fix, enhancement, or new feature) to ensure that existing functionality has not been broken by the change.</p><h5>Key Points</h5><ul><li>Ensures a new code change does not introduce bugs in previously working areas</li><li>Uses the same old test cases to verify old features still work correctly</li><li>Can be manual or automated (automation preferred for large systems)</li></ul><h5>When Should Regression Testing Be Performed?</h5><ul><li>After fixing a bug (corrective maintenance)</li><li>After adding a new feature or module</li><li>After code refactoring or optimization</li><li>After merging code from different developers/branches</li><li>After upgrade of third-party libraries or system dependencies</li><li>During integration of new modules with existing system</li></ul><h5>Types of Regression Testing</h5><ul><li><strong>Unit Regression:</strong> Re-test only the specific unit that was changed</li><li><strong>Partial Regression:</strong> Test the changed module + related/dependent modules</li><li><strong>Complete Regression:</strong> Re-test the entire system (done for major releases)</li></ul><p><strong>Example:</strong> If a bug in the payment module is fixed in an e-commerce app, regression testing ensures the login, cart, and order modules still work correctly.</p><div class="conclusion">Conclusion: Regression testing is essential in agile and continuous delivery environments. It safeguards product quality by ensuring every code change does not silently break existing working features.</div>`},
+  {stars:3, text:'What are characteristics of good software? List and explain with examples.', tag:'Unit 1', unit:'U1', priority:'Expected', answer:`<h5>Definition</h5><p>Good software is software that not only meets its requirements but also exhibits quality attributes that make it reliable, efficient, and easy to maintain throughout its lifecycle.</p><h5>Key Characteristics</h5><ul><li><strong>Correctness:</strong> Does exactly what the SRS specifies. Example: A salary calculator always produces accurate results.</li><li><strong>Reliability:</strong> Works consistently without unexpected failures. Example: A banking app never crashes during transactions.</li><li><strong>Efficiency:</strong> Uses minimum memory, CPU, and resources. Example: A video player that uses 5% CPU vs one that uses 80%.</li><li><strong>Maintainability:</strong> Easy to modify and update. Example: Adding a new payment method takes 1 day, not 3 weeks.</li><li><strong>Portability:</strong> Runs on different platforms with minimal changes. Example: An app that works on Windows, Linux, and macOS.</li><li><strong>Usability:</strong> Easy for users to learn and operate. Example: A clean UI where users find features without a manual.</li><li><strong>Testability:</strong> Can be easily verified through testing. Example: Each module can be unit-tested independently.</li></ul><div class="memory-box"><p>💡 Memory Trick: <strong>C R E M P U T</strong> → Correctness, Reliability, Efficiency, Maintainability, Portability, Usability, Testability</p></div><div class="conclusion">Conclusion: Good software goes beyond just "working." These characteristics define software quality and directly impact user satisfaction and long-term business value.</div>`},
+  {stars:3, text:'What are software myths? Name three types and explain briefly.', tag:'Unit 1', unit:'U1', priority:'Expected', answer:`<h5>Definition</h5><p>Software myths are widely believed but incorrect assumptions about software development. They are held by management, developers, or customers and often lead to poor decisions and project failures.</p><h5>1. Management Myths</h5><ul><li><strong>Myth:</strong> "Adding more programmers will speed up a late project."</li><li><strong>Reality:</strong> Adding people late increases communication overhead — this is Brooks' Law: <em>"Adding manpower to a late software project makes it later."</em></li></ul><h5>2. Developer / Practitioner Myths</h5><ul><li><strong>Myth:</strong> "Once the software works, our job is done."</li><li><strong>Reality:</strong> Maintenance consumes 60–80% of the total software lifecycle cost. Software is never truly finished.</li><li><strong>Myth:</strong> "The only deliverable is working code — documentation is not needed."</li><li><strong>Reality:</strong> Documentation is essential for maintenance, onboarding, and future upgrades.</li></ul><h5>3. Customer Myths</h5><ul><li><strong>Myth:</strong> "A general statement of objectives is enough to start development."</li><li><strong>Reality:</strong> Vague requirements lead to rework and scope creep. A detailed SRS is mandatory before development begins.</li><li><strong>Myth:</strong> "Requirements can be changed easily at any time."</li><li><strong>Reality:</strong> Late changes are expensive and can destabilize the entire system.</li></ul><div class="conclusion">Conclusion: Software myths cause poor planning, unrealistic expectations, and project failures. Recognizing and correcting these myths early is essential for successful software engineering.</div>`},
+  {stars:3, text:'Explain requirement elicitation techniques with advantages.', tag:'Unit 3', unit:'U3', priority:'Expected', answer:`<h5>Definition</h5><p>Requirement elicitation is the process of gathering requirements from stakeholders (clients, users, domain experts) using various techniques to understand what the system must do.</p><h5>Techniques with Advantages</h5><table class="compare-table"><tr><th>Technique</th><th>Description</th><th>Advantage</th></tr><tr><td>Interviews</td><td>One-on-one or group discussions with stakeholders</td><td>Detailed, personalized; clarification possible</td></tr><tr><td>Surveys / Questionnaires</td><td>Written questions sent to many users</td><td>Collects data from large groups quickly and cheaply</td></tr><tr><td>Observation</td><td>Developer watches users work in their environment</td><td>Reveals real workflows users may not articulate</td></tr><tr><td>Prototyping</td><td>Build a rough model and get user feedback</td><td>Users react to visual model rather than describing in words</td></tr><tr><td>Workshops (JAD)</td><td>Joint Application Development sessions with all stakeholders</td><td>Resolves conflicts quickly; builds shared understanding</td></tr><tr><td>Document Analysis</td><td>Study existing manuals, reports, and forms</td><td>Useful for legacy system replacement projects</td></tr><tr><td>Brainstorming</td><td>Open idea generation sessions</td><td>Generates creative requirements; identifies edge cases</td></tr></table><div class="conclusion">Conclusion: No single elicitation technique is sufficient. A combination of interviews, observation, and prototyping gives the most accurate and complete picture of user requirements.</div>`},
+  {stars:3, text:'What is project scheduling? Why is it necessary? Explain Gantt chart.', tag:'Unit 4', unit:'U4', priority:'Expected', answer:`<h5>Definition</h5><p>Project scheduling is the process of defining tasks, estimating their duration, assigning resources, and creating a timeline to complete a software project within budget and on time.</p><h5>Why is it Necessary?</h5><ul><li>Ensures the project is completed on time</li><li>Helps in allocating resources (people, tools, money) efficiently</li><li>Identifies task dependencies — which task must finish before another starts</li><li>Provides a baseline to track progress and detect delays</li><li>Helps communicate the project plan to all stakeholders</li></ul><h5>Key Concepts</h5><ul><li><strong>Milestone:</strong> A significant checkpoint in the project — e.g., "SRS complete by Week 4"</li><li><strong>Critical Path:</strong> Longest sequence of dependent tasks — any delay here delays the whole project</li><li><strong>Slack Time:</strong> Extra time a non-critical task can be delayed without affecting the project</li></ul><h5>Gantt Chart</h5><ul><li>A horizontal bar chart that shows tasks on Y-axis and time (weeks/days) on X-axis</li><li>Each task is a horizontal bar spanning its start and end dates</li><li>Shows task duration, sequence, and overlaps at a glance</li><li>Easy to read and widely used in project management</li></ul><p><em>[Draw Diagram: Gantt chart with tasks (Requirements, Design, Coding, Testing) as colored bars across a weekly timeline]</em></p><div class="conclusion">Conclusion: Project scheduling is essential for systematic project management. Gantt charts provide a simple, visual way to plan tasks, track progress, and identify bottlenecks before they become critical issues.</div>`},
+  {stars:3, text:'Explain GUI design features. List important elements of a modern GUI.', tag:'Unit 5', unit:'U5', priority:'Expected', answer:`<h5>Definition</h5><p>GUI (Graphical User Interface) allows users to interact with software through visual elements like buttons, menus, icons, and windows — instead of text commands. Good GUI design improves usability and user satisfaction.</p><h5>Key Principles of Good GUI Design</h5><ul><li><strong>Consistency:</strong> Same actions produce same results throughout the application</li><li><strong>Simplicity:</strong> Minimal clutter; only show what the user needs</li><li><strong>Feedback:</strong> System responds to every user action (loading spinner, confirmation message)</li><li><strong>User Control:</strong> User can undo, redo, and cancel at any point</li><li><strong>Error Prevention:</strong> Design prevents errors before they happen (e.g., disable button when input is invalid)</li><li><strong>Learnability:</strong> New users understand the interface quickly without a manual</li></ul><h5>Important Elements of a Modern GUI</h5><table class="compare-table"><tr><th>Element</th><th>Purpose</th></tr><tr><td>Window</td><td>Container for displaying application content</td></tr><tr><td>Menu Bar</td><td>Organizes commands into categories (File, Edit, View)</td></tr><tr><td>Toolbar</td><td>Quick access buttons for common actions</td></tr><tr><td>Button</td><td>Triggers an action when clicked</td></tr><tr><td>Text Box / Input Field</td><td>Accepts user text input</td></tr><tr><td>Dropdown / Combo Box</td><td>Allows selection from a list of options</td></tr><tr><td>Checkbox</td><td>Toggle binary options (on/off)</td></tr><tr><td>Radio Button</td><td>Select one from multiple exclusive options</td></tr><tr><td>Dialog Box</td><td>Pop-up for messages, confirmations, or input</td></tr><tr><td>Scrollbar</td><td>Navigate content larger than the visible area</td></tr><tr><td>Status Bar</td><td>Shows system status or current task at bottom of window</td></tr></table><div class="conclusion">Conclusion: Good GUI design improves usability, reduces user errors, and increases productivity. A well-designed GUI is "invisible" — users focus on their task, not on figuring out the interface.</div>`},
+  {stars:3, text:'What is WinRunner and LoadRunner? How are they used in testing?', tag:'Unit 7', unit:'U7', priority:'Expected', answer:`<h5>Definition</h5><p>WinRunner and LoadRunner are software testing tools developed by Mercury Interactive (now HP/Micro Focus). They automate testing tasks that are repetitive, time-consuming, or impossible to perform manually.</p><h5>WinRunner – Functional / GUI Testing Tool</h5><ul><li><strong>Purpose:</strong> Automates testing of GUI-based desktop applications</li><li><strong>How it works:</strong> Records user interactions (clicks, keystrokes), saves them as test scripts, then replays scripts to verify application behavior</li><li><strong>Used for:</strong> Regression testing and functional testing of Windows applications</li><li><strong>Language:</strong> Uses TSL (Test Script Language)</li><li><strong>Example:</strong> Testing whether a login form correctly accepts valid credentials and rejects invalid ones — automatically, without manual repetition</li></ul><h5>LoadRunner – Performance / Load Testing Tool</h5><ul><li><strong>Purpose:</strong> Tests how a system performs under expected and peak load conditions</li><li><strong>How it works:</strong> Simulates thousands of virtual users accessing the system simultaneously; measures response time, throughput, and server resource usage</li><li><strong>Used for:</strong> Performance testing, stress testing, scalability testing</li><li><strong>Example:</strong> Simulating 10,000 users logging into a bank's website simultaneously to check if the server can handle the load</li></ul><h5>Comparison</h5><table class="compare-table"><tr><th>Feature</th><th>WinRunner</th><th>LoadRunner</th></tr><tr><td>Testing Type</td><td>Functional / GUI</td><td>Performance / Load</td></tr><tr><td>Focus</td><td>Correctness of features</td><td>Speed and scalability</td></tr><tr><td>Simulates</td><td>User GUI interactions</td><td>Multiple concurrent users</td></tr></table><div class="conclusion">Conclusion: WinRunner ensures the application works correctly for individual users; LoadRunner ensures it performs well for thousands of users simultaneously. Both are essential in enterprise-level testing.</div>`},
+  {stars:3, text:'Explain the Quick Fix Model of software maintenance.', tag:'Unit 8', unit:'U8', priority:'Expected', answer:`<h5>Definition</h5><p>The Quick Fix Model (also called Patch Model) is an approach to software maintenance where fixes are applied as fast as possible to address urgent problems, without fully understanding or redesigning the affected code.</p><h5>Key Points</h5><ul><li>Focus is on <strong>speed</strong>, not on quality or long-term stability</li><li>A "patch" is applied directly to the affected area to stop the immediate problem</li><li>The root cause is not always fully investigated</li><li>Used when the system must be restored or fixed urgently (e.g., production crash)</li></ul><h5>How it Works</h5><ul><li>A defect or failure is reported</li><li>Developer locates the problem quickly</li><li>A minimal fix (patch) is applied to the code</li><li>The fix is tested briefly and deployed immediately</li><li>Detailed documentation and redesign are postponed</li></ul><h5>Advantages</h5><ul><li>Very fast resolution of urgent issues</li><li>Reduces downtime and business impact</li><li>Easy to implement for simple, isolated bugs</li></ul><h5>Disadvantages</h5><ul><li>May introduce new bugs or side effects</li><li>Accumulates <strong>technical debt</strong> over time</li><li>Code quality degrades with repeated patches</li><li>Not scalable for complex systems</li></ul><div class="conclusion">Conclusion: The Quick Fix Model is useful in emergencies but should not be a standard practice. Repeated quick fixes without proper redesign lead to fragile, unmaintainable "spaghetti code." Always follow up with a permanent, well-designed solution.</div>`},
+  {stars:3, text:'What is SCM (Software Configuration Management)? Explain its main activities.', tag:'Unit 8', unit:'U8', priority:'Expected', answer:`<h5>Definition</h5><p>SCM (Software Configuration Management) is the discipline of tracking and controlling changes to software during the entire lifecycle. It ensures that all versions of software components are properly identified, managed, and maintained.</p><h5>Key Points</h5><ul><li>SCM prevents confusion when multiple developers change the same code simultaneously</li><li>It maintains a complete history of all changes made to the software</li><li>Ensures that the right version of software is delivered to the right people at the right time</li></ul><h5>Main Activities of SCM</h5><ul><li><strong>1. Configuration Identification:</strong> Identifying and labeling all software items (code files, documents, test cases) that need to be managed. Each item gets a unique version identifier.</li><li><strong>2. Version Control:</strong> Tracking and managing different versions of software components. Allows going back to a previous version if needed. Tools: Git, SVN.</li><li><strong>3. Change Control:</strong> Formal process for evaluating, approving, and implementing changes. Prevents unauthorized changes. Uses a Change Control Board (CCB) for approval.</li><li><strong>4. Configuration Auditing:</strong> Verifying that the software product is built correctly from approved components. Ensures delivered product matches what was specified.</li><li><strong>5. Status Reporting:</strong> Maintaining records of all changes — who changed what, when, and why. Provides visibility to management about the state of the software.</li></ul><p><strong>SCM Tools:</strong> Git, GitHub, Bitbucket, SVN, ClearCase, JIRA</p><div class="conclusion">Conclusion: SCM is essential in team environments to prevent version conflicts, ensure traceability, and maintain order as software evolves. Without SCM, large projects quickly become chaotic and unmanageable.</div>`},
+];
+
+const mcqs = [
+  {q:'Total number of Software Engineering umbrella framework activities is:', opts:['5','9','8','3'], ans:1, exp:'There are 9 umbrella activities in the SE framework that span all process activities.'},
+  {q:'Web applications are developed and delivered in:', opts:['Investment','Increment','Installment','Improvement'], ans:1, exp:'Web apps are developed and delivered in increments (iterative delivery).'},
+  {q:'Which type of maintenance is used to correct bugs in software?', opts:['Adaptive','Perfective','Corrective','Preventive'], ans:2, exp:'Corrective maintenance fixes bugs or defects found after software delivery.'},
+  {q:'COCOMO model is used for:', opts:['Software testing','Software design','Software cost estimation','Software coding'], ans:2, exp:'COCOMO (Constructive Cost Model) is used for estimating software development cost and effort.'},
+  {q:'Which testing method checks software without looking at internal code?', opts:['White-box testing','Black-box testing','Unit testing','Integration testing'], ans:1, exp:'Black-box testing treats the system as a black box — no knowledge of internal code required.'},
+  {q:'High cohesion and low coupling lead to:', opts:['Poor software quality','Functional independence','More errors','Slow execution'], ans:1, exp:'High cohesion + low coupling = functional independence, which is the goal of good design.'},
+  {q:'CASE stands for:', opts:['Computer Aided Software Engineering','Computer Application System Engineering','Coding And Software Engineering','None of above'], ans:0, exp:'CASE = Computer Aided Software Engineering — tools that support software development.'},
+  {q:'SCM stands for:', opts:['Software Code Management','Software Configuration Management','System Control Method','Software Creation Model'], ans:1, exp:'SCM = Software Configuration Management — managing changes to software products.'},
+  {q:'Testing performed on individual modules is called:', opts:['System testing','Integration testing','Unit testing','Regression testing'], ans:2, exp:'Unit testing tests individual components/modules in isolation.'},
+  {q:'Which testing tool is mainly used for performance testing?', opts:['WinRunner','LoadRunner','Eclipse','Visual Studio'], ans:1, exp:'LoadRunner is specifically designed for performance and load testing of applications.'},
+  {q:'Quick Fix Model mainly focuses on:', opts:['Complete redesign of software','Quickly fixing problems without major changes','Testing software','Documentation'], ans:1, exp:'Quick Fix Model applies patches to fix problems rapidly without restructuring the entire system.'},
+  {q:'Software Myths are believed by:', opts:['Developers only','Users only','Management only','All of the above'], ans:3, exp:'Software myths exist among all three groups — management, developers, and customers/users.'},
+  {q:'Which design concept focuses on hiding unnecessary details?', opts:['Modularity','Abstraction','Coupling','Refinement'], ans:1, exp:'Abstraction hides unnecessary implementation details and shows only essential features.'},
+  {q:'Reverse engineering means:', opts:['Converting design into code','Analyzing existing software to understand its design','Deleting old software','Writing new software'], ans:1, exp:'Reverse engineering analyzes existing software to recover its design and requirements.'},
+  {q:'Which of the following is a product metric?', opts:['Lines of Code (LOC)','Project schedule','Risk management','Team size'], ans:0, exp:'Lines of Code (LOC) is a product metric measuring the size of the software product.'},
+  {q:'Breaking a system into smaller modules is called:', opts:['Refinement','Abstraction','Modularity','Coupling'], ans:2, exp:'Modularity is the design principle of dividing a system into smaller, manageable modules.'},
+  {q:'Effective negotiation in requirement engineering results in:', opts:['Win-win','Win-loose','Loose-win','Loose-loose'], ans:0, exp:'Good requirement negotiation results in a win-win outcome for both developers and customers.'},
+  {q:'Scenario-based modeling uses:', opts:['DCB','Use cases','DML','DFD'], ans:1, exp:'Use cases are the primary tool for scenario-based modeling in requirements engineering.'},
+  {q:'Coding standards are used to:', opts:['Increase program size','Make code readable and maintainable','Reduce testing','Remove documentation'], ans:1, exp:'Coding standards ensure code is consistent, readable, and maintainable across the team.'},
+  {q:'Code review is the process of:', opts:['Executing the program','Checking code written by developers for errors','Installing software','Designing software'], ans:1, exp:'Code review is a systematic examination of source code to find and fix bugs before testing.'},
+  {q:'Project scheduling helps to:', opts:['Increase bugs','Plan tasks and timelines','Delete modules','Stop project development'], ans:1, exp:'Project scheduling organizes tasks, assigns resources, and establishes timelines for delivery.'},
+  {q:'Software design is the process of:', opts:['Writing program code','Testing software','Transforming requirements into a design structure','Installing software'], ans:2, exp:'Software design converts requirements into a blueprint (architecture, modules, interfaces).'},
+  {q:'Alpha testing is performed by:', opts:['End users at their location','Developers/testers at the development site','Only management','External clients'], ans:1, exp:'Alpha testing is conducted by internal developers/testers at the development site before release.'},
+  {q:'Which GUI element allows users to choose options from a list?', opts:['Button','Menu','Icon','Panel'], ans:1, exp:'A menu allows users to select from a list of available options or commands.'},
+  {q:'The broad spectrum of tasks for understanding user needs is called:', opts:['Requirements Engineering','Business Engineering','User Engineering','Software Engineering'], ans:0, exp:'Requirements Engineering covers all tasks to understand, document, and manage user needs.'},
+];
+
+const weightageData = [
+  {unit:'U2 – Process Models (Agile, SDLC, Spiral)', hrs:7, pct:88},
+  {unit:'U7 – Testing (Black/White-box, Types)', hrs:7, pct:85},
+  {unit:'U3 – Requirements & SRS', hrs:5, pct:80},
+  {unit:'U8 – Maintenance & SCM', hrs:5, pct:75},
+  {unit:'U5 – Design (Cohesion/Coupling)', hrs:4, pct:70},
+  {unit:'U6 – UML Diagrams', hrs:4, pct:68},
+  {unit:'U4 – Planning & COCOMO', hrs:4, pct:65},
+  {unit:'U1 – Introduction & Myths', hrs:4, pct:55},
+];
+
+/* ============================================================
+   BUILD FUNCTIONS
+============================================================ */
+function buildSyllabus() {
+  document.getElementById('syllabusContainer').innerHTML = syllabus.map(u => `
+    <div class="unit-card">
+      <div class="unit-header" onclick="toggleAccordion(this)">
+        <div class="unit-left">
+          <div class="unit-num">${u.num}</div>
+          <div>
+            <div class="unit-title">${u.title}</div>
+            <div class="unit-meta">${u.hours} · ${u.topics.length} topics</div>
+          </div>
+        </div>
+        <i class="chevron">▾</i>
+      </div>
+      <div class="unit-body">
+        ${u.topics.map(t => `<span class="topic-chip">${t}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function buildNotes() {
+  document.getElementById('notesContainer').innerHTML = notesData.map(n => `
+    <div class="note-card">
+      <div class="note-header" onclick="toggleAccordion(this)">
+        <h3>${n.title}</h3>
+        <i class="chevron">▾</i>
+      </div>
+      <div class="note-body">${n.content}</div>
+    </div>`).join('');
+}
+
+function buildQuestions() {
+  const filters = ['All','★★★★★ Must Know','★★★★ Important','★★★ Expected'];
+  document.getElementById('filterBar').innerHTML = filters.map((f,i) =>
+    `<button class="filter-btn${i===0?' active':''}" onclick="filterQs('${f}',this)">${f}</button>`
+  ).join('');
+  renderQs(importantQs);
+}
+
+function filterQs(f, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let filtered = importantQs;
+  if (f.includes('5') || f.includes('Must')) filtered = importantQs.filter(q => q.stars === 5);
+  else if (f.includes('4') || f.includes('Important')) filtered = importantQs.filter(q => q.stars === 4);
+  else if (f.includes('3') || f.includes('Expected')) filtered = importantQs.filter(q => q.stars === 3);
+  renderQs(filtered);
+}
+
+function renderQs(qs) {
+  document.getElementById('qContainer').innerHTML = qs.map((q,i) => {
+    const stars = '★'.repeat(q.stars) + '<span style="color:var(--muted2)">' + '★'.repeat(5-q.stars) + '</span>';
+    const priorityClass = q.priority === 'Very Important' ? 'gold' : q.priority === 'Important' ? '' : 'green';
+    const hasAnswer = q.answer && q.answer.length > 0;
+    return `<div class="q-card" onclick="toggleQAnswer(this)">
+      <div class="q-stars">${stars}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-meta">
+        <span class="q-chip">${q.tag}</span>
+        <span class="q-chip ${priorityClass}">${q.priority}</span>
+        ${hasAnswer ? '<span class="q-chip green">✓ Answer Available</span>' : ''}
+      </div>
+      ${hasAnswer ? `<div class="q-answer">${q.answer}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function toggleQAnswer(el) {
+  const ans = el.querySelector('.q-answer');
+  if (!ans) return;
+  el.classList.toggle('open');
+  ans.classList.toggle('open');
+}
+
+/* MCQ */
+let curQ = 0, score = 0, answered = [], timerSec = 1200, timerInt = null, quizStarted = false;
+
+function buildMCQ() { renderMCQ(); }
+
+function renderMCQ() {
+  const q = mcqs[curQ];
+  const pct = ((curQ+1)/mcqs.length*100).toFixed(0);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('qNumDisp').textContent = curQ+1;
+  document.getElementById('scoreDisp').textContent = score;
+  const ans = answered[curQ];
+  document.getElementById('mcqBox').innerHTML = `
+    <div class="mcq-q-box">
+      <div class="mcq-q-num">Question ${curQ+1} of ${mcqs.length}</div>
+      <div class="mcq-q-text">${q.q}</div>
+      ${q.opts.map((o,i) => `
+        <button class="mcq-opt${ans!==undefined?(i===q.ans?' correct':(i===ans?' wrong':'')):''}${ans!==undefined?'':''}"
+          onclick="${ans===undefined?`selectOpt(${i})`:'void(0)'}"
+          ${ans!==undefined?'disabled':''}>
+          ${String.fromCharCode(65+i)}) ${o}
+        </button>`).join('')}
+      <div class="mcq-explanation${ans!==undefined?' show':''}">💡 ${q.exp}</div>
+    </div>`;
+}
+
+function selectOpt(i) {
+  if (answered[curQ] !== undefined) return;
+  answered[curQ] = i;
+  if (i === mcqs[curQ].ans) score++;
+  if (!quizStarted) { quizStarted = true; startTimer(); }
+  renderMCQ();
+  if (curQ === mcqs.length - 1 && answered.filter(a=>a!==undefined).length === mcqs.length) {
+    setTimeout(showResult, 1200);
+  }
+}
+
+function nextQ() {
+  if (curQ < mcqs.length-1) { curQ++; renderMCQ(); }
+  else showResult();
+}
+function prevQ() { if (curQ > 0) { curQ--; renderMCQ(); } }
+
+function showResult() {
+  document.getElementById('mcqBox').style.display='none';
+  document.getElementById('mcqNav').style.display='none';
+  document.getElementById('mcqResult').classList.add('show');
+  const pct = Math.round(score/mcqs.length*100);
+  document.getElementById('resultScore').textContent = score+'/'+mcqs.length;
+  let msg = pct>=80?'🎉 Excellent! You are well-prepared!':pct>=60?'👍 Good! Keep revising the weak areas.':'📚 Need more practice. Review notes and try again.';
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  curQ=0; score=0; answered=[]; timerSec=1200; quizStarted=false;
+  if(timerInt){clearInterval(timerInt);timerInt=null;}
+  document.getElementById('timerDisp').textContent='20:00';
+  document.getElementById('mcqBox').style.display='';
+  document.getElementById('mcqNav').style.display='';
+  document.getElementById('mcqResult').classList.remove('show');
+  renderMCQ();
+}
+
+function startTimer() {
+  if (timerInt) return;
+  timerInt = setInterval(() => {
+    timerSec--;
+    const m = Math.floor(timerSec/60).toString().padStart(2,'0');
+    const s = (timerSec%60).toString().padStart(2,'0');
+    document.getElementById('timerDisp').textContent = m+':'+s;
+    if (timerSec <= 0) { clearInterval(timerInt); showResult(); }
+  }, 1000);
+}
+
+function buildStrategy() {
+  document.getElementById('weightageList').innerHTML = weightageData.map(w => `
+    <div class="weight-row">
+      <div class="weight-label"><span>${w.unit}</span><span>${w.hrs}h · ${w.pct}%</span></div>
+      <div class="weight-bar"><div class="weight-fill" style="width:${w.pct}%"></div></div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+const pageTitles = ['Dashboard','Syllabus','Detailed Notes','Important Questions','MCQ Quiz','Exam Strategy','Diagrams'];
+
+function goPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+  document.getElementById('n'+n).classList.add('active');
+  document.getElementById('topbarTitle').textContent = pageTitles[n];
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function toggleAccordion(el) {
+  const body = el.nextElementSibling;
+  const ch = el.querySelector('.chevron');
+  body.classList.toggle('open');
+  if(ch) ch.classList.toggle('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* Search */
+function handleSearch(val) {
+  if (!val) return;
+  goPage(2);
+  const cards = document.querySelectorAll('.note-card');
+  cards.forEach(c => {
+    const text = c.textContent.toLowerCase();
+    c.style.display = text.includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+/* Dark/Light toggle (stub) */
+let dark = true;
+function toggleDark() {
+  dark = !dark;
+  document.getElementById('themeBtn').textContent = dark ? '🌙 Dark' : '☀️ Light';
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+buildSyllabus();
+buildNotes();
+buildQuestions();
+buildMCQ();
+buildStrategy();
+</script>
+</body>
+</html>

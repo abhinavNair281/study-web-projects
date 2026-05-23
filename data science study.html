@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataSci Pro — BCA Sem 4 Exam Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --glow: 0 0 20px rgba(0,212,255,0.15);
+    --radius: 12px;
+  }
+  .light {
+    --bg: #f0f4ff;
+    --surface: #ffffff;
+    --surface2: #e8edf8;
+    --border: #d1daf0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-dim: #475569;
+    --glow: 0 0 20px rgba(124,58,237,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 20px; height: 56px;
+  }
+  .light .topbar { background: rgba(240,244,255,0.9); }
+  .topbar-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); letter-spacing: -0.5px; white-space: nowrap; }
+  .topbar-sub { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+  .topbar-search {
+    flex: 1; max-width: 380px; margin: 0 auto;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .topbar-search input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; width: 100%;
+  }
+  .topbar-search input::placeholder { color: var(--text-muted); }
+  .topbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .icon-btn {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    color: var(--text-dim); font-size: 0.8rem; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* LAYOUT */
+  .layout { display: flex; padding-top: 56px; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px; flex-shrink: 0;
+    position: fixed; left: 0; top: 56px; bottom: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 16px 0;
+    transition: transform 0.3s;
+    z-index: 50;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .sidebar-section { padding: 6px 16px 2px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em; color: var(--text-muted); text-transform: uppercase; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; cursor: pointer; border-radius: 0;
+    font-size: 0.84rem; color: var(--text-dim);
+    transition: all 0.15s; border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: rgba(0,212,255,0.08); color: var(--accent); border-left-color: var(--accent); }
+  .nav-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+  .progress-mini { height: 3px; background: var(--border); border-radius: 2px; margin: 4px 16px 8px; }
+  .progress-mini-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.5s; }
+
+  /* MAIN */
+  .main { margin-left: 240px; flex: 1; min-width: 0; padding: 24px; }
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); width: 260px; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px; }
+    .overlay { display: block !important; }
+  }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 40; }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeUp 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HOME */
+  .hero {
+    background: linear-gradient(135deg, #0d1f3c 0%, #1a0a3d 50%, #0a1a2e 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    position: relative; overflow: hidden; margin-bottom: 24px;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag { display: inline-block; background: rgba(0,212,255,0.12); border: 1px solid rgba(0,212,255,0.3); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; margin-bottom: 14px; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--text-dim); font-size: 0.9rem; max-width: 500px; line-height: 1.6; }
+  .hero-stats { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.72rem; color: var(--text-muted); }
+
+  .exam-pattern { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; }
+  .exam-pattern h3 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 14px; font-size: 1rem; }
+  .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .pattern-card { background: var(--surface2); border-radius: 10px; padding: 14px; border: 1px solid var(--border); }
+  .pattern-card h4 { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .pattern-card .marks { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--accent2); }
+  .pattern-card p { font-size: 0.75rem; color: var(--text-dim); margin-top: 4px; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .topic-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; cursor: pointer;
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--glow); }
+  .topic-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .topic-card.c1::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .topic-card.c2::before { background: linear-gradient(90deg, var(--accent3), var(--accent)); }
+  .topic-card.c3::before { background: linear-gradient(90deg, var(--accent2), var(--accent5)); }
+  .topic-card.c4::before { background: linear-gradient(90deg, var(--accent4), var(--accent3)); }
+  .card-icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+  .card-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+  .card-badge { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 4px; font-size: 0.68rem; font-weight: 600; background: rgba(0,212,255,0.1); color: var(--accent); }
+
+  /* SECTION HEADERS */
+  .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .sec-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; }
+  .sec-badge { background: var(--accent); color: #000; padding: 2px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+
+  /* UNITS */
+  .unit-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; }
+  .unit-header { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; }
+  .unit-header:hover { background: var(--surface2); }
+  .unit-num { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+  .u1 { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .u2 { background: rgba(124,58,237,0.15); color: var(--accent2); }
+  .u3 { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .u4 { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .unit-info { flex: 1; }
+  .unit-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .unit-topics { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .unit-chevron { color: var(--text-muted); transition: transform 0.3s; font-size: 1rem; }
+  .unit-block.open .unit-chevron { transform: rotate(180deg); }
+  .unit-content { display: none; padding: 0 20px 20px; }
+  .unit-block.open .unit-content { display: block; }
+
+  /* TOPIC */
+  .topic-section { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .topic-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .topic-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .topic-body { font-size: 0.85rem; line-height: 1.75; color: var(--text-dim); }
+  .topic-body p { margin-bottom: 10px; }
+  .topic-body strong { color: var(--text); }
+  .info-box { background: var(--surface2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; font-size: 0.83rem; }
+  .info-box.green { border-left-color: var(--accent3); }
+  .info-box.purple { border-left-color: var(--accent2); }
+  .info-box.yellow { border-left-color: var(--accent4); }
+  .info-box h4 { font-weight: 600; margin-bottom: 6px; font-size: 0.82rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+  .tag.blue { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .tag.purple { background: rgba(124,58,237,0.1); color: var(--accent2); }
+  .tag.green { background: rgba(16,185,129,0.1); color: var(--accent3); }
+  .tag.yellow { background: rgba(245,158,11,0.1); color: var(--accent4); }
+  .tag.red { background: rgba(239,68,68,0.1); color: var(--accent5); }
+  .steps-list { counter-reset: step; list-style: none; margin: 10px 0; }
+  .steps-list li { counter-increment: step; display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+  .steps-list li::before { content: counter(step); width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #000; font-weight: 700; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .bullet-list { list-style: none; margin: 8px 0; }
+  .bullet-list li { padding: 4px 0 4px 18px; position: relative; font-size: 0.83rem; color: var(--text-dim); line-height: 1.6; }
+  .bullet-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin: 12px 0; border-radius: 8px; overflow: hidden; }
+  .compare-table th { background: var(--surface2); padding: 10px 14px; text-align: left; font-weight: 600; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .compare-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text-dim); vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .mark-studied { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); transition: all 0.2s; margin-top: 10px; }
+  .mark-studied:hover, .mark-studied.done { background: rgba(16,185,129,0.15); border-color: var(--accent3); color: var(--accent3); }
+
+  /* QUESTION BANK */
+  .qb-filter { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-btn { padding: 5px 14px; border-radius: 20px; font-size: 0.78rem; cursor: pointer; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); transition: all 0.15s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .q-header { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; cursor: pointer; }
+  .q-header:hover { background: var(--surface2); }
+  .q-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); background: var(--surface2); padding: 2px 7px; border-radius: 4px; flex-shrink: 0; margin-top: 2px; }
+  .q-text { font-size: 0.86rem; font-weight: 500; flex: 1; line-height: 1.5; }
+  .q-badges { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .imp-badge { padding: 1px 7px; border-radius: 3px; font-size: 0.65rem; font-weight: 600; }
+  .badge-hot { background: rgba(239,68,68,0.15); color: var(--accent5); }
+  .badge-star { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .badge-target { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .q-chevron { color: var(--text-muted); flex-shrink: 0; font-size: 0.9rem; transition: transform 0.3s; margin-top: 2px; }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+  .q-answer { display: none; padding: 0 16px 16px; border-top: 1px solid var(--border); }
+  .q-card.open .q-answer { display: block; }
+  .ans-section { margin-top: 14px; }
+  .ans-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 8px; }
+  .ans-body { font-size: 0.84rem; line-height: 1.75; color: var(--text-dim); }
+  .keywords-box { background: var(--surface2); border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+  .keywords-box h5 { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .exam-tip { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 0.8rem; color: var(--accent4); }
+  .exam-tip::before { content: '💡 '; }
+  .bookmark-btn { float: right; background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 4px; opacity: 0.4; transition: opacity 0.2s; }
+  .bookmark-btn:hover, .bookmark-btn.active { opacity: 1; }
+
+  /* IMPORTANT Q DASHBOARD */
+  .imp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .imp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: all 0.2s; }
+  .imp-card:hover { border-color: var(--accent4); transform: translateY(-2px); }
+  .imp-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .imp-card-q { font-size: 0.85rem; font-weight: 500; line-height: 1.45; }
+  .prob-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 10px; }
+  .prob-fill { height: 100%; border-radius: 2px; }
+  .high { background: var(--accent5); }
+  .med { background: var(--accent4); }
+  .low { background: var(--accent3); }
+  .prob-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* MCQ */
+  .mcq-controls { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .mcq-timer { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 500; color: var(--accent); background: var(--surface); border: 1px solid var(--border); padding: 6px 16px; border-radius: 8px; }
+  .mcq-score-display { font-size: 0.85rem; color: var(--text-muted); }
+  .btn { padding: 8px 18px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .mcq-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; }
+  .mcq-q { font-size: 0.9rem; font-weight: 500; margin-bottom: 14px; line-height: 1.5; }
+  .mcq-q span { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 500px) { .options { grid-template-columns: 1fr; } }
+  .option {
+    padding: 10px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface2);
+    font-size: 0.83rem; cursor: pointer; transition: all 0.2s;
+    text-align: left; color: var(--text-dim);
+  }
+  .option:hover { border-color: var(--accent2); color: var(--text); }
+  .option.selected { border-color: var(--accent2); background: rgba(124,58,237,0.1); color: var(--text); }
+  .option.correct { border-color: var(--accent3); background: rgba(16,185,129,0.1); color: var(--accent3); }
+  .option.wrong { border-color: var(--accent5); background: rgba(239,68,68,0.1); color: var(--accent5); }
+  .mcq-feedback { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.82rem; display: none; }
+  .mcq-feedback.show { display: block; }
+  .mcq-feedback.correct { background: rgba(16,185,129,0.1); color: var(--accent3); }
+  .mcq-feedback.wrong { background: rgba(239,68,68,0.1); color: var(--accent5); }
+  .score-board { background: linear-gradient(135deg, var(--accent2), var(--accent)); border-radius: var(--radius); padding: 20px; text-align: center; display: none; }
+  .score-board.show { display: block; }
+  .score-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; color: #fff; }
+  .score-sub { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+  /* REVISION */
+  .rev-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+  .rev-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; color: var(--accent); }
+  .rev-item { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+  .rev-item:last-child { border-bottom: none; }
+  .rev-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .rev-text { color: var(--text-dim); line-height: 1.5; }
+  .rev-kw { font-weight: 600; color: var(--text); }
+
+  /* MOBILE MENU BTN */
+  .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 4px; }
+  @media (max-width: 768px) { .mobile-menu-btn { display: block; } }
+
+  /* PROGRESS TRACKER */
+  .progress-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 20px; }
+  .progress-section h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 14px; }
+  .progress-rows { display: grid; gap: 10px; }
+  .prog-row { display: flex; align-items: center; gap: 12px; }
+  .prog-label { font-size: 0.78rem; width: 120px; color: var(--text-dim); flex-shrink: 0; }
+  .prog-bar { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .prog-pct { font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); width: 36px; text-align: right; }
+
+  /* SCROLL TO TOP */
+  .scroll-top { position: fixed; bottom: 24px; right: 24px; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #000; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,212,255,0.3); transition: all 0.2s; z-index: 90; opacity: 0; pointer-events: none; }
+  .scroll-top.show { opacity: 1; pointer-events: auto; }
+
+  /* SEARCH RESULTS */
+  .search-results { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  .sr-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.83rem; cursor: pointer; color: var(--text-dim); }
+  .sr-item:last-child { border-bottom: none; }
+  .sr-item:hover { color: var(--accent); }
+  .sr-item mark { background: rgba(0,212,255,0.2); color: var(--accent); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <div>
+    <div class="topbar-brand">DataSci Pro</div>
+    <div class="topbar-sub">BCA Sem 4 · 2025-26</div>
+  </div>
+  <div class="topbar-search">
+    <span style="color:var(--text-muted);font-size:0.9rem">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search topics, questions..." oninput="handleSearch(this.value)">
+  </div>
+  <div class="topbar-right">
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+    <button class="icon-btn" style="display:none" id="clearSearchBtn" onclick="clearSearch()">✕ Search</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-section">Navigation</div>
+  <div class="nav-item active" onclick="showSection('home')"><span class="nav-icon">🏠</span> Home</div>
+  <div class="nav-item" onclick="showSection('units')"><span class="nav-icon">📚</span> Study Units</div>
+
+  <div class="sidebar-section" style="margin-top:8px">Units</div>
+  <div class="nav-item" onclick="showSection('units');setTimeout(()=>openUnit('u1'),100)"><span class="nav-icon">1️⃣</span> Data Science Basics</div>
+  <div class="nav-item" onclick="showSection('units');setTimeout(()=>openUnit('u2'),100)"><span class="nav-icon">2️⃣</span> Machine Learning</div>
+  <div class="nav-item" onclick="showSection('units');setTimeout(()=>openUnit('u3'),100)"><span class="nav-icon">3️⃣</span> Big Data & Hadoop</div>
+  <div class="nav-item" onclick="showSection('units');setTimeout(()=>openUnit('u4'),100)"><span class="nav-icon">4️⃣</span> Databases & Case Study</div>
+
+  <div class="sidebar-section" style="margin-top:8px">Practice</div>
+  <div class="nav-item" onclick="showSection('qbank')"><span class="nav-icon">❓</span> Question Bank</div>
+  <div class="nav-item" onclick="showSection('important')"><span class="nav-icon">⭐</span> Important Questions</div>
+  <div class="nav-item" onclick="showSection('mcq')"><span class="nav-icon">🎯</span> MCQ Practice</div>
+  <div class="nav-item" onclick="showSection('revision')"><span class="nav-icon">⚡</span> Quick Revision</div>
+
+  <div style="padding:16px">
+    <div class="sidebar-section" style="padding:0 0 8px">Overall Progress</div>
+    <div class="progress-mini"><div class="progress-mini-bar" id="overallBar" style="width:0%"></div></div>
+    <div style="font-size:0.7rem;color:var(--text-muted)" id="overallPct">0% Complete</div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- SEARCH RESULTS -->
+<div id="searchResultsSection" style="display:none">
+  <div class="sec-header"><div class="sec-title">Search Results</div></div>
+  <div class="search-results" id="searchResultsList"></div>
+</div>
+
+<!-- HOME SECTION -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-tag">BCA Semester 4 · Introduction to Data Science</div>
+    <h1>Master <span>Data Science</span><br>Ace Your Exams 🚀</h1>
+    <p>Complete study platform with notes, question bank answers, MCQ practice, and smart revision — everything you need in one place.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Units</div></div>
+      <div class="stat"><div class="stat-num">63</div><div class="stat-label">Questions</div></div>
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">MCQs</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Practice</div></div>
+    </div>
+  </div>
+
+  <div class="exam-pattern">
+    <h3>📋 Exam Pattern</h3>
+    <div class="pattern-grid">
+      <div class="pattern-card"><h4>Section A</h4><div class="marks">20</div><p>MCQs · Multiple choice questions</p></div>
+      <div class="pattern-card"><h4>Section B</h4><div class="marks">5</div><p>4 questions × 5 marks each</p></div>
+      <div class="pattern-card"><h4>Section C</h4><div class="marks">5</div><p>4 questions × 5 marks each</p></div>
+      <div class="pattern-card"><h4>Section D</h4><div class="marks">5</div><p>4 questions × 5 marks each</p></div>
+      <div class="pattern-card"><h4>Section E</h4><div class="marks">5</div><p>4 questions × 5 marks each</p></div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h3>📊 Your Progress</h3>
+    <div class="progress-rows">
+      <div class="prog-row"><div class="prog-label">Data Science Basics</div><div class="prog-bar"><div class="prog-fill" id="p1" style="width:0%"></div></div><div class="prog-pct" id="p1t">0%</div></div>
+      <div class="prog-row"><div class="prog-label">Machine Learning</div><div class="prog-bar"><div class="prog-fill" id="p2" style="width:0%"></div></div><div class="prog-pct" id="p2t">0%</div></div>
+      <div class="prog-row"><div class="prog-label">Big Data & Hadoop</div><div class="prog-bar"><div class="prog-fill" id="p3" style="width:0%"></div></div><div class="prog-pct" id="p3t">0%</div></div>
+      <div class="prog-row"><div class="prog-label">Databases</div><div class="prog-bar"><div class="prog-fill" id="p4" style="width:0%"></div></div><div class="prog-pct" id="p4t">0%</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:16px;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem">🔥 Quick Access</div>
+  <div class="cards-grid">
+    <div class="topic-card c1" onclick="showSection('units')"><div class="card-icon">📘</div><div class="card-title">Study Units</div><div class="card-desc">Detailed notes with examples, diagrams and exam tips for every topic</div><div class="card-badge">4 Units</div></div>
+    <div class="topic-card c2" onclick="showSection('qbank')"><div class="card-icon">📝</div><div class="card-title">Question Bank</div><div class="card-desc">All 63 questions with complete exam-ready answers and keywords</div><div class="card-badge">63 Qs</div></div>
+    <div class="topic-card c3" onclick="showSection('important')"><div class="card-icon">⭐</div><div class="card-title">Important Questions</div><div class="card-desc">High probability exam questions with difficulty ratings</div><div class="card-badge">Top 20</div></div>
+    <div class="topic-card c4" onclick="showSection('mcq')"><div class="card-icon">🎯</div><div class="card-title">MCQ Practice</div><div class="card-desc">Topic-wise MCQs with instant scoring and explanations</div><div class="card-badge">40+ MCQs</div></div>
+    <div class="topic-card c1" onclick="showSection('revision')"><div class="card-icon">⚡</div><div class="card-title">Quick Revision</div><div class="card-desc">One-night-before notes with keywords and short summaries</div><div class="card-badge">Night Mode</div></div>
+  </div>
+</div>
+
+<!-- UNITS SECTION -->
+<div class="section" id="sec-units">
+  <div class="sec-header"><div class="sec-title">📚 Study Units</div><span class="sec-badge">4 Units</span></div>
+
+  <!-- UNIT 1 -->
+  <div class="unit-block" id="u1">
+    <div class="unit-header" onclick="toggleUnit('u1')">
+      <div class="unit-num u1">U1</div>
+      <div class="unit-info">
+        <div class="unit-title">Data Science Fundamentals</div>
+        <div class="unit-topics">Data Science · Types of Data · Data Science Process · EDA</div>
+      </div>
+      <div class="unit-chevron">▼</div>
+    </div>
+    <div class="unit-content">
+
+      <div class="topic-section">
+        <div class="topic-title">🔭 What is Data Science?</div>
+        <div class="topic-body">
+          <div class="info-box">
+            <h4>📌 Simple Definition</h4>
+            Data Science is the field that focuses on <strong>collecting, analyzing, and interpreting data</strong> to support decision-making. Think of it as a superpower that turns raw numbers into useful insights!
+          </div>
+          <p><strong>Real-Life Analogy:</strong> Imagine you run a pizza shop and you record every order for a year. Data Science helps you find: Which pizza sells most? On which day? At what time? — so you can make more money!</p>
+          <p>Data Science is required in almost every industry: <strong>banking, healthcare, manufacturing, logistics, stock markets, e-commerce, and politics.</strong></p>
+          <div class="tag-list">
+            <span class="tag blue">Collects Data</span>
+            <span class="tag purple">Analyzes Patterns</span>
+            <span class="tag green">Makes Predictions</span>
+            <span class="tag yellow">Supports Decisions</span>
+          </div>
+          <div class="info-box green">
+            <h4>✅ Key Applications</h4>
+            Route planning • Predicting flight delays • Creating promotional offers • Forecasting revenue • Predicting election results
+          </div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p1','p1t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">💡 Benefits of Data Science</div>
+        <div class="topic-body">
+          <ul class="bullet-list">
+            <li><strong>Better Decision-Making</strong> — Decisions based on data, not guesswork</li>
+            <li><strong>Improved Efficiency</strong> — Automation saves time; hours of work done in seconds</li>
+            <li><strong>Cost Reduction</strong> — Finds inefficiencies and reduces wastage</li>
+            <li><strong>Accurate Predictions</strong> — Predicts sales, disease outbreaks, weather</li>
+            <li><strong>Personalization</strong> — Netflix suggestions, Amazon recommendations</li>
+            <li><strong>Faster Problem Detection</strong> — Banks detect fraud early, machines predict failure</li>
+            <li><strong>Competitive Advantage</strong> — Data-driven companies outperform competitors</li>
+          </ul>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p1','p1t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">📊 Types of Data (7 Types)</div>
+        <div class="topic-body">
+          <ol class="steps-list">
+            <li><div><strong>Structured Data</strong> — Organized in rows & columns. Easy to store in databases.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Student records, Bank transactions, Excel files</span></div></li>
+            <li><div><strong>Unstructured Data</strong> — No fixed format; hard to analyze.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Emails, PDFs, Social media posts, Customer feedback</span></div></li>
+            <li><div><strong>Natural Language Data</strong> — Written/spoken by humans; context-dependent.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Customer reviews, Chat conversations, News articles</span></div></li>
+            <li><div><strong>Machine-Generated Data</strong> — Produced automatically by machines/sensors.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Web server logs, IoT sensor data, Network activity logs</span></div></li>
+            <li><div><strong>Graph-Based Data</strong> — Represents info using nodes and relationships.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Social networks, Road maps, Recommendation systems</span></div></li>
+            <li><div><strong>Audio/Video/Image Data</strong> — Multimedia content; needs special processing.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: CCTV footage, Medical X-rays, Voice recordings</span></div></li>
+            <li><div><strong>Streaming Data</strong> — Generated continuously in real-time.<br><span style="font-size:0.78rem;color:var(--text-muted)">Examples: Live stock prices, GPS tracking, Real-time sensors</span></div></li>
+          </ol>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p1','p1t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">⚙️ The Data Science Process (6 Steps)</div>
+        <div class="topic-body">
+          <div class="info-box purple"><h4>🎯 Remember This!</h4>The process is: Goal → Retrieve → Prepare → Explore → Model → Present</div>
+          <ol class="steps-list">
+            <li><div><strong>Setting the Research Goal</strong><br>Define what problem to solve. Create a Project Charter (scope, timeline, resources, deliverables). Example: "Predict whether a patient has diabetes."</div></li>
+            <li><div><strong>Retrieving Data</strong><br>Collect data from internal sources (databases, records) or external sources (websites, APIs, surveys). Check data quality and ownership.</div></li>
+            <li><div><strong>Data Preparation</strong> — Most time-consuming step!<br>• <em>Data Cleansing</em>: Fix errors, missing values, outliers, typos<br>• <em>Data Transformation</em>: Aggregate, derive new variables, create dummies<br>• <em>Combining Data</em>: Merge/join datasets</div></li>
+            <li><div><strong>Data Exploration (EDA)</strong><br>Understand patterns using graphs (bar, scatter, histograms), Link & Brush technique, and statistical summaries (mean, median, correlation).</div></li>
+            <li><div><strong>Data Modeling / Model Building</strong><br>Select model → Train on data → Validate on test set → Predict on new data. Data split: usually 80% training, 20% testing.</div></li>
+            <li><div><strong>Presentation & Automation</strong><br>Present results as dashboards, reports, charts. Automate so model runs without human intervention.</div></li>
+          </ol>
+          <div class="info-box yellow"><h4>💡 Exam Tip</h4>The 3 sub-steps of Data Preparation are: Data Cleansing, Data Transformation, and Combining Data. Always remember these!</div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p1','p1t')">✓ Mark as Studied</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 2 -->
+  <div class="unit-block" id="u2">
+    <div class="unit-header" onclick="toggleUnit('u2')">
+      <div class="unit-num u2">U2</div>
+      <div class="unit-info">
+        <div class="unit-title">Machine Learning</div>
+        <div class="unit-topics">Supervised · Unsupervised · Semi-Supervised · Algorithms</div>
+      </div>
+      <div class="unit-chevron">▼</div>
+    </div>
+    <div class="unit-content">
+
+      <div class="topic-section">
+        <div class="topic-title">🤖 What is Machine Learning?</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 Definition</h4>ML allows computers to <strong>learn and make decisions without being explicitly programmed</strong>. It learns from data to find patterns and make predictions.</div>
+          <p><strong>Analogy:</strong> Teaching a child to recognize cats by showing them 1000 cat photos — the child learns patterns without you giving explicit rules!</p>
+          <p>ML is used in: image recognition, speech processing, language translation, recommendation systems.</p>
+          <div class="info-box green">
+            <h4>5 Reasons ML is Important</h4>
+            1. Solves complex problems traditional programming can't<br>
+            2. Handles massive volumes of data quickly<br>
+            3. Automates repetitive tasks with accuracy<br>
+            4. Personalizes user experience<br>
+            5. Self-improves with more data
+          </div>
+          <p><strong>ML Model Pipeline:</strong> Problem Statement → Data Collection → Data Preprocessing → Select Algorithm → Training → Evaluate → Output (loop back if accuracy is low)</p>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p2','p2t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">📋 Types of Machine Learning</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 3 Types</h4><strong>Supervised → Unsupervised → Semi-Supervised</strong></div>
+
+          <p><strong>1. Supervised Learning</strong></p>
+          <p>Model learns from <strong>labelled data</strong> (every input has a correct output). Like a student learning from a teacher who provides answers. Data split: 80% train, 20% test.</p>
+          <div class="tag-list">
+            <span class="tag blue">Classification</span>
+            <span class="tag purple">Regression</span>
+          </div>
+          <ul class="bullet-list">
+            <li><strong>Classification:</strong> Output is a category — Spam/Not Spam, Disease/No Disease</li>
+            <li><strong>Regression:</strong> Output is a number — House price, Wind speed</li>
+          </ul>
+
+          <p style="margin-top:12px"><strong>Supervised Learning Algorithms:</strong></p>
+          <table class="compare-table">
+            <tr><th>Algorithm</th><th>Type</th><th>Use Case</th></tr>
+            <tr><td>Linear Regression</td><td>Regression</td><td>Predicting continuous values (prices)</td></tr>
+            <tr><td>Logistic Regression</td><td>Classification</td><td>Binary classification (Yes/No)</td></tr>
+            <tr><td>Decision Tree</td><td>Both</td><td>Classification & Regression</td></tr>
+            <tr><td>Random Forest</td><td>Both</td><td>Reduces overfitting, improves accuracy</td></tr>
+            <tr><td>KNN (K-Nearest Neighbor)</td><td>Both</td><td>Pattern recognition, sensitive to noise</td></tr>
+            <tr><td>Naive Bayes</td><td>Classification</td><td>Spam filtering, sentiment analysis</td></tr>
+            <tr><td>SVM</td><td>Both</td><td>Classification & Regression</td></tr>
+          </table>
+
+          <p style="margin-top:14px"><strong>2. Unsupervised Learning</strong></p>
+          <p>Model learns from <strong>unlabelled data</strong> — finds patterns on its own without human intervention. Like sorting a pile of mixed coins without being told the denominations.</p>
+          <ul class="bullet-list">
+            <li><strong>Clustering:</strong> Groups similar data — K-Means, Hierarchical, DBSCAN, Mean-Shift</li>
+            <li><strong>Association Rule Learning:</strong> Finds "if-then" rules — Apriori, FP-Growth (Market basket analysis)</li>
+            <li><strong>Dimensionality Reduction:</strong> Reduces features while keeping info — PCA, LDA, LLE, Isomap</li>
+          </ul>
+
+          <p style="margin-top:14px"><strong>3. Semi-Supervised Learning</strong></p>
+          <p>A <strong>hybrid</strong> — uses small labelled data + large unlabelled data. Best of both worlds!</p>
+          <p><em>When to use:</em> When labelling data is expensive (medical images), but unlabelled data is plentiful (web content).</p>
+          <p><em>Applications:</em> Face recognition, Handwriting recognition, Speech recognition, Fraud detection (PayPal), Google anomaly detection</p>
+
+          <div class="info-box yellow"><h4>💡 Exam Tip</h4>Clustering algorithms: K-Means, Hierarchical, DBSCAN, Mean-Shift, Spectral Clustering. Dimensionality Reduction: PCA, LDA, NMF, LLE, Isomap.</div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p2','p2t')">✓ Mark as Studied</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 3 -->
+  <div class="unit-block" id="u3">
+    <div class="unit-header" onclick="toggleUnit('u3')">
+      <div class="unit-num u3">U3</div>
+      <div class="unit-info">
+        <div class="unit-title">Big Data: Hadoop & Spark</div>
+        <div class="unit-topics">Hadoop · HDFS · MapReduce · Spark · Big Data Ecosystem</div>
+      </div>
+      <div class="unit-chevron">▼</div>
+    </div>
+    <div class="unit-content">
+
+      <div class="topic-section">
+        <div class="topic-title">🐘 Hadoop Framework</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 Definition</h4>Hadoop is an <strong>open-source software framework</strong> for storing and processing large amounts of data in a distributed computing environment. Based on Java + C + shell scripts.</div>
+          <p><strong>Analogy:</strong> Instead of one huge powerful computer (expensive!), Hadoop connects hundreds of cheap computers in a team to process massive data together.</p>
+          <p><strong>Key Design Principles:</strong> Scalable · Fault-tolerant · Cost-effective · Works on commodity hardware</p>
+
+          <p style="margin-top:12px"><strong>4 Main Components of Hadoop:</strong></p>
+          <ol class="steps-list">
+            <li><div><strong>HDFS (Hadoop Distributed File System)</strong> — Storage layer. Breaks large files into blocks (128MB or 256MB), distributes across DataNodes. Each block replicated 3 times for fault tolerance. Features: Scalability, Reliability, High Throughput.</div></li>
+            <li><div><strong>MapReduce</strong> — Computation layer. Two phases: Map Phase (divide input, produce key-value pairs) → Reduce Phase (group + combine key-value pairs → final result).</div></li>
+            <li><div><strong>Hadoop Common</strong> — Java libraries and utilities required by other modules.</div></li>
+            <li><div><strong>Hadoop YARN</strong> — Job scheduling and cluster resource management framework.</div></li>
+          </ol>
+
+          <p><strong>How Hadoop Works (Flow):</strong><br>
+          Data loaded to HDFS → Split into blocks → MapReduce jobs submitted → Map tasks process blocks → Intermediate results shuffled/sorted → Reduce tasks aggregate → Final output stored in HDFS</p>
+
+          <div class="info-box green">
+            <h4>✅ Advantages of Hadoop</h4>
+            Scalable to thousands of machines • Cost-effective (cheap hardware) • Fault-tolerant (automatic recovery) • Handles structured, semi-structured & unstructured data • Open-source
+          </div>
+          <div class="info-box" style="border-left-color:var(--accent5)">
+            <h4>❌ Disadvantages</h4>
+            Not ideal for real-time processing (only batch) • Complex MapReduce programming • High latency • Requires skilled professionals
+          </div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p3','p3t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">⚡ Apache Spark vs MapReduce</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 What is Spark?</h4>Spark is a cluster computing framework that replaces MapReduce for faster, more versatile data processing. It doesn't handle storage itself — it relies on HDFS, YARN, or Apache Mesos. Hadoop + Spark are complementary!</div>
+          <table class="compare-table">
+            <tr><th>Problem (MapReduce)</th><th>Solution (Spark)</th></tr>
+            <tr><td>Writes intermediate results to disk (slow)</td><td>Uses in-memory processing — much faster!</td></tr>
+            <tr><td>Poor for iterative tasks (ML, graphs)</td><td>Stores data in RDDs for fast iterations</td></tr>
+            <tr><td>Complex Map + Reduce programs</td><td>High-level APIs in Python, Scala, Java, SQL</td></tr>
+            <tr><td>Only batch processing</td><td>Batch + Streaming + ML + Graph processing</td></tr>
+            <tr><td>Not suitable for real-time</td><td>Supports real-time streaming analytics</td></tr>
+          </table>
+          <div class="info-box yellow"><h4>💡 Key Point</h4>Spark's biggest advantage: <strong>in-memory processing</strong> (stores data in RAM, not disk) makes it 10-100x faster than MapReduce for iterative algorithms like ML.</div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p3','p3t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">🗂️ Big Data Ecosystem Overview</div>
+        <div class="topic-body">
+          <ul class="bullet-list">
+            <li><strong>Distributed File System</strong> — HDFS (spreads large files across servers). Horizontal scaling = add more cheap servers instead of upgrading one.</li>
+            <li><strong>Distributed Programming Framework</strong> — Sends program to the data (not data to program). MapReduce, Spark handle failures, parallel processing automatically.</li>
+            <li><strong>Data Integration Framework</strong> — Apache Sqoop, Apache Flume (ETL = Extract, Transform, Load)</li>
+            <li><strong>Machine Learning Frameworks</strong> — Scikit-learn, TensorFlow, PyBrain, NLTK, Apache Spark MLlib</li>
+            <li><strong>NoSQL Databases</strong> — MongoDB, HBase, Redis, Cassandra</li>
+            <li><strong>Scheduling Tools</strong> — Automate repetitive tasks, trigger jobs based on events</li>
+            <li><strong>Benchmarking Tools</strong> — Test performance; 10% improvement on 100 servers = saves 10 servers!</li>
+            <li><strong>Security Tools</strong> — Centralized access control for big data</li>
+          </ul>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p3','p3t')">✓ Mark as Studied</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UNIT 4 -->
+  <div class="unit-block" id="u4">
+    <div class="unit-header" onclick="toggleUnit('u4')">
+      <div class="unit-num u4">U4</div>
+      <div class="unit-info">
+        <div class="unit-title">Databases, NoSQL & Case Study</div>
+        <div class="unit-topics">NoSQL · ACID · BASE · CAP Theorem · Disease Search Engine</div>
+      </div>
+      <div class="unit-chevron">▼</div>
+    </div>
+    <div class="unit-content">
+
+      <div class="topic-section">
+        <div class="topic-title">🗄️ NoSQL Databases</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 What is NoSQL?</h4>NoSQL = "Not Only SQL" — designed for large volumes of unstructured/semi-structured data. Flexible schemas, horizontal scaling, high performance.</div>
+          <p><strong>7 Types of NoSQL Databases:</strong></p>
+          <table class="compare-table">
+            <tr><th>Type</th><th>How it Stores</th><th>Example</th></tr>
+            <tr><td>Column Databases</td><td>Data in columns (faster analytics)</td><td>HBase</td></tr>
+            <tr><td>Document Stores</td><td>Each record as a document (JSON)</td><td>MongoDB</td></tr>
+            <tr><td>Key-Value Stores</td><td>Simple key → value pairs</td><td>Redis</td></tr>
+            <tr><td>Graph Databases</td><td>Nodes & relationships</td><td>Neo4j</td></tr>
+            <tr><td>Streaming Data</td><td>Real-time data processing</td><td>Apache Storm</td></tr>
+            <tr><td>SQL on Hadoop</td><td>SQL queries on Hadoop via MapReduce</td><td>Hive</td></tr>
+            <tr><td>New SQL</td><td>NoSQL scalability + SQL interface</td><td>Google Spanner</td></tr>
+          </table>
+
+          <p style="margin-top:14px"><strong>SQL vs NoSQL Comparison:</strong></p>
+          <table class="compare-table">
+            <tr><th>Feature</th><th>SQL</th><th>NoSQL</th></tr>
+            <tr><td>Data Model</td><td>Structured, Tabular</td><td>Flexible (Documents, Key-Value, Graphs)</td></tr>
+            <tr><td>Scalability</td><td>Vertical (upgrade 1 server)</td><td>Horizontal (add more servers)</td></tr>
+            <tr><td>Schema</td><td>Predefined, Fixed</td><td>Dynamic, Schema-less</td></tr>
+            <tr><td>ACID Support</td><td>Strong</td><td>Limited / Eventual Consistency</td></tr>
+            <tr><td>Best For</td><td>Transactional apps</td><td>Big data, real-time analytics</td></tr>
+            <tr><td>Examples</td><td>MySQL, PostgreSQL, Oracle</td><td>MongoDB, Cassandra, Redis</td></tr>
+          </table>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p4','p4t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">⚗️ ACID Properties</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 What is ACID?</h4>ACID ensures database transactions are always executed correctly and consistently. Used in relational databases.</div>
+          <ol class="steps-list">
+            <li><div><strong>Atomicity</strong> — All or Nothing. Either ALL operations in a transaction execute, or NONE do. No partial completion! Example: Bank transfer — debit + credit both happen or neither.</div></li>
+            <li><div><strong>Consistency</strong> — Database must always move from one valid state to another. No transaction should violate integrity rules.</div></li>
+            <li><div><strong>Isolation</strong> — Each transaction runs as if it's the only one. Parallel transactions don't interfere with each other.</div></li>
+            <li><div><strong>Durability</strong> — Once a transaction is committed, changes are permanent — even if system crashes. Data survives restarts.</div></li>
+          </ol>
+          <div class="tag-list"><span class="tag blue">MySQL</span><span class="tag blue">PostgreSQL</span><span class="tag blue">Oracle</span><span class="tag blue">SQL Server</span></div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p4','p4t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">🌊 BASE Model</div>
+        <div class="topic-body">
+          <div class="info-box purple"><h4>📌 What is BASE?</h4>BASE is the NoSQL alternative to ACID. It trades strict consistency for availability and flexibility.</div>
+          <ol class="steps-list">
+            <li><div><strong>Basically Available</strong> — System guarantees availability of data by spreading and replicating it across all nodes. Always responds.</div></li>
+            <li><div><strong>Soft State</strong> — Data values may change over time even without input (due to eventual consistency). State is not guaranteed to be consistent at all times.</div></li>
+            <li><div><strong>Eventually Consistent</strong> — System doesn't guarantee immediate consistency, but will become consistent eventually. Reads may reflect old data temporarily.</div></li>
+          </ol>
+          <table class="compare-table">
+            <tr><th>Criteria</th><th>ACID</th><th>BASE</th></tr>
+            <tr><td>Consistency</td><td>Strong</td><td>Weak/Loose</td></tr>
+            <tr><td>Scaling</td><td>Vertical</td><td>Horizontal</td></tr>
+            <tr><td>Complexity</td><td>Simple</td><td>Complex</td></tr>
+            <tr><td>Examples</td><td>Oracle, MySQL</td><td>DynamoDB, Cassandra, CouchDB</td></tr>
+          </table>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p4','p4t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">📐 CAP Theorem</div>
+        <div class="topic-body">
+          <div class="info-box yellow"><h4>⭐ Most Important Concept!</h4>CAP Theorem states: A distributed database can guarantee <strong>at most 2 out of 3</strong> properties at a time: Consistency, Availability, Partition Tolerance.</div>
+          <ol class="steps-list">
+            <li><div><strong>Consistency (C)</strong> — All nodes see the same data at the same time. Every read gets the most recent write.<br><em>Example:</em> After spending ₹200 from ₹500, all databases show ₹300 — not ₹500.</div></li>
+            <li><div><strong>Availability (A)</strong> — Every request gets a response (success or failure). System is always responsive.<br><em>Example:</em> User B can subscribe to User A's channel even though they are on different database nodes.</div></li>
+            <li><div><strong>Partition Tolerance (P)</strong> — System continues working even if network partitions occur between nodes.<br><em>Example:</em> Even if DB1 and DB2 lose connection, users still see subscriber counts from replicated data.</div></li>
+          </ol>
+          <p><strong>3 Combinations:</strong></p>
+          <ul class="bullet-list">
+            <li><strong>CA (Consistency + Availability)</strong> — Monolithic systems; not real-world distributed. Example: MySQL, PostgreSQL</li>
+            <li><strong>AP (Availability + Partition Tolerance)</strong> — Allows stale data; prioritizes uptime. Used by social media (Facebook, Instagram, YouTube). Example: Amazon DynamoDB, CouchDB</li>
+            <li><strong>CP (Consistency + Partition Tolerance)</strong> — Prioritizes correct data; may reject requests. Used in banking, ticket booking. Example: Apache HBase, MongoDB, Redis</li>
+          </ul>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p4','p4t')">✓ Mark as Studied</button>
+      </div>
+
+      <div class="topic-section">
+        <div class="topic-title">🔬 Case Study: Disease Search Engine</div>
+        <div class="topic-body">
+          <div class="info-box"><h4>📌 Problem</h4>Many general practitioners lack access to advanced diagnostic databases. A disease search engine using open data could help doctors diagnose diseases by entering symptoms.</div>
+          <p><strong>Solution Used:</strong> Elasticsearch (NoSQL) + Wikipedia data + Data Science Process</p>
+          <ol class="steps-list">
+            <li><div><strong>Research Goal:</strong> Build a search engine for diagnosing diseases. Primary goal: disease search engine. Secondary goal: disease profiling by keywords.</div></li>
+            <li><div><strong>Data Retrieval:</strong> No internal data available → External data from Wikipedia's "Lists of Diseases" page. Stored in local Elasticsearch index.</div></li>
+            <li><div><strong>Data Preparation:</strong><br>• Cleansing: Handle incomplete/erroneous Wikipedia data, spelling mistakes<br>• Transformation: Distinguish page title, disease name, page body<br>• Combining: Single source (Wikipedia) — no merging needed</div></li>
+            <li><div><strong>Data Exploration:</strong> Non-graphical technique — text search query results. Enter symptoms → get matching diseases.</div></li>
+            <li><div><strong>Modeling:</strong> No real modeling applied. Document-term matrices used for search (starting point for topic modeling).</div></li>
+            <li><div><strong>Presentation:</strong> Word cloud showing keywords per disease category. Web application for doctors to query symptoms.</div></li>
+          </ol>
+          <div class="info-box green"><h4>Why Elasticsearch?</h4>Elasticsearch is a NoSQL document store that is excellent for full-text search. Wikipedia itself uses Elasticsearch since 2014!</div>
+        </div>
+        <button class="mark-studied" onclick="markStudied(this,'p4','p4t')">✓ Mark as Studied</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- QUESTION BANK SECTION -->
+<div class="section" id="sec-qbank">
+  <div class="sec-header"><div class="sec-title">📝 Question Bank</div><span class="sec-badge">63 Questions</span></div>
+  <div class="qb-filter">
+    <button class="filter-btn active" onclick="filterQs('all',this)">All</button>
+    <button class="filter-btn" onclick="filterQs('ds',this)">Data Science</button>
+    <button class="filter-btn" onclick="filterQs('ml',this)">Machine Learning</button>
+    <button class="filter-btn" onclick="filterQs('hadoop',this)">Hadoop/Spark</button>
+    <button class="filter-btn" onclick="filterQs('db',this)">Databases</button>
+    <button class="filter-btn" onclick="filterQs('case',this)">Case Study</button>
+  </div>
+  <div id="qbList"></div>
+</div>
+
+<!-- IMPORTANT QUESTIONS SECTION -->
+<div class="section" id="sec-important">
+  <div class="sec-header"><div class="sec-title">⭐ Important Questions</div><span class="sec-badge">Exam Predicted</span></div>
+  <div class="info-box yellow" style="margin-bottom:20px">
+    <h4>🎯 How to use this section</h4>
+    Based on question bank analysis, these are the highest probability questions. ⭐ = Most Important, 🔥 = Frequently Asked, 🎯 = High Probability
+  </div>
+  <div class="imp-grid" id="impGrid"></div>
+</div>
+
+<!-- MCQ SECTION -->
+<div class="section" id="sec-mcq">
+  <div class="sec-header"><div class="sec-title">🎯 MCQ Practice</div><span class="sec-badge">40+ Questions</span></div>
+  <div class="mcq-controls">
+    <div class="mcq-timer" id="timerDisplay">15:00</div>
+    <button class="btn btn-primary" onclick="startMCQ()">▶ Start Quiz</button>
+    <button class="btn btn-outline" onclick="resetMCQ()">↺ Reset</button>
+    <div class="mcq-score-display" id="scoreDisplay">Score: 0 / 0</div>
+  </div>
+  <div class="score-board" id="scoreBoard">
+    <div class="score-num" id="finalScore">0/20</div>
+    <div class="score-sub" id="scoreMsg">Great job! Keep practicing!</div>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="resetMCQ()">Try Again</button>
+  </div>
+  <div id="mcqList"></div>
+</div>
+
+<!-- REVISION SECTION -->
+<div class="section" id="sec-revision">
+  <div class="sec-header"><div class="sec-title">⚡ Quick Revision</div><span class="sec-badge">Night Before Exam</span></div>
+  <div class="info-box" style="margin-bottom:20px"><h4>🌙 One-Night Revision Mode</h4>Super-condensed notes for last-minute revision. Focus on keywords, definitions and exam points.</div>
+  <div id="revList"></div>
+</div>
+
+</main>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ===== DATA =====
+const questions = [
+  {id:1,text:"Explain Data Science and its applications in different industries.",tags:["ds"],imp:"star",answer:`<strong>Data Science</strong> is the field that focuses on collecting, analyzing, and interpreting data to support decision-making. It helps identify patterns, trends, and relationships in data to make future predictions.<br><br><strong>Applications in Industries:</strong><ul class="bullet-list"><li><strong>Banking & Finance:</strong> Fraud detection, credit risk analysis, loan approval, stock prediction</li><li><strong>Healthcare:</strong> Disease prediction, medical image analysis, patient monitoring, drug discovery</li><li><strong>E-commerce:</strong> Product recommendations, demand forecasting, price optimization</li><li><strong>Transportation:</strong> Route optimization, traffic prediction, autonomous vehicles</li><li><strong>Manufacturing:</strong> Quality control, predictive maintenance, inventory management</li><li><strong>Social Media:</strong> Content recommendation, sentiment analysis, trend detection</li><li><strong>Education:</strong> Student performance analysis, personalized learning</li><li><strong>Government:</strong> Crime analysis, smart city planning, disaster management</li></ul>`,keywords:["data science","collecting","analyzing","interpreting","decision-making","fraud detection","recommendation"],tip:"Mention at least 5 industries with 1 application each for full marks."},
+  {id:2,text:"Explain the complete Data Science process with diagram.",tags:["ds"],imp:"hot",answer:`The Data Science process has <strong>6 steps</strong>:<br><ol class="steps-list"><li><strong>Setting the Research Goal</strong> — Define problem, create Project Charter (scope, timeline, resources, deliverables)</li><li><strong>Retrieving Data</strong> — Collect from internal (databases, records) or external sources (websites, APIs). Check data quality & ownership.</li><li><strong>Data Preparation</strong> — Data Cleansing (fix errors, missing values, outliers) + Data Transformation (aggregate, derive measures, create dummies) + Combining Data (merge datasets)</li><li><strong>Data Exploration (EDA)</strong> — Visualize using simple graphs, combined graphs, link & brush, and non-graphical techniques (mean, median, correlation)</li><li><strong>Data Modeling</strong> — Select model → Train → Validate → Predict. 80:20 train-test split.</li><li><strong>Presentation & Automation</strong> — Present results as dashboards/reports. Automate for future use.</li></ol>`,keywords:["research goal","project charter","data retrieval","data preparation","cleansing","transformation","EDA","modeling","presentation","automation"],tip:"Draw the flow: Goal → Retrieve → Prepare → Explore → Model → Present. Worth 5 marks so explain each step in 2-3 lines."},
+  {id:3,text:"Explain different types of data in Data Science with examples.",tags:["ds"],imp:"star",answer:`<strong>7 Types of Data:</strong><br><ol class="steps-list"><li><strong>Structured Data</strong> — Organized in rows & columns. Examples: Student records, Bank transactions, Excel files</li><li><strong>Unstructured Data</strong> — No fixed format. Examples: Emails, PDFs, Social media posts, Videos</li><li><strong>Natural Language Data</strong> — Written/spoken by humans; context-dependent. Examples: Customer reviews, Chat conversations, News</li><li><strong>Machine-Generated Data</strong> — Produced automatically by machines/sensors. Examples: Web server logs, IoT data, Network logs</li><li><strong>Graph-Based Data</strong> — Nodes and relationships. Examples: Social networks, Road maps, Organization hierarchies</li><li><strong>Audio/Video/Image Data</strong> — Multimedia content. Examples: CCTV footage, X-rays, Voice recordings</li><li><strong>Streaming Data</strong> — Generated continuously in real-time. Examples: Live stock prices, GPS tracking, Real-time sensors</li></ol>`,keywords:["structured","unstructured","natural language","machine-generated","graph-based","streaming","real-time"],tip:"For each type, mention the definition + 2 examples. Remember the 7 types using: S-U-N-M-G-A-S (Structured, Unstructured, Natural, Machine, Graph, Audio/Video, Streaming)"},
+  {id:4,text:"Explain Machine Learning and its importance.",tags:["ml"],imp:"star",answer:`<strong>Machine Learning (ML)</strong> allows computers to learn and make decisions without being explicitly programmed. It feeds data into algorithms to identify patterns and make predictions on new data.<br><br><strong>Why ML is Important:</strong><ul class="bullet-list"><li><strong>Solves Complex Problems</strong> — Tasks traditional programming can't handle (image recognition, language understanding, medical diagnosis)</li><li><strong>Handles Large Data</strong> — Processes billions of records quickly; fraud detection across all bank transactions</li><li><strong>Automates Repetitive Tasks</strong> — Gmail spam filtering, chatbots handling orders, invoice analysis</li><li><strong>Personalization</strong> — Netflix movie suggestions, Amazon product recommendations, targeted ads</li><li><strong>Self-Improvement</strong> — ML models get smarter with more data; voice assistants like Siri and Alexa improve over time</li></ul><br><strong>Applications:</strong> Image recognition, speech processing, language translation, recommendation systems, fraud detection, self-driving cars.`,keywords:["machine learning","algorithms","patterns","predictions","supervised","unsupervised","image recognition","fraud detection","recommendation"],tip:"Always contrast with traditional programming to show WHY ML is needed."},
+  {id:5,text:"Explain the Machine Learning model building process.",tags:["ml"],imp:"target",answer:`<strong>ML Model Building Process (4 Steps):</strong><ol class="steps-list"><li><strong>Model & Variable Selection</strong> — Choose algorithm (Decision Tree, Regression, etc.) + select important features. Remove redundant variables.</li><li><strong>Training (Model Execution)</strong> — Divide data: 80% training, 20% testing. Train model on training data. Apply model to make predictions.</li><li><strong>Validation (Model Diagnostics)</strong> — Evaluate using metrics: accuracy, precision, recall, RMSE, error rate. Check for overfitting (memorized training data) or underfitting.</li><li><strong>Prediction</strong> — Deploy validated model on new/live data to generate answers or forecasts.</li></ol><br><strong>Overall Pipeline:</strong> Problem Statement → Data Collection → Data Preprocessing → Select Algorithm → Training → Evaluate → Output (loop back if accuracy is low)`,keywords:["model selection","training","validation","testing","overfitting","underfitting","accuracy","80:20 split","prediction"],tip:"Remember: 80:20 train-test split. Overfitting = model memorized training data but fails on new data."},
+  {id:6,text:"Explain types of Machine Learning.",tags:["ml"],imp:"hot",answer:`<strong>3 Main Types of Machine Learning:</strong><br><br><strong>1. Supervised Learning</strong> — Learns from labelled data (input + correct output provided). Two types: Classification (categorical output: spam/not spam) and Regression (continuous output: house price). Algorithms: Linear Regression, Logistic Regression, Decision Tree, Random Forest, SVM, KNN, Naive Bayes.<br><br><strong>2. Unsupervised Learning</strong> — Learns from unlabelled data; finds patterns on its own. Three types: Clustering (K-Means, DBSCAN, Hierarchical), Association Rule Learning (Apriori, FP-Growth), Dimensionality Reduction (PCA, LDA).<br><br><strong>3. Semi-Supervised Learning</strong> — Hybrid: small labelled data + large unlabelled data. Best when labelling is expensive. Applications: Face recognition, speech recognition, fraud detection.`,keywords:["supervised","unsupervised","semi-supervised","labelled","unlabelled","clustering","classification","regression","dimensionality reduction"],tip:"Draw a simple comparison table for all 3 types in the exam. Mention examples for each."},
+  {id:7,text:"Explain supervised learning algorithms in detail.",tags:["ml"],imp:"hot",answer:`<strong>Supervised Learning Algorithms:</strong><ul class="bullet-list"><li><strong>Linear Regression</strong> — Predicts continuous values. Uses linear equation minimizing sum of squares. Use case: Predicting house prices, wind speed.</li><li><strong>Logistic Regression</strong> — Binary classification. Uses logistic function. Use case: Spam detection, disease diagnosis (Yes/No).</li><li><strong>Decision Tree</strong> — Tree-like structure with decisions and outcomes. Works for both classification & regression.</li><li><strong>Random Forest</strong> — Combines multiple decision trees. Reduces overfitting, improves accuracy.</li><li><strong>KNN (K-Nearest Neighbor)</strong> — Predicts based on K closest data points (majority vote). Sensitive to noisy data.</li><li><strong>Naive Bayes</strong> — Uses Bayes' theorem with feature independence assumption. Best for text classification, spam filtering, sentiment analysis.</li><li><strong>SVM (Support Vector Machine)</strong> — Creates a hyperplane to separate classes with maximum margin.</li></ul>`,keywords:["linear regression","logistic regression","decision tree","random forest","KNN","naive bayes","SVM","classification","regression","hyperplane"],tip:"You don't need to know the math formulas. Focus on: What it does, what type (classification/regression), and one use case."},
+  {id:8,text:"Explain unsupervised learning algorithms with examples.",tags:["ml"],imp:"target",answer:`<strong>Unsupervised Learning</strong> works without labelled data — finds patterns on its own.<br><br><strong>3 Categories of Algorithms:</strong><br><br><strong>1. Clustering Algorithms</strong> — Groups similar data points.<ul class="bullet-list"><li>K-Means: Groups into K clusters based on distance</li><li>Hierarchical: Builds a tree of clusters (step-by-step merging or splitting)</li><li>DBSCAN: Finds clusters in dense areas; treats scattered points as noise</li><li>Mean-Shift: Moves points toward most crowded areas</li><li>Spectral Clustering: Uses graph connections to group data</li></ul><strong>2. Association Rule Learning</strong> — Finds "if-then" rules in data (Market basket analysis).<ul class="bullet-list"><li>Apriori: Step-by-step frequent item exploration</li><li>FP-Growth: Faster alternative to Apriori</li></ul><strong>3. Dimensionality Reduction</strong> — Reduces features while keeping important info.<ul class="bullet-list"><li>PCA (Principal Component Analysis): Most popular; transforms to uncorrelated components</li><li>LDA (Linear Discriminant Analysis): Maximizes class separability</li><li>LLE, Isomap: Preserve local/global data structure</li></ul>`,keywords:["clustering","k-means","hierarchical","DBSCAN","PCA","LDA","association rules","apriori","dimensionality reduction"],tip:"Applications of unsupervised learning: customer segmentation, anomaly detection, recommendation systems, social network analysis."},
+  {id:9,text:"Explain clustering algorithms used in machine learning.",tags:["ml"],imp:"target",answer:`<strong>Clustering</strong> groups unlabeled data into clusters based on similarity without knowing output labels.<br><br><strong>Types of Clustering Algorithms:</strong><ul class="bullet-list"><li><strong>K-Means Clustering</strong> — Groups data into K clusters based on closeness of points to centroids. Simple, fast, but need to specify K.</li><li><strong>Hierarchical Clustering</strong> — Creates a tree (dendrogram) by merging (agglomerative) or splitting (divisive) groups step-by-step.</li><li><strong>DBSCAN (Density-Based Spatial Clustering)</strong> — Finds clusters in dense areas; treats sparse points as noise/outliers. Works well for irregular shapes.</li><li><strong>Mean-Shift Clustering</strong> — Moves data points toward the most crowded region; discovers clusters automatically.</li><li><strong>Spectral Clustering</strong> — Analyzes connections between points using graphs. Good for complex cluster shapes.</li></ul><br><strong>Applications:</strong> Customer segmentation, anomaly detection, document organization, image segmentation, social network community detection.`,keywords:["k-means","hierarchical","DBSCAN","mean-shift","spectral","centroid","dendrogram","density","noise"],tip:"K-Means is the most commonly asked algorithm. Know: you need to specify K, iterates until centroids stabilize."},
+  {id:10,text:"Explain dimensionality reduction techniques.",tags:["ml"],imp:"target",answer:`<strong>Dimensionality Reduction</strong> decreases the number of features/variables in a dataset while retaining as much original information as possible.<br><br><strong>Why?</strong> Simplifies complex data, reduces noise, improves model efficiency, prevents overfitting, easier visualization.<br><br><strong>Algorithms:</strong><ul class="bullet-list"><li><strong>PCA (Principal Component Analysis)</strong> — Most popular. Transforms data into uncorrelated principal components. Finds directions of maximum variance.</li><li><strong>LDA (Linear Discriminant Analysis)</strong> — Reduces dimensions while maximizing class separability. Used for classification tasks.</li><li><strong>NMF (Non-negative Matrix Factorization)</strong> — Breaks data into non-negative parts. Used for text/image data.</li><li><strong>LLE (Locally Linear Embedding)</strong> — Reduces dimensions while preserving local relationships between nearby points.</li><li><strong>Isomap</strong> — Captures global data structure by preserving distances along a curved manifold.</li></ul>`,keywords:["PCA","LDA","NMF","LLE","Isomap","principal components","features","variance","manifold","overfitting"],tip:"PCA is the most important. Remember: it reduces features while keeping maximum variance (information)."},
+  {id:11,text:"Explain semi-supervised learning and its applications.",tags:["ml"],imp:"target",answer:`<strong>Semi-Supervised Learning</strong> is a hybrid ML approach that uses a <strong>small amount of labelled data + large amount of unlabelled data</strong>.<br><br><strong>Analogy:</strong> A teacher gives some examples in class (labelled), then the student practices on homework without answers (unlabelled).<br><br><strong>When to Use:</strong><ul class="bullet-list"><li>When labelling data is expensive or time-consuming (e.g., medical imaging requiring expert annotation)</li><li>When large volumes of unlabelled data exist (e.g., social media)</li><li>For text, images, audio where labeling is hard</li><li>When rare classes have very few labeled examples</li></ul><br><strong>Applications:</strong><ul class="bullet-list"><li><strong>Face Recognition</strong> — Learns from few labeled face images + many unlabeled</li><li><strong>Speech Recognition</strong> — Improves with unlabeled speech data</li><li><strong>Security (Google)</strong> — Anomaly detection in network traffic, malware detection</li><li><strong>Finance (PayPal)</strong> — Fraud detection, creditworthiness assessment</li><li><strong>Handwritten Text Recognition</strong> — Adapts to diverse handwriting styles</li></ul>`,keywords:["semi-supervised","labelled","unlabelled","hybrid","face recognition","speech recognition","fraud detection","pseudo-labeled"],tip:"Key advantage: Cost Efficient — reduces need for expensive manual labeling."},
+  {id:12,text:"Explain Hadoop framework and its features.",tags:["hadoop"],imp:"hot",answer:`<strong>Hadoop</strong> is an open-source software framework for storing and processing large amounts of data (Big Data) in a distributed computing environment. Written in Java (with some C and shell scripts). Based on MapReduce programming model.<br><br><strong>Key Features of Hadoop:</strong><ul class="bullet-list"><li><strong>Distributed Computing</strong> — Processes data across many machines in parallel</li><li><strong>Scalable</strong> — Easily scale from few to thousands of machines (horizontal scaling)</li><li><strong>Fault-Tolerant</strong> — Automatic recovery from node failures; data replicated 3 times</li><li><strong>Cost-Effective</strong> — Uses commodity (cheap) hardware instead of expensive servers</li><li><strong>High Availability</strong> — Data replication ensures no data loss</li><li><strong>Flexible</strong> — Handles structured, semi-structured, and unstructured data</li><li><strong>Open-Source</strong> — Community-driven, constant updates</li></ul><br><strong>4 Core Modules:</strong> HDFS (storage), MapReduce (computation), Hadoop Common (libraries), YARN (resource management)`,keywords:["hadoop","distributed","HDFS","MapReduce","YARN","fault-tolerant","scalable","horizontal scaling","open-source","commodity hardware"],tip:"Remember the 4 modules: HDFS + MapReduce + Hadoop Common + YARN. Hadoop = distributed + scalable + fault-tolerant + cost-effective."},
+  {id:13,text:"Explain the components of Hadoop in detail.",tags:["hadoop"],imp:"hot",answer:`<strong>4 Main Components of Hadoop:</strong><br><br><strong>1. HDFS (Hadoop Distributed File System)</strong><br>Storage layer. Breaks large files into blocks (128MB or 256MB) and stores across multiple DataNodes. Each block replicated 3 times. Features: Scalability, Reliability, High Throughput. Two node types: NameNode (master, manages metadata) and DataNode (worker, stores actual data).<br><br><strong>2. MapReduce</strong><br>Computation layer. Works in 2 phases:<ul class="bullet-list"><li>Map Phase: Input divided into chunks; each mapper produces key-value pairs</li><li>Reduce Phase: Key-value pairs grouped and combined → final output</li></ul>Enables massive parallelism. Simple yet powerful model.<br><br><strong>3. Hadoop Common</strong><br>Java libraries and utilities required by other Hadoop modules. Foundation layer.<br><br><strong>4. Hadoop YARN (Yet Another Resource Negotiator)</strong><br>Framework for job scheduling and cluster resource management. Manages CPU, memory allocation across the cluster. Separates resource management from data processing.`,keywords:["HDFS","MapReduce","YARN","Hadoop Common","NameNode","DataNode","blocks","key-value","replication","resource management"],tip:"Map Phase = split + process → key-value pairs. Reduce Phase = group + aggregate → final result. This is the heart of Hadoop."},
+  {id:14,text:"Explain how Spark improves performance over MapReduce.",tags:["hadoop"],imp:"hot",answer:`<strong>Apache Spark</strong> is a cluster computing framework that overcomes MapReduce's limitations.<br><br><strong>5 Key Improvements:</strong><table class="compare-table"><tr><th>Problem (MapReduce)</th><th>Spark Solution</th></tr><tr><td>Writes intermediate results to disk (slow I/O)</td><td>In-memory processing using RDDs — 10-100x faster!</td></tr><tr><td>Poor for iterative algorithms (ML, graphs)</td><td>Keeps data in memory across iterations</td></tr><tr><td>Complex programming (only Map + Reduce)</td><td>High-level APIs: Python, Scala, Java, SQL</td></tr><tr><td>Only batch processing</td><td>Batch + Streaming + ML + Graph processing</td></tr><tr><td>No real-time support</td><td>Spark Streaming for real-time analytics</td></tr></table><br><strong>Note:</strong> Spark doesn't handle file storage — uses HDFS or YARN. Hadoop + Spark are complementary systems.`,keywords:["spark","in-memory","RDD","real-time","streaming","MapReduce","batch","API","Python","Scala","MLlib"],tip:"The KEY advantage of Spark = in-memory processing. MapReduce writes to disk after every step; Spark keeps data in RAM."},
+  {id:15,text:"Explain the characteristics of NoSQL databases.",tags:["db"],imp:"star",answer:`<strong>NoSQL (Not Only SQL)</strong> databases are designed for large-scale, flexible data storage.<br><br><strong>Key Characteristics:</strong><ul class="bullet-list"><li><strong>Dynamic Schema</strong> — Flexible data structure; no need to predefine schema. Easily adapt to changing requirements.</li><li><strong>Horizontal Scalability</strong> — Add more servers to handle more data (scale out, not scale up). Distributes load.</li><li><strong>Document-Based</strong> — Data stored as JSON/BSON documents (e.g., MongoDB)</li><li><strong>Key-Value Based</strong> — Simple key → value pairs for fast access (e.g., Redis)</li><li><strong>Column-Based</strong> — Data organized in columns for faster analytics (e.g., Cassandra)</li><li><strong>Distributed & High Availability</strong> — Automatically handles node failures; data replicated across nodes</li><li><strong>Flexibility</strong> — Supports multiple data types: text, JSON, graphs, images</li><li><strong>High Performance</strong> — Optimized for big data and real-time analytics</li></ul>`,keywords:["NoSQL","dynamic schema","horizontal scaling","document store","key-value","column","distributed","high availability","JSON","flexibility"],tip:"NoSQL ≠ No SQL — it means 'Not Only SQL'. Some NoSQL databases still support SQL-like queries!"},
+  {id:16,text:"Explain types of NoSQL databases with examples.",tags:["db"],imp:"star",answer:`<strong>7 Types of NoSQL Databases:</strong><ul class="bullet-list"><li><strong>Column Databases</strong> — Store data in columns (not rows). Faster for analytics. Example: HBase, Cassandra</li><li><strong>Document Stores</strong> — Each record stored as a JSON/BSON document. Flexible structure. Example: MongoDB</li><li><strong>Key-Value Stores</strong> — Simplest type; stores key → value pairs. Very fast read/write. Example: Redis, DynamoDB</li><li><strong>Graph Databases</strong> — Stores data as nodes and edges (relationships). Ideal for social networks, recommendation systems. Example: Neo4j</li><li><strong>Streaming Databases</strong> — Handles real-time, continuous data streams. Example: Apache Storm, Apache Kafka</li><li><strong>SQL on Hadoop</strong> — Allows SQL-like batch queries on Hadoop via MapReduce. Example: Apache Hive</li><li><strong>New SQL</strong> — Combines NoSQL scalability with SQL interface and relational model. Example: Google Spanner, CockroachDB</li></ul>`,keywords:["column database","document store","key-value","graph database","streaming","HBase","MongoDB","Redis","Neo4j","Cassandra"],tip:"Most common asked: MongoDB (document), Redis (key-value), HBase (column), Neo4j (graph). Learn one example for each."},
+  {id:17,text:"Explain ACID properties with examples.",tags:["db"],imp:"hot",answer:`<strong>ACID</strong> ensures database transactions are always executed correctly. Collections of operations forming one logical unit = Transaction.<br><br><strong>4 ACID Properties:</strong><ol class="steps-list"><li><strong>Atomicity</strong> — All or Nothing. Either ALL operations execute or NONE. Example: Bank transfer of ₹500 — both debit from sender AND credit to receiver must happen, or neither.</li><li><strong>Consistency</strong> — Database must stay in a valid state before and after every transaction. No transaction violates integrity rules. Example: Account balance can't go below 0 if that's a rule.</li><li><strong>Isolation</strong> — Concurrent transactions don't interfere with each other. Each runs as if it's the only transaction. Example: Two people booking the same seat simultaneously — each transaction is isolated.</li><li><strong>Durability</strong> — Committed data is permanent, even after system crash or restart. Example: After you receive "Payment Successful", your transaction is saved permanently even if server crashes.</li></ol><strong>ACID Databases:</strong> MySQL, PostgreSQL, Oracle, SQLite, Microsoft SQL Server`,keywords:["atomicity","consistency","isolation","durability","transaction","commit","rollback","all or nothing","permanent"],tip:"Memory trick: ACID = Atomicity (all/nothing), Consistency (valid state), Isolation (no interference), Durability (permanent). Use the bank transfer example for all 4 properties."},
+  {id:18,text:"Explain BASE model and its characteristics.",tags:["db"],imp:"target",answer:`<strong>BASE</strong> is the consistency model for NoSQL databases, as an alternative to ACID. Designed for distributed systems that prioritize availability and scalability.<br><br><strong>BASE Acronym:</strong><ol class="steps-list"><li><strong>Basically Available</strong> — System guarantees data availability by spreading and replicating data across nodes. Always responds to requests. Availability is prioritized over strict consistency.</li><li><strong>Soft State</strong> — Data may change over time even without new input (due to eventual consistency). Database doesn't enforce its own consistency — that's the developer's responsibility.</li><li><strong>Eventually Consistent</strong> — System doesn't guarantee immediate consistency, but will become consistent eventually. During transition, reads may return old data — but eventually all nodes sync.</li></ol><strong>Examples:</strong> MongoDB, Cassandra, Redis, Amazon DynamoDB, Couchbase<br><br><strong>Key Difference from ACID:</strong> ACID = strong, immediate consistency. BASE = flexible, eventual consistency.`,keywords:["basically available","soft state","eventually consistent","NoSQL","distributed","availability","replication"],tip:"BASE is used when availability matters more than strict consistency — social media, e-commerce, streaming services."},
+  {id:19,text:"Explain CAP theorem with examples.",tags:["db"],imp:"hot",answer:`<strong>CAP Theorem</strong>: Any distributed database can guarantee <strong>at most 2 out of 3</strong> properties simultaneously.<br><br><strong>3 Properties:</strong><ul class="bullet-list"><li><strong>Consistency (C)</strong> — All nodes see the same data at the same time. Every read returns most recent write. Example: After spending ₹200, all databases show ₹300 balance (not ₹500).</li><li><strong>Availability (A)</strong> — Every request gets a response (not necessarily most recent data). System always responds. Example: User B can always subscribe to User A's channel.</li><li><strong>Partition Tolerance (P)</strong> — System keeps working even when network partitions occur between nodes. Example: If DB1 and DB2 lose connection, users still see subscriber count from cached replica.</li></ul><strong>3 Combinations:</strong><ul class="bullet-list"><li><strong>CA</strong> — Monolithic systems (MySQL, PostgreSQL). Not truly distributed.</li><li><strong>AP</strong> — Social media, YouTube, e-commerce. Prioritizes uptime. Example: DynamoDB, CouchDB, Cassandra.</li><li><strong>CP</strong> — Banking, ticket booking. Prioritizes data accuracy. Example: HBase, MongoDB, Redis.</li></ul>`,keywords:["CAP theorem","consistency","availability","partition tolerance","CA","CP","AP","distributed database"],tip:"In real distributed systems, Partition Tolerance (P) is almost always required, so the real choice is: C or A when a partition occurs."},
+  {id:20,text:"Explain the difference between SQL and NoSQL databases.",tags:["db"],imp:"star",answer:`<table class="compare-table"><tr><th>Feature</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr><tr><td>Data Model</td><td>Structured, Tabular (rows & columns)</td><td>Flexible: Documents, Key-Value, Graph, Column</td></tr><tr><td>Schema</td><td>Predefined, Fixed schema</td><td>Dynamic, Schema-less</td></tr><tr><td>Scalability</td><td>Vertical (upgrade 1 server)</td><td>Horizontal (add more servers)</td></tr><tr><td>ACID Support</td><td>Strong ACID compliance</td><td>BASE model (eventual consistency)</td></tr><tr><td>Query Language</td><td>SQL (Structured Query Language)</td><td>Varies by type (no standard)</td></tr><tr><td>Performance</td><td>Good for complex queries</td><td>Better for large-scale, simple queries</td></tr><tr><td>Best For</td><td>Transactional apps (banking)</td><td>Big data, real-time analytics</td></tr><tr><td>Examples</td><td>MySQL, PostgreSQL, Oracle</td><td>MongoDB, Cassandra, Redis, HBase</td></tr></table>`,keywords:["SQL","NoSQL","relational","schema","scalability","vertical","horizontal","ACID","BASE","MongoDB","MySQL"],tip:"This is a very common 5-mark question. Draw the full table. Key differences: schema flexibility, scaling direction, and consistency model."},
+  {id:31,text:"Explain the complete data science process used in the disease search engine case study.",tags:["case"],imp:"star",answer:`<strong>Case Study: Disease Search Engine</strong><br><br><strong>Problem:</strong> General practitioners lack access to advanced disease databases. A search engine using symptoms would help diagnose diseases.<br><br><strong>Data Science Process Applied:</strong><ol class="steps-list"><li><strong>Research Goal</strong> — Primary: Build disease search engine for general practitioners. Secondary: Profile a disease by its keywords (shown as a word cloud).</li><li><strong>Data Retrieval</strong> — No internal disease data. External source: Wikipedia's "Lists of Diseases" page. Data stored in Elasticsearch NoSQL database.</li><li><strong>Data Preparation</strong> — Cleansing: Handle incomplete/erroneous Wikipedia data. Transformation: Distinguish page title, disease name, page body. Combining: Single source (no merging needed).</li><li><strong>Data Exploration</strong> — Non-graphical technique: text search query results. Doctor enters symptoms → search engine returns possible diseases.</li><li><strong>Data Modeling</strong> — No explicit modeling; document-term matrices used for search indexing.</li><li><strong>Presentation</strong> — Word cloud showing keywords per disease. Web interface for querying symptoms.</li></ol><strong>Tool Used:</strong> Elasticsearch — a NoSQL full-text search engine. Wikipedia itself uses Elasticsearch since 2014!`,keywords:["disease search engine","Elasticsearch","Wikipedia","data retrieval","data preparation","word cloud","general practitioner","case study"],tip:"This entire case study maps perfectly to all 6 steps of the data science process. Learn each step with what was done specifically in this case."},
+  {id:39,text:"Explain the importance of Data Science.",tags:["ds"],imp:"target",answer:`<strong>Importance of Data Science</strong> can be understood through its impact across multiple areas:<ul class="bullet-list"><li><strong>Data is Everywhere</strong> — Every industry generates data; data science makes it useful</li><li><strong>Better Decision-Making</strong> — Decisions based on analysis, not guesswork or assumptions</li><li><strong>Predictive Power</strong> — Forecast trends, demand, disease outbreaks before they happen</li><li><strong>Automation</strong> — Automates repetitive analytical tasks, saving time and reducing errors</li><li><strong>Competitive Advantage</strong> — Companies using data science outperform competitors</li><li><strong>Problem Detection</strong> — Detects fraud, machine failures, anomalies early</li><li><strong>Personalization</strong> — Creates personalized experiences (Netflix, Amazon, Spotify)</li><li><strong>Scientific Research</strong> — Enables new discoveries in medicine, climate science, genomics</li><li><strong>Economic Value</strong> — Data Scientists among highest-paid professionals globally</li></ul>`,keywords:["importance","decision-making","predictive","automation","competitive advantage","problem detection","personalization"],tip:"Link importance to real-world impact in at least 3-4 industries for maximum marks."},
+  {id:44,text:"Explain exploratory data analysis (EDA).",tags:["ds"],imp:"star",answer:`<strong>Exploratory Data Analysis (EDA)</strong> is Step 4 of the data science process. It involves understanding data by finding patterns, relationships, distributions, and anomalies before building models.<br><br><strong>Goal:</strong> Build a deeper understanding of your data before modeling.<br><br><strong>4 Techniques:</strong><ol class="steps-list"><li><strong>Simple Graphs</strong> — Basic visualizations for individual variables. Examples: bar charts, line graphs, histograms, box plots. Used to study distribution, range, and frequency.</li><li><strong>Combined Graphs</strong> — Multiple variables in one visualization. Examples: scatter plots, stacked bar charts, multi-line graphs. Shows relationships and comparisons.</li><li><strong>Link and Brush</strong> — Interactive technique: selecting data in one graph highlights same data in other graphs. Useful for exploring complex datasets and hidden patterns.</li><li><strong>Non-Graphical Techniques</strong> — Statistical summaries instead of visuals. Examples: mean, median, variance, correlation tables. Quick numerical understanding.</li></ol><strong>Importance of EDA:</strong> Detects patterns and trends • Identifies outliers and anomalies • Guides feature selection • Helps choose suitable models`,keywords:["EDA","exploratory","bar chart","scatter plot","histogram","link and brush","mean","median","variance","correlation","outliers"],tip:"EDA is also called Step 4 of the data science process. The 4 techniques are: Simple Graphs, Combined Graphs, Link & Brush, Non-Graphical."},
+];
+
+const mcqs = [
+  {q:"What is the main purpose of Data Science?",opts:["To build websites","To convert raw data into meaningful information","To design hardware","To write operating systems"],ans:1,exp:"Data Science's main purpose is to convert raw data into meaningful, actionable information for decision-making."},
+  {q:"Which of the following is an example of Structured Data?",opts:["Emails","Social media posts","Student records in Excel","Video files"],ans:2,exp:"Structured data is organized in rows and columns — Student records in Excel is a perfect example."},
+  {q:"What does HDFS stand for?",opts:["High Data File System","Hadoop Distributed File System","Horizontal Data Framework System","Hadoop Dynamic File Storage"],ans:1,exp:"HDFS = Hadoop Distributed File System — the storage layer of Hadoop."},
+  {q:"Which step of the Data Science process is most time-consuming?",opts:["Setting the research goal","Retrieving data","Data preparation","Presentation"],ans:2,exp:"Data preparation (cleaning, transforming, combining data) is the most time-consuming step."},
+  {q:"What does ACID stand for?",opts:["Atomicity, Consistency, Isolation, Durability","Analysis, Computation, Integration, Data","Availability, Consistency, Isolation, Distribution","Atomicity, Consistency, Indexing, Durability"],ans:0,exp:"ACID = Atomicity, Consistency, Isolation, Durability — ensures reliable database transactions."},
+  {q:"In Machine Learning, what is Supervised Learning?",opts:["Learning without any data","Learning from labelled data where correct outputs are provided","Learning from unlabelled data","Learning from only test data"],ans:1,exp:"Supervised Learning uses labelled data — every input has a corresponding correct output (label)."},
+  {q:"Which algorithm is used for Binary Classification tasks?",opts:["Linear Regression","Principal Component Analysis","Logistic Regression","K-Means Clustering"],ans:2,exp:"Logistic Regression is specifically designed for binary classification (Yes/No, 0/1 outputs)."},
+  {q:"What is the typical train-test split ratio in Supervised Learning?",opts:["50:50","70:30","80:20","90:10"],ans:2,exp:"The standard split is 80% training data and 20% testing data."},
+  {q:"Which NoSQL database type is best for social network data?",opts:["Document Store","Key-Value Store","Graph Database","Column Database"],ans:2,exp:"Graph databases store data as nodes and edges (relationships) — perfect for social networks like Neo4j."},
+  {q:"What does CAP Theorem state?",opts:["A database must have all 3: Consistency, Availability, Partition Tolerance","A distributed database can have at most 2 of 3: Consistency, Availability, Partition Tolerance","All NoSQL databases support CAP","SQL databases follow CAP Theorem"],ans:1,exp:"CAP Theorem: A distributed database can guarantee at most 2 out of 3 properties (C, A, P) at a time."},
+  {q:"What is the key advantage of Apache Spark over MapReduce?",opts:["Spark handles file storage better","Spark uses in-memory processing making it much faster","Spark uses more disk space","Spark only supports Python"],ans:1,exp:"Spark's main advantage is in-memory processing — keeps data in RAM instead of writing to disk after each step."},
+  {q:"Which component of Hadoop manages resource allocation?",opts:["HDFS","MapReduce","Hadoop Common","YARN"],ans:3,exp:"YARN (Yet Another Resource Negotiator) handles job scheduling and cluster resource management."},
+  {q:"What is K-Means Clustering used for?",opts:["Predicting house prices","Grouping similar unlabelled data into K clusters","Finding associations between items","Reducing data dimensions"],ans:1,exp:"K-Means Clustering groups data into K clusters based on similarity (distance to centroid)."},
+  {q:"BASE stands for?",opts:["Basically Available, Soft State, Eventually Consistent","Best Available, Safe, Efficient","Basic Atomic, Structured, Encrypted","Binary Available, Simple, Exact"],ans:0,exp:"BASE = Basically Available, Soft State, Eventually Consistent — the NoSQL consistency model."},
+  {q:"Which type of data is generated automatically by machines without human involvement?",opts:["Natural Language Data","Structured Data","Machine-Generated Data","Graph-Based Data"],ans:2,exp:"Machine-Generated Data is automatically produced by machines, computers, or sensors — e.g., web server logs, IoT sensor data."},
+  {q:"In the disease search engine case study, what NoSQL database was used?",opts:["MongoDB","Cassandra","Elasticsearch","Redis"],ans:2,exp:"Elasticsearch was used — it's a NoSQL full-text search database. Interestingly, Wikipedia itself uses Elasticsearch!"},
+  {q:"What is Dimensionality Reduction?",opts:["Adding more features to a dataset","Decreasing the number of features while retaining important information","Removing all data from a database","Increasing the size of the dataset"],ans:1,exp:"Dimensionality Reduction decreases feature count while keeping as much original information as possible — reduces noise and computational cost."},
+  {q:"Which ML type uses small labelled data + large unlabelled data?",opts:["Supervised Learning","Unsupervised Learning","Semi-Supervised Learning","Reinforcement Learning"],ans:2,exp:"Semi-Supervised Learning is the hybrid approach using a small labeled dataset combined with a large unlabeled dataset."},
+  {q:"What does Atomicity in ACID mean?",opts:["All or nothing — either all operations execute or none","Data remains consistent after transactions","Transactions don't interfere with each other","Committed data is permanent"],ans:0,exp:"Atomicity: A transaction is treated as an atomic unit — ALL operations execute or NONE do. No partial completion."},
+  {q:"PCA stands for?",opts:["Predictive Component Analysis","Principal Component Analysis","Primary Clustering Algorithm","Parallel Computing Architecture"],ans:1,exp:"PCA = Principal Component Analysis — the most popular dimensionality reduction technique that transforms data into uncorrelated principal components."},
+  {q:"Hadoop blocks are replicated how many times by default?",opts:["1","2","3","5"],ans:2,exp:"HDFS replicates each data block 3 times across different DataNodes to ensure fault tolerance."},
+  {q:"Which is NOT a type of NoSQL database?",opts:["Document Store","Key-Value Store","Table Store","Graph Database"],ans:2,exp:"'Table Store' is not a NoSQL type. The main types are: Document Store, Key-Value, Column, Graph, Streaming."},
+  {q:"What is Overfitting in Machine Learning?",opts:["Model performs well on both training and test data","Model memorizes training data but fails on new data","Model doesn't learn from training data","Model uses too little data"],ans:1,exp:"Overfitting: The model memorizes the training data (including noise) but fails to generalize to new, unseen data."},
+  {q:"Which Data Science step involves fixing missing values and removing errors?",opts:["Data Retrieval","Data Preparation","Data Exploration","Data Modeling"],ans:1,exp:"Data Preparation includes Data Cleansing (fixing errors, missing values, outliers) and is the most time-consuming step."},
+  {q:"What does 'Basically Available' in BASE mean?",opts:["System is available 24/7 without any downtime","System guarantees data availability by spreading and replicating data across nodes","System guarantees 100% consistency","System runs on basic hardware"],ans:1,exp:"Basically Available: System guarantees availability of data by spreading and replicating it across multiple nodes — always responds to requests."},
+];
+
+const importantQs = [
+  {q:"Explain the complete Data Science process with diagram.",tags:["⭐ Most Important","🔥 Frequently Asked"],prob:95,level:"high"},
+  {q:"Explain types of Machine Learning.",tags:["⭐ Most Important","🔥 Frequently Asked"],prob:95,level:"high"},
+  {q:"Explain ACID properties with examples.",tags:["⭐ Most Important","🔥 Frequently Asked"],prob:90,level:"high"},
+  {q:"Explain the CAP theorem with examples.",tags:["⭐ Most Important","🔥 Frequently Asked"],prob:90,level:"high"},
+  {q:"Explain SQL vs NoSQL databases.",tags:["⭐ Most Important","🎯 High Probability"],prob:88,level:"high"},
+  {q:"Explain different types of data in Data Science with examples.",tags:["⭐ Most Important","🔥 Frequently Asked"],prob:87,level:"high"},
+  {q:"Explain Data Science and its applications in different industries.",tags:["🔥 Frequently Asked","🟢 Easy"],prob:85,level:"med"},
+  {q:"Explain Hadoop framework and its features.",tags:["🔥 Frequently Asked","🎯 High Probability"],prob:85,level:"med"},
+  {q:"Explain supervised learning algorithms in detail.",tags:["🎯 High Probability","🟡 Medium"],prob:82,level:"med"},
+  {q:"Explain clustering algorithms used in machine learning.",tags:["🎯 High Probability","🟡 Medium"],prob:80,level:"med"},
+  {q:"Explain how Spark improves performance over MapReduce.",tags:["🔥 Frequently Asked","🟡 Medium"],prob:80,level:"med"},
+  {q:"Explain the components of Hadoop in detail.",tags:["🎯 High Probability","🟡 Medium"],prob:78,level:"med"},
+  {q:"Explain dimensionality reduction techniques.",tags:["🎯 High Probability","🔴 Difficult"],prob:75,level:"med"},
+  {q:"Explain the complete data science process used in the disease search engine case study.",tags:["⭐ Most Important","🔴 Difficult"],prob:75,level:"med"},
+  {q:"Explain exploratory data analysis (EDA).",tags:["🎯 High Probability","🟢 Easy"],prob:72,level:"low"},
+  {q:"Explain semi-supervised learning and its applications.",tags:["🎯 High Probability","🟡 Medium"],prob:70,level:"low"},
+  {q:"Explain unsupervised learning algorithms with examples.",tags:["🎯 High Probability","🟡 Medium"],prob:70,level:"low"},
+  {q:"Explain BASE model and its characteristics.",tags:["🎯 High Probability","🟡 Medium"],prob:68,level:"low"},
+  {q:"Explain Machine Learning and its importance.",tags:["🔥 Frequently Asked","🟢 Easy"],prob:85,level:"med"},
+  {q:"Explain characteristics of NoSQL databases.",tags:["🎯 High Probability","🟢 Easy"],prob:72,level:"low"},
+];
+
+const revisionData = [
+  {title:"Unit 1: Data Science Basics",items:[
+    {kw:"Data Science",text:"Collecting, analyzing, interpreting data for decision-making. Used in banking, healthcare, manufacturing, logistics, politics."},
+    {kw:"7 Data Types",text:"Structured, Unstructured, Natural Language, Machine-Generated, Graph-Based, Audio/Video/Image, Streaming"},
+    {kw:"6 DS Process Steps",text:"Goal → Retrieve → Prepare → Explore → Model → Present"},
+    {kw:"Data Preparation",text:"3 sub-steps: Data Cleansing + Data Transformation + Combining Data"},
+    {kw:"EDA Techniques",text:"Simple Graphs, Combined Graphs, Link & Brush, Non-Graphical Techniques"},
+    {kw:"Project Charter",text:"Contains: research goal, mission, analysis plan, resources, proof of concept, deliverables, timeline"},
+  ]},
+  {title:"Unit 2: Machine Learning",items:[
+    {kw:"ML Definition",text:"Computers learn from data without explicit programming. Pipeline: Data → Train → Build Model → Predict"},
+    {kw:"3 ML Types",text:"Supervised (labelled data), Unsupervised (unlabelled), Semi-Supervised (both)"},
+    {kw:"Supervised Types",text:"Classification (categories: spam/not spam) + Regression (continuous: price, speed)"},
+    {kw:"Train-Test Split",text:"80% Training, 20% Testing. Overfitting = memorizes train data but fails on test."},
+    {kw:"Clustering Algorithms",text:"K-Means, Hierarchical, DBSCAN, Mean-Shift, Spectral Clustering"},
+    {kw:"Dimensionality Reduction",text:"PCA (most popular), LDA, NMF, LLE, Isomap"},
+    {kw:"Semi-Supervised",text:"Small labelled + large unlabelled. Uses: Face recognition, speech, fraud detection (PayPal), Google security"},
+  ]},
+  {title:"Unit 3: Big Data & Hadoop",items:[
+    {kw:"Hadoop",text:"Open-source framework for distributed storage & processing. Java-based. MapReduce model."},
+    {kw:"4 Hadoop Components",text:"HDFS (storage) + MapReduce (computation) + Hadoop Common (libraries) + YARN (resource management)"},
+    {kw:"HDFS",text:"Breaks files into 128/256MB blocks. Replicates 3 times. NameNode (master) + DataNode (worker)."},
+    {kw:"MapReduce",text:"Map Phase: split → key-value pairs. Reduce Phase: group + aggregate → final output."},
+    {kw:"Hadoop Advantages",text:"Scalable, Cost-effective, Fault-tolerant, Flexible, Open-source"},
+    {kw:"Spark vs MapReduce",text:"Spark: in-memory (RAM) vs MapReduce: disk. Spark is 10-100x faster for iterative tasks."},
+    {kw:"Spark Supports",text:"Batch + Real-time Streaming + Machine Learning + Graph Processing. Uses HDFS for storage."},
+  ]},
+  {title:"Unit 4: Databases & Case Study",items:[
+    {kw:"NoSQL",text:"Not Only SQL. Flexible schema, horizontal scaling, high performance. 7 types: Column, Document, Key-Value, Graph, Streaming, SQL-on-Hadoop, NewSQL"},
+    {kw:"ACID",text:"Atomicity (all/nothing), Consistency (valid state), Isolation (no interference), Durability (permanent)"},
+    {kw:"BASE",text:"Basically Available, Soft State, Eventually Consistent. Used by NoSQL (MongoDB, Cassandra, DynamoDB)"},
+    {kw:"CAP Theorem",text:"Distributed DB can have max 2 of 3: C+A+P. CA=MySQL, AP=DynamoDB/Cassandra, CP=HBase/MongoDB"},
+    {kw:"Case Study",text:"Disease Search Engine. Tool: Elasticsearch (NoSQL). Data: Wikipedia. Output: Word cloud + search interface."},
+    {kw:"SQL vs NoSQL",text:"SQL: fixed schema, vertical scale, ACID. NoSQL: flexible schema, horizontal scale, BASE."},
+  ]},
+];
+
+// ===== STATE =====
+let studiedTopics = JSON.parse(localStorage.getItem('studied') || '[]');
+let bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+let unitProgress = JSON.parse(localStorage.getItem('unitProgress') || '{"p1":0,"p2":0,"p3":0,"p4":0}');
+let timerInterval = null;
+let timeLeft = 900;
+let mcqStarted = false;
+let score = 0;
+let answered = 0;
+
+// ===== INIT =====
+window.onload = () => {
+  renderQBank('all');
+  renderImportant();
+  renderMCQ();
+  renderRevision();
+  updateProgress();
+  window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+};
+
+// ===== NAVIGATION =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.textContent.trim().toLowerCase().includes(id === 'home' ? 'home' : id === 'units' ? 'study' : id === 'qbank' ? 'question' : id === 'important' ? 'important' : id === 'mcq' ? 'mcq' : 'revision')) {
+      n.classList.add('active');
+    }
+  });
+  document.getElementById('searchResultsSection').style.display = 'none';
+  if (window.innerWidth <= 768) toggleSidebar(false);
+  window.scrollTo(0, 0);
+}
+
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  const open = force !== undefined ? force : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  ov.style.display = open ? 'block' : 'none';
+}
+
+function toggleDark() {
+  document.body.classList.toggle('light');
+}
+
+// ===== UNITS =====
+function toggleUnit(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function openUnit(id) {
+  document.getElementById(id).classList.add('open');
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// ===== PROGRESS =====
+let studiedCounts = {p1:0,p2:0,p3:0,p4:0};
+const maxPerUnit = {p1:4,p2:2,p3:3,p4:5};
+
+function markStudied(btn, unit, txtId) {
+  btn.classList.toggle('done');
+  if (btn.classList.contains('done')) {
+    btn.textContent = '✓ Studied!';
+    studiedCounts[unit] = Math.min(studiedCounts[unit]+1, maxPerUnit[unit]);
+  } else {
+    btn.textContent = '✓ Mark as Studied';
+    studiedCounts[unit] = Math.max(studiedCounts[unit]-1, 0);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const units = ['p1','p2','p3','p4'];
+  let total = 0;
+  units.forEach(u => {
+    const pct = Math.round((studiedCounts[u] / maxPerUnit[u]) * 100);
+    total += pct;
+    const bar = document.getElementById(u);
+    const txt = document.getElementById(u+'t');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = pct + '%';
+  });
+  const overall = Math.round(total / units.length);
+  const ob = document.getElementById('overallBar');
+  const op = document.getElementById('overallPct');
+  if (ob) ob.style.width = overall + '%';
+  if (op) op.textContent = overall + '% Complete';
+}
+
+// ===== QUESTION BANK =====
+function renderQBank(filter) {
+  const list = document.getElementById('qbList');
+  if (!list) return;
+  const filtered = filter === 'all' ? questions : questions.filter(q => q.tags.includes(filter));
+  list.innerHTML = filtered.map(q => `
+    <div class="q-card" id="qc${q.id}">
+      <div class="q-header" onclick="toggleQ(${q.id})">
+        <div class="q-num">Q${q.id}</div>
+        <div style="flex:1">
+          <div class="q-text">${q.text}</div>
+          <div class="q-badges">
+            ${q.imp === 'hot' ? '<span class="imp-badge badge-hot">🔥 Frequently Asked</span>' : ''}
+            ${q.imp === 'star' ? '<span class="imp-badge badge-star">⭐ Most Important</span>' : ''}
+            ${q.imp === 'target' ? '<span class="imp-badge badge-target">🎯 High Probability</span>' : ''}
+          </div>
+        </div>
+        <button class="bookmark-btn ${bookmarks.includes(q.id)?'active':''}" onclick="event.stopPropagation();toggleBookmark(${q.id},this)" title="Bookmark">🔖</button>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-answer">
+        <div class="ans-section">
+          <div class="ans-label">📖 Detailed Answer</div>
+          <div class="ans-body">${q.answer}</div>
+        </div>
+        <div class="keywords-box">
+          <h5>🔑 Important Keywords</h5>
+          <div class="tag-list">${q.keywords.map(k=>`<span class="tag blue">${k}</span>`).join('')}</div>
+        </div>
+        <div class="exam-tip">${q.tip}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleQ(id) {
+  document.getElementById('qc'+id).classList.toggle('open');
+}
+function filterQs(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQBank(tag);
+}
+function toggleBookmark(id, btn) {
+  if (bookmarks.includes(id)) bookmarks = bookmarks.filter(b => b !== id);
+  else bookmarks.push(id);
+  btn.classList.toggle('active');
+  localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+}
+
+// ===== IMPORTANT =====
+function renderImportant() {
+  const grid = document.getElementById('impGrid');
+  if (!grid) return;
+  grid.innerHTML = importantQs.map((q,i) => `
+    <div class="imp-card" onclick="goToQuestion('${q.q}')">
+      <div class="imp-card-head">
+        <div class="imp-card-q">${q.q}</div>
+      </div>
+      <div class="tag-list">${q.tags.map(t => `<span class="tag ${t.includes('⭐')?'yellow':t.includes('🔥')?'red':'green'}">${t}</span>`).join('')}</div>
+      <div class="prob-bar"><div class="prob-fill ${q.level}" style="width:${q.prob}%"></div></div>
+      <div class="prob-label">Exam Probability: ${q.prob}%</div>
+    </div>
+  `).join('');
+}
+
+function goToQuestion(qtext) {
+  showSection('qbank');
+  setTimeout(() => {
+    document.getElementById('searchInput').value = qtext.substring(0,30);
+    handleSearch(qtext.substring(0,30));
+  }, 100);
+}
+
+// ===== MCQ =====
+function renderMCQ() {
+  const list = document.getElementById('mcqList');
+  if (!list) return;
+  list.innerHTML = mcqs.map((q,i) => `
+    <div class="mcq-card">
+      <div class="mcq-q"><span>Q${i+1}</span>${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,j) => `<button class="option" onclick="selectOption(this,${i},${j})">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}
+      </div>
+      <div class="mcq-feedback" id="fb${i}"></div>
+    </div>
+  `).join('');
+}
+
+function selectOption(btn, qi, optIdx) {
+  if (!mcqStarted) { alert('Click "Start Quiz" to begin!'); return; }
+  const card = btn.closest('.mcq-card');
+  if (card.querySelector('.option.correct') || card.querySelector('.option.wrong')) return;
+  
+  const opts = card.querySelectorAll('.option');
+  opts[mcqs[qi].ans].classList.add('correct');
+  
+  const fb = document.getElementById('fb'+qi);
+  fb.classList.add('show');
+  
+  if (optIdx === mcqs[qi].ans) {
+    score++;
+    fb.textContent = '✅ Correct! ' + mcqs[qi].exp;
+    fb.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Wrong. ' + mcqs[qi].exp;
+    fb.classList.add('wrong');
+  }
+  answered++;
+  document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${answered}`;
+  if (answered === mcqs.length) showFinalScore();
+}
+
+function startMCQ() {
+  if (mcqStarted) return;
+  mcqStarted = true;
+  score = 0; answered = 0;
+  timeLeft = 900;
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = String(Math.floor(timeLeft/60)).padStart(2,'0');
+    const s = String(timeLeft%60).padStart(2,'0');
+    document.getElementById('timerDisplay').textContent = m+':'+s;
+    if (timeLeft <= 0) { clearInterval(timerInterval); showFinalScore(); }
+  }, 1000);
+}
+
+function resetMCQ() {
+  clearInterval(timerInterval);
+  mcqStarted = false; score = 0; answered = 0; timeLeft = 900;
+  document.getElementById('timerDisplay').textContent = '15:00';
+  document.getElementById('scoreDisplay').textContent = 'Score: 0 / 0';
+  document.getElementById('scoreBoard').classList.remove('show');
+  renderMCQ();
+}
+
+function showFinalScore() {
+  clearInterval(timerInterval);
+  const board = document.getElementById('scoreBoard');
+  board.classList.add('show');
+  document.getElementById('finalScore').textContent = `${score}/${mcqs.length}`;
+  const pct = Math.round((score/mcqs.length)*100);
+  document.getElementById('scoreMsg').textContent = pct >= 80 ? '🌟 Excellent! You are well prepared!' : pct >= 60 ? '👍 Good job! Review weak areas.' : '📚 Keep studying! Practice more MCQs.';
+  board.scrollIntoView({behavior:'smooth'});
+}
+
+// ===== REVISION =====
+function renderRevision() {
+  const list = document.getElementById('revList');
+  if (!list) return;
+  list.innerHTML = revisionData.map(unit => `
+    <div class="rev-card">
+      <h3>${unit.title}</h3>
+      ${unit.items.map(item => `
+        <div class="rev-item">
+          <div class="rev-dot" style="background:var(--accent)"></div>
+          <div class="rev-text"><span class="rev-kw">${item.kw}:</span> ${item.text}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+// ===== SEARCH =====
+const searchIndex = [
+  ...questions.map(q => ({type:'question',text:q.text,id:q.id,section:'qbank'})),
+  {type:'topic',text:'Data Science Definition and Applications',section:'units',unit:'u1'},
+  {type:'topic',text:'Types of Data - Structured Unstructured Streaming',section:'units',unit:'u1'},
+  {type:'topic',text:'Data Science Process 6 steps EDA',section:'units',unit:'u1'},
+  {type:'topic',text:'Machine Learning Supervised Unsupervised Semi-Supervised',section:'units',unit:'u2'},
+  {type:'topic',text:'Hadoop HDFS MapReduce YARN Architecture',section:'units',unit:'u3'},
+  {type:'topic',text:'Apache Spark vs MapReduce in-memory',section:'units',unit:'u3'},
+  {type:'topic',text:'NoSQL databases ACID BASE CAP theorem',section:'units',unit:'u4'},
+  {type:'topic',text:'Disease search engine case study Elasticsearch',section:'units',unit:'u4'},
+];
+
+function handleSearch(val) {
+  const clearBtn = document.getElementById('clearSearchBtn');
+  if (!val.trim()) { clearSearch(); return; }
+  clearBtn.style.display = 'inline-block';
+  const results = searchIndex.filter(item => item.text.toLowerCase().includes(val.toLowerCase()));
+  const rs = document.getElementById('searchResultsSection');
+  const rl = document.getElementById('searchResultsList');
+  if (results.length === 0) {
+    rl.innerHTML = '<div style="color:var(--text-muted);font-size:0.84rem">No results found. Try different keywords.</div>';
+  } else {
+    rl.innerHTML = results.slice(0,10).map(r => `
+      <div class="sr-item" onclick="navigateResult('${r.section}','${r.id||r.unit||''}','${r.type}')">
+        <span style="color:var(--accent2)">${r.type === 'question' ? '❓' : '📘'}</span>
+        ${r.text.replace(new RegExp(val,'gi'), m => `<mark>${m}</mark>`)}
+      </div>
+    `).join('');
+  }
+  rs.style.display = 'block';
+}
+
+function navigateResult(section, id, type) {
+  showSection(section);
+  clearSearch();
+  if (type === 'question') {
+    setTimeout(() => {
+      const el = document.getElementById('qc'+id);
+      if (el) { el.classList.add('open'); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+    }, 200);
+  } else if (id) {
+    setTimeout(() => openUnit(id), 200);
+  }
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResultsSection').style.display = 'none';
+  document.getElementById('clearSearchBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

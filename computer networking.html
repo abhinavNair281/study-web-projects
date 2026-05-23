@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — Exam Prep | BCA Sem IV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#0a0e1a;--surface:#111827;--card:#1a2235;--accent:#4f8ef7;--accent2:#7c5cf7;--green:#22d3a0;--amber:#f59e0b;--red:#f87171;--text:#e8ecf5;--muted:#8892aa;--border:#252f47;
+}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* SIDEBAR */
+#sidebar{position:fixed;top:0;left:0;height:100vh;width:260px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:100;transform:translateX(0);transition:transform .3s;}
+#sidebar.hidden{transform:translateX(-100%);}
+.sidebar-header{padding:20px 16px 12px;border-bottom:1px solid var(--border);}
+.sidebar-header h1{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:2px;text-transform:uppercase;}
+.sidebar-header p{font-size:11px;color:var(--muted);margin-top:4px;}
+.nav-section{padding:8px 0;}
+.nav-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;padding:8px 16px 4px;}
+.nav-item{display:block;padding:8px 16px;font-size:13px;color:var(--muted);cursor:pointer;border-left:2px solid transparent;transition:all .2s;text-decoration:none;}
+.nav-item:hover,.nav-item.active{color:var(--accent);background:rgba(79,142,247,0.08);border-left-color:var(--accent);}
+.nav-badge{display:inline-block;background:var(--accent);color:white;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;margin-left:6px;vertical-align:middle;}
+.nav-badge.hot{background:var(--red);}
+.nav-badge.med{background:var(--amber);}
+
+/* MAIN */
+#main{margin-left:260px;min-height:100vh;transition:margin .3s;}
+#topbar{position:sticky;top:0;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:52px;display:flex;align-items:center;gap:12px;z-index:50;}
+#menu-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:16px;}
+.topbar-title{font-size:14px;font-weight:600;color:var(--text);}
+.topbar-meta{margin-left:auto;font-size:12px;color:var(--muted);}
+#search-box{background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:6px;font-size:13px;font-family:'Sora',sans-serif;width:220px;}
+#search-box::placeholder{color:var(--muted);}
+
+/* CONTENT */
+#content{padding:24px;max-width:900px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* CARDS */
+.hero-card{background:linear-gradient(135deg,#1a2235 0%,#111827 100%);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(79,142,247,.12) 0%,transparent 70%);pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(79,142,247,.15);border:1px solid rgba(79,142,247,.3);color:var(--accent);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.hero-card h2{font-size:22px;font-weight:700;margin-bottom:8px;}
+.hero-card p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+.unit-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.unit-num{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0;}
+.u1{background:rgba(79,142,247,.2);color:var(--accent);}
+.u2{background:rgba(124,92,247,.2);color:var(--accent2);}
+.u3{background:rgba(34,211,160,.2);color:var(--green);}
+.u4{background:rgba(245,158,11,.2);color:var(--amber);}
+.unit-header-text h2{font-size:18px;font-weight:700;}
+.unit-header-text p{font-size:13px;color:var(--muted);}
+
+.topic-card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;overflow:hidden;}
+.topic-header{padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .2s;}
+.topic-header:hover{background:rgba(255,255,255,.03);}
+.topic-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;}
+.prob-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;}
+.high{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+.medium{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.3);}
+.low{background:rgba(136,146,170,.15);color:var(--muted);border:1px solid var(--border);}
+.topic-arrow{color:var(--muted);font-size:12px;transition:transform .3s;}
+.topic-body{display:none;padding:18px;border-top:1px solid var(--border);}
+.topic-body.open{display:block;}
+
+.section-tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin:16px 0 8px;}
+.info-box{background:rgba(79,142,247,.06);border:1px solid rgba(79,142,247,.2);border-radius:8px;padding:14px;margin:10px 0;}
+.warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:14px;margin:10px 0;}
+.success-box{background:rgba(34,211,160,.06);border:1px solid rgba(34,211,160,.2);border-radius:8px;padding:14px;margin:10px 0;}
+.tip-box{background:rgba(124,92,247,.06);border:1px solid rgba(124,92,247,.2);border-radius:8px;padding:14px;margin:10px 0;}
+
+p{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:8px;}
+p strong{color:var(--text);}
+ul,ol{padding-left:18px;margin:8px 0;}
+li{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:4px;}
+li strong{color:var(--text);}
+h4{font-size:13px;font-weight:700;color:var(--text);margin:12px 0 6px;}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+th{background:var(--surface);color:var(--accent);font-weight:700;padding:10px 12px;text-align:left;border:1px solid var(--border);}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--muted);}
+tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+td strong{color:var(--text);}
+
+.answer-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin:10px 0;}
+.answer-box .label{font-size:10px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.answer-box p,.answer-box li{color:var(--text);}
+
+.mcq-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin:8px 0;}
+.mcq-q{font-size:14px;font-weight:600;margin-bottom:10px;}
+.mcq-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.mcq-opt{font-size:13px;padding:7px 10px;border-radius:6px;background:var(--card);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;}
+.mcq-opt:hover{border-color:var(--accent);color:var(--text);}
+.mcq-opt.correct{background:rgba(34,211,160,.1);border-color:var(--green);color:var(--green);}
+.mcq-opt.wrong{background:rgba(248,113,113,.1);border-color:var(--red);color:var(--red);}
+.mcq-explanation{font-size:12px;color:var(--accent);margin-top:8px;display:none;padding:8px;background:rgba(79,142,247,.08);border-radius:6px;}
+.mcq-explanation.show{display:block;}
+
+.memory-trick{background:rgba(124,92,247,.08);border:1px solid rgba(124,92,247,.25);border-radius:8px;padding:12px;margin:10px 0;}
+.memory-trick .label{font-size:10px;font-weight:700;color:var(--accent2);letter-spacing:1px;margin-bottom:6px;}
+.memory-trick p{color:var(--text);}
+
+.diagram-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin:10px 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7c5cf7;white-space:pre-wrap;line-height:1.6;}
+.diagram-box .diagram-title{font-family:'Sora',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+
+.qbank-grid{display:grid;gap:12px;}
+.qbank-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.qbank-card .q-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.vsaq{color:var(--green);}
+.saq{color:var(--accent);}
+.laq{color:var(--red);}
+.q-list{list-style:none;padding:0;}
+.q-list li{font-size:13px;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;}
+.q-list li:last-child{border-bottom:none;}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);flex-shrink:0;min-width:20px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+.stat-num{font-size:28px;font-weight:700;color:var(--accent);}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;}
+
+.top-q-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.top-q-rank{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted);min-width:24px;}
+.top-q-text{font-size:13px;color:var(--text);}
+.top-q-badge{margin-left:auto;flex-shrink:0;}
+
+.revision-unit{margin-bottom:20px;}
+.revision-unit h3{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+.revision-point{display:flex;align-items:flex-start;gap:8px;margin:6px 0;}
+.revision-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:6px;flex-shrink:0;}
+.revision-point p{margin:0;color:var(--text);}
+
+#progress-bar{position:fixed;bottom:0;left:260px;right:0;height:3px;background:var(--border);z-index:200;}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .5s;}
+
+.chip{display:inline-block;background:rgba(79,142,247,.12);color:var(--accent);border:1px solid rgba(79,142,247,.25);font-size:11px;padding:3px 8px;border-radius:4px;margin:2px;}
+
+@media(max-width:700px){
+  #sidebar{transform:translateX(-100%);}#sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}#progress-bar{left:0;}
+  .grid-2{grid-template-columns:1fr;}
+  .mcq-opts{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="sidebar-header">
+    <h1>CN Exam Prep</h1>
+    <p>BCA Sem IV · C4461C2</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <a class="nav-item active" onclick="show('home')">🏠 Dashboard</a>
+    <a class="nav-item" onclick="show('top20')">⭐ Top 20 Questions</a>
+    <a class="nav-item" onclick="show('revision')">⚡ One-Day Revision</a>
+    <a class="nav-item" onclick="show('predicted')">📋 Predicted Paper</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Unit 1</div>
+    <a class="nav-item" onclick="show('u1-intro')">Networks Intro</a>
+    <a class="nav-item" onclick="show('u1-osi')">OSI Model <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u1-tcpip')">TCP/IP Model <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u1-compare')">OSI vs TCP/IP</a>
+    <a class="nav-item" onclick="show('u1-qbank')">Question Bank</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Unit 2</div>
+    <a class="nav-item" onclick="show('u2-devices')">Networking Devices <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u2-topo')">Topologies</a>
+    <a class="nav-item" onclick="show('u2-switching')">Switching</a>
+    <a class="nav-item" onclick="show('u2-mux')">Multiplexing <span class="nav-badge med">MED</span></a>
+    <a class="nav-item" onclick="show('u2-qbank')">Question Bank</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Unit 3</div>
+    <a class="nav-item" onclick="show('u3-media')">Transmission Media <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u3-dll')">Data Link Layer</a>
+    <a class="nav-item" onclick="show('u3-error')">Error Detection <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u3-routing')">Routing Algorithms <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u3-qbank')">Question Bank</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Unit 4</div>
+    <a class="nav-item" onclick="show('u4-transport')">TCP vs UDP <span class="nav-badge hot">HOT</span></a>
+    <a class="nav-item" onclick="show('u4-qos')">QoS Algorithms <span class="nav-badge med">MED</span></a>
+    <a class="nav-item" onclick="show('u4-app')">Application Layer</a>
+    <a class="nav-item" onclick="show('u4-socket')">Socket Programming</a>
+    <a class="nav-item" onclick="show('u4-qbank')">Question Bank</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">MCQ Practice</div>
+    <a class="nav-item" onclick="show('mcq-all')">All MCQs (60+) <span class="nav-badge hot">EXAM</span></a>
+  </div>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSidebar()">☰</button>
+    <span class="topbar-title" id="topbar-title">Dashboard</span>
+    <span class="topbar-meta">ITM Baroda University</span>
+  </div>
+  <div id="content">
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="hero-card">
+    <div class="hero-badge">📚 Exam Ready</div>
+    <h2>Computer Networks — Complete Exam Prep</h2>
+    <p>BCA Semester IV · Course Code C4461C2 · ITM (SLS) Baroda University<br>
+    Prepared unit-wise from your syllabus and question bank. Every topic explained simply, with 5-mark answers and MCQs.</p>
+  </div>
+  <div class="grid-2">
+    <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Units Covered</div></div>
+    <div class="stat-card"><div class="stat-num">60+</div><div class="stat-label">MCQ Questions</div></div>
+    <div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">5-Mark Answers</div></div>
+    <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Syllabus Coverage</div></div>
+  </div>
+  <div style="margin-top:20px;">
+    <div class="section-tag">📌 Priority Topics — Study These First</div>
+    <div class="info-box">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="chip">OSI Model</span><span class="chip">TCP/IP Model</span>
+        <span class="chip">Hub vs Switch</span><span class="chip">Routing Algorithms</span>
+        <span class="chip">Transmission Media</span><span class="chip">CRC & Hamming Code</span>
+        <span class="chip">Stop & Wait ARQ</span><span class="chip">TCP vs UDP</span>
+        <span class="chip">Email Transmission</span><span class="chip">Sockets</span>
+        <span class="chip">Multiplexing</span><span class="chip">Network Topologies</span>
+      </div>
+    </div>
+    <div class="section-tag">🎯 Exam Pattern Reminder</div>
+    <div class="warn-box">
+      <ul>
+        <li><strong>Section A:</strong> MCQs — 20 Marks</li>
+        <li><strong>Sections B,C,D,E:</strong> 16 descriptive questions × 5 marks = 80 Marks</li>
+        <li><strong>Total:</strong> 100 Marks (External)</li>
+        <li><strong>Strategy:</strong> Master 5-mark university answers + 20 strong MCQs = Exam Ready!</li>
+      </ul>
+    </div>
+    <div class="section-tag">🗺️ Study Route</div>
+    <ol style="margin-left:16px;">
+      <li style="color:var(--text);padding:4px 0;">Click any Unit in the left sidebar to study topics</li>
+      <li style="color:var(--text);padding:4px 0;">Read simple explanation → real example → 5-mark answer</li>
+      <li style="color:var(--text);padding:4px 0;">Practice MCQs → click options to check answers</li>
+      <li style="color:var(--text);padding:4px 0;">Use One-Day Revision for quick last-minute review</li>
+      <li style="color:var(--text);padding:4px 0;">Check Predicted Paper before exam</li>
+    </ol>
+  </div>
+</div>
+
+<!-- UNIT 1: NETWORKS INTRO -->
+<div id="u1-intro" class="section">
+  <div class="unit-header"><div class="unit-num u1">1</div><div class="unit-header-text"><h2>Introduction to Computer Networks</h2><p>Definition, Components, LAN/WAN/MAN, Protocols</p></div></div>
+  
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">What is a Computer Network? <span class="prob-badge medium">Medium</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="section-tag">Simple Explanation</div>
+      <p>A <strong>Computer Network</strong> is a group of computers and devices connected together to share data and resources. Think of it like a road system — roads connect cities, and networks connect computers.</p>
+      <div class="info-box">
+        <strong>Real-Life Example:</strong> Your college has many computers in the lab. All these computers are connected through cables/Wi-Fi so students can share files, access the internet, and use a common printer. This is a computer network!
+      </div>
+      <div class="section-tag">Components of a Network</div>
+      <table>
+        <tr><th>Component</th><th>Role</th><th>Example</th></tr>
+        <tr><td><strong>Nodes</strong></td><td>Devices that send/receive data</td><td>Computers, phones</td></tr>
+        <tr><td><strong>Links</strong></td><td>Path for data travel</td><td>Cables, Wi-Fi</td></tr>
+        <tr><td><strong>Switch/Router</strong></td><td>Manages data flow</td><td>Wi-Fi router</td></tr>
+        <tr><td><strong>Protocol</strong></td><td>Rules for communication</td><td>TCP/IP</td></tr>
+        <tr><td><strong>Server</strong></td><td>Provides services</td><td>Web server</td></tr>
+      </table>
+      <div class="section-tag">Types of Networks</div>
+      <table>
+        <tr><th>Type</th><th>Full Form</th><th>Range</th><th>Example</th></tr>
+        <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Room/Building</td><td>College lab</td></tr>
+        <tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>City</td><td>City cable TV</td></tr>
+        <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Country/World</td><td>Internet</td></tr>
+      </table>
+      <div class="section-tag">Uses of Computer Networks</div>
+      <ul>
+        <li>Sharing files and resources (printers, storage)</li>
+        <li>Communication (email, video calls)</li>
+        <li>Internet access</li>
+        <li>E-commerce and online banking</li>
+        <li>Remote work and cloud computing</li>
+      </ul>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p><strong>LAN MAN WAN</strong> = <strong>Local → Metro → World</strong> (from small to big!)</p></div>
+      <div class="answer-box">
+        <div class="label">✅ Perfect 5-Mark University Answer</div>
+        <p><strong>Computer Network — Definition:</strong> A computer network is a collection of computers and other devices interconnected by communication channels that allow sharing of resources and information.</p>
+        <p><strong>Components:</strong> (1) Nodes — computers and end devices; (2) Links — transmission media (wired/wireless); (3) Network devices — switches, routers; (4) Protocols — set of rules for communication (e.g., TCP/IP).</p>
+        <p><strong>Types of Networks:</strong></p>
+        <ul>
+          <li><strong>LAN (Local Area Network):</strong> Covers a small area like a building. Fast speed. Example: office network.</li>
+          <li><strong>MAN (Metropolitan Area Network):</strong> Covers a city. Example: city cable TV network.</li>
+          <li><strong>WAN (Wide Area Network):</strong> Covers large geographic area like countries. Example: Internet.</li>
+        </ul>
+        <p><strong>Uses:</strong> Resource sharing, communication, internet access, centralized data management, e-commerce.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Protocol Hierarchy & Layered Architecture <span class="prob-badge medium">Medium</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <p>A <strong>Protocol</strong> is a set of rules that govern how data is transmitted between devices. Think of it like the rules of cricket — both teams must follow the same rules to play the game.</p>
+      <div class="section-tag">Protocol Hierarchy</div>
+      <p>Networks are organized in <strong>layers</strong>. Each layer has a specific job, and layers communicate with each other through interfaces. This is called protocol hierarchy.</p>
+      <div class="section-tag">Merits of Layered Architecture</div>
+      <ul>
+        <li>Easy to understand and troubleshoot</li>
+        <li>Each layer can be developed independently</li>
+        <li>Changes in one layer don't affect others</li>
+        <li>Standardization is easier</li>
+        <li>Promotes interoperability</li>
+      </ul>
+      <div class="section-tag">Demerits of Layered Architecture</div>
+      <ul>
+        <li>Each layer adds overhead (extra data/processing)</li>
+        <li>Some layers duplicate functions</li>
+        <li>Not efficient for simple tasks</li>
+        <li>Rigid structure sometimes limits optimization</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- OSI MODEL -->
+<div id="u1-osi" class="section">
+  <div class="unit-header"><div class="unit-num u1">1</div><div class="unit-header-text"><h2>OSI Reference Model</h2><p>🔥 Very High Probability — Always in Exam!</p></div></div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">OSI Model — Complete Explanation <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="info-box">
+        <strong>Real-Life Example:</strong> Sending a letter: You write it (Application) → put in envelope (Presentation) → write address (Session) → courier takes it (Transport) → postal route (Network) → local delivery (Data Link) → physical delivery (Physical). Same way, data travels through 7 OSI layers!
+      </div>
+      <div class="section-tag">7 Layers of OSI Model</div>
+      <div class="diagram-box"><div class="diagram-title">OSI Model Stack</div>┌─────────────────────────────────────┐
+│  7. APPLICATION LAYER               │ ← User interface, HTTP, FTP, SMTP
+├─────────────────────────────────────┤
+│  6. PRESENTATION LAYER              │ ← Data format, Encryption, Compression
+├─────────────────────────────────────┤
+│  5. SESSION LAYER                   │ ← Session management, Synchronization
+├─────────────────────────────────────┤
+│  4. TRANSPORT LAYER                 │ ← TCP/UDP, End-to-end delivery
+├─────────────────────────────────────┤
+│  3. NETWORK LAYER                   │ ← IP Addressing, Routing
+├─────────────────────────────────────┤
+│  2. DATA LINK LAYER                 │ ← MAC Address, Framing, Error Detection
+├─────────────────────────────────────┤
+│  1. PHYSICAL LAYER                  │ ← Bits, Cables, Signals, Hardware
+└─────────────────────────────────────┘</div>
+      <table>
+        <tr><th>Layer #</th><th>Name</th><th>Function</th><th>Protocol/Example</th></tr>
+        <tr><td><strong>7</strong></td><td>Application</td><td>User interface, services to end user</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+        <tr><td><strong>6</strong></td><td>Presentation</td><td>Data format, encryption, compression</td><td>SSL, JPEG, ASCII</td></tr>
+        <tr><td><strong>5</strong></td><td>Session</td><td>Manages sessions between apps</td><td>NetBIOS, RPC</td></tr>
+        <tr><td><strong>4</strong></td><td>Transport</td><td>End-to-end communication, reliability</td><td>TCP, UDP</td></tr>
+        <tr><td><strong>3</strong></td><td>Network</td><td>Logical addressing, routing</td><td>IP, ICMP, Router</td></tr>
+        <tr><td><strong>2</strong></td><td>Data Link</td><td>Framing, error detection, MAC</td><td>Ethernet, Switch</td></tr>
+        <tr><td><strong>1</strong></td><td>Physical</td><td>Bits over physical medium</td><td>Cables, Hub</td></tr>
+      </table>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p>Remember layers bottom-up: <strong>"Please Do Not Throw Sausage Pizza Away"</strong><br>Physical → Data Link → Network → Transport → Session → Presentation → Application</p></div>
+      <div class="answer-box">
+        <div class="label">✅ Perfect 5-Mark University Answer</div>
+        <p>The <strong>OSI (Open Systems Interconnection) Model</strong> is a conceptual framework developed by ISO that standardizes the functions of a network into 7 layers. It helps different systems communicate with each other.</p>
+        <p><strong>The 7 Layers are:</strong></p>
+        <ol>
+          <li><strong>Physical Layer:</strong> Transmits raw bits over physical medium. Deals with hardware — cables, voltages, connectors. Example: Ethernet cable.</li>
+          <li><strong>Data Link Layer:</strong> Provides error-free transfer of frames between two nodes. Uses MAC addresses. Example: Ethernet, Switches.</li>
+          <li><strong>Network Layer:</strong> Responsible for logical addressing (IP) and routing of packets. Example: IP Protocol, Routers.</li>
+          <li><strong>Transport Layer:</strong> Ensures end-to-end reliable communication. Handles flow control, segmentation. Example: TCP, UDP.</li>
+          <li><strong>Session Layer:</strong> Establishes, manages, and terminates sessions. Example: NetBIOS.</li>
+          <li><strong>Presentation Layer:</strong> Handles data translation, encryption, and compression. Example: SSL/TLS, JPEG.</li>
+          <li><strong>Application Layer:</strong> Provides network services directly to end users. Example: HTTP, FTP, SMTP.</li>
+        </ol>
+        <p>The OSI model helps in troubleshooting, design, and understanding of network communication.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TCP/IP MODEL -->
+<div id="u1-tcpip" class="section">
+  <div class="unit-header"><div class="unit-num u1">1</div><div class="unit-header-text"><h2>TCP/IP Reference Model</h2><p>🔥 Very High Probability — Exam Favourite!</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">TCP/IP Model — Complete Explanation <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <p>The <strong>TCP/IP Model</strong> is the practical networking model used in the real Internet. It has 4 layers and was developed by DARPA (US Department of Defense).</p>
+      <div class="info-box"><strong>Real-Life Example:</strong> When you open google.com — your browser (Application) asks for the page → TCP ensures it arrives correctly (Transport) → IP routes it across the internet (Internet) → Wi-Fi/Ethernet physically sends bits (Network Access).</div>
+      <div class="diagram-box"><div class="diagram-title">TCP/IP Model Stack</div>┌──────────────────────────────────────┐
+│  4. APPLICATION LAYER                │ ← HTTP, FTP, SMTP, DNS, Telnet
+├──────────────────────────────────────┤
+│  3. TRANSPORT LAYER                  │ ← TCP (reliable), UDP (fast)
+├──────────────────────────────────────┤
+│  2. INTERNET LAYER                   │ ← IP, ICMP, ARP, Routing
+├──────────────────────────────────────┤
+│  1. NETWORK ACCESS LAYER             │ ← Ethernet, Wi-Fi, Physical hardware
+└──────────────────────────────────────┘</div>
+      <table>
+        <tr><th>Layer</th><th>Name</th><th>Function</th><th>Protocols</th></tr>
+        <tr><td>4</td><td>Application</td><td>User-level protocols</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+        <tr><td>3</td><td>Transport</td><td>Reliable delivery</td><td>TCP, UDP</td></tr>
+        <tr><td>2</td><td>Internet</td><td>Addressing & routing</td><td>IP, ICMP, ARP</td></tr>
+        <tr><td>1</td><td>Network Access</td><td>Physical transmission</td><td>Ethernet, Wi-Fi</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ Perfect 5-Mark University Answer</div>
+        <p>The <strong>TCP/IP (Transmission Control Protocol/Internet Protocol) Model</strong> is the practical model used for the Internet. It has 4 layers:</p>
+        <ol>
+          <li><strong>Network Access Layer (Link Layer):</strong> Handles physical transmission of data. Includes hardware addressing and media access. Example: Ethernet, Wi-Fi.</li>
+          <li><strong>Internet Layer:</strong> Handles logical addressing (IP addresses) and routing of packets across networks. Key protocol: IP. Also includes ICMP, ARP.</li>
+          <li><strong>Transport Layer:</strong> Provides end-to-end communication. <strong>TCP</strong> provides reliable, connection-oriented communication. <strong>UDP</strong> provides fast, connectionless communication.</li>
+          <li><strong>Application Layer:</strong> Provides services to end users — web browsing (HTTP), email (SMTP), file transfer (FTP), domain name resolution (DNS).</li>
+        </ol>
+        <p>TCP/IP is simpler than OSI, has 4 layers, and is the foundation of modern Internet communication.</p>
+      </div>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p>TCP/IP layers bottom-up: <strong>"Never Imagine Terrible Applications"</strong><br>Network Access → Internet → Transport → Application</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- OSI vs TCP/IP -->
+<div id="u1-compare" class="section">
+  <div class="unit-header"><div class="unit-num u1">1</div><div class="unit-header-text"><h2>OSI vs TCP/IP Comparison</h2><p>High probability comparison question</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Compare OSI and TCP/IP Reference Models <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Feature</th><th>OSI Model</th><th>TCP/IP Model</th></tr>
+        <tr><td>Layers</td><td>7 layers</td><td>4 layers</td></tr>
+        <tr><td>Developed by</td><td>ISO (International Standards Organization)</td><td>DARPA (US Dept. of Defense)</td></tr>
+        <tr><td>Type</td><td>Conceptual/Reference model</td><td>Practical/Implementation model</td></tr>
+        <tr><td>Transport Layer</td><td>Connection-oriented &amp; connectionless</td><td>Both TCP (connected) &amp; UDP (connectionless)</td></tr>
+        <tr><td>Session &amp; Presentation</td><td>Separate layers (5 &amp; 6)</td><td>Merged into Application layer</td></tr>
+        <tr><td>Usage</td><td>Teaching &amp; troubleshooting</td><td>Used in real Internet</td></tr>
+        <tr><td>Protocol dependency</td><td>Protocol independent</td><td>Protocol dependent (TCP, IP)</td></tr>
+        <tr><td>Reliability</td><td>Defines reliability in Transport layer</td><td>Reliability at Transport layer only</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p>OSI has <strong>7 layers</strong>; TCP/IP has <strong>4 layers</strong>. OSI is developed by ISO as a reference model, while TCP/IP was developed by DARPA and is used practically on the Internet. OSI separates Session and Presentation layers; TCP/IP merges them into the Application layer. OSI is protocol-independent; TCP/IP is built around TCP and IP protocols. Both models support connection-oriented (TCP) and connectionless (UDP) communication at Transport layer.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 1 QUESTION BANK WITH ANSWERS -->
+<div id="u1-qbank" class="section">
+  <div class="unit-header"><div class="unit-num u1">1</div><div class="unit-header-text"><h2>Unit 1 — Question Bank with Answers</h2><p>Click any question to see the full answer</p></div></div>
+
+  <div class="section-tag" style="margin-bottom:10px;">📝 Very Short Answer Questions (1–2 marks)</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Define Computer Network.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Computer Network</strong> is a collection of two or more computers and devices connected together through communication channels (wired or wireless) to share data, resources, and information with each other.</p><p><strong>Example:</strong> Computers in a college lab connected via cables to share a common printer and internet — that is a computer network.</p></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. What is LAN?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>LAN (Local Area Network)</strong> is a network that covers a small geographic area such as a room, building, or campus. It connects computers and devices within a limited area at high speed.</p><ul><li>Speed: 10 Mbps to 10 Gbps</li><li>Example: College computer lab, office floor network</li><li>Technology used: Ethernet, Wi-Fi</li></ul></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. What is WAN?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>WAN (Wide Area Network)</strong> is a network that covers a very large geographic area such as a country or the entire world. It connects multiple LANs and MANs together.</p><ul><li>Speed: Lower than LAN (varies widely)</li><li>Example: The Internet is the largest WAN</li><li>Uses telephone lines, satellites, fiber optic cables</li></ul></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Define Protocol.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Protocol</strong> is a set of rules and conventions that govern how data is transmitted and received between devices in a network. It defines the format, timing, sequencing, and error checking of data communication.</p><p><strong>Example:</strong> HTTP is a protocol that defines how web browsers and servers communicate. TCP/IP is a protocol suite used on the Internet.</p></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. What is IPv4?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>IPv4 (Internet Protocol version 4)</strong> is the fourth version of the Internet Protocol. It provides a 32-bit IP address, written in dotted-decimal notation (e.g., 192.168.1.1).</p><ul><li>Address size: 32 bits</li><li>Total addresses: ~4.3 billion (2³²)</li><li>Format: xxx.xxx.xxx.xxx (each 0–255)</li><li>Example: 192.168.0.1</li></ul></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q6. What is IPv6?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>IPv6 (Internet Protocol version 6)</strong> is the latest version of the Internet Protocol, developed to solve the address exhaustion problem of IPv4. It uses 128-bit addresses.</p><ul><li>Address size: 128 bits</li><li>Total addresses: 2¹²⁸ (virtually unlimited)</li><li>Format: Written in hexadecimal groups separated by colons</li><li>Example: 2001:0db8:85a3:0000:0000:8a2e:0370:7334</li></ul></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q7. Write full form of OSI.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>OSI stands for: Open Systems Interconnection</strong></p><p>It is a conceptual framework developed by ISO (International Organization for Standardization) that standardizes network communication into 7 layers.</p></div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q8. What is Network Software?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Network Software</strong> refers to the programs and protocols that enable computers to communicate over a network. It includes:</p><ul><li><strong>Protocol stacks:</strong> TCP/IP, OSI</li><li><strong>Network Operating Systems:</strong> Windows Server, Linux</li><li><strong>Network management tools:</strong> Wireshark, Cisco Network Manager</li><li><strong>Applications:</strong> Email clients, browsers, FTP software</li></ul><p>Network software defines how data is packaged, addressed, transmitted, routed, and received.</p></div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📋 Short Answer Questions (2–3 marks)</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain uses of Computer Networks.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>Computer Networks are used for:</p>
+      <ul>
+        <li><strong>Resource Sharing:</strong> Hardware (printers, scanners) and software can be shared across all computers on the network — saves cost.</li>
+        <li><strong>Data Communication:</strong> Email, messaging, video calls — all made possible by networks.</li>
+        <li><strong>Internet Access:</strong> Networks provide connectivity to the global internet.</li>
+        <li><strong>File Sharing:</strong> Users can transfer and access files from other computers on the network easily.</li>
+        <li><strong>Centralized Data Storage:</strong> Data is stored on servers and accessed by all — easier management and backup.</li>
+        <li><strong>E-commerce &amp; Banking:</strong> Online shopping, internet banking — all depend on networks.</li>
+        <li><strong>Remote Work:</strong> Employees can work from home by accessing company networks remotely.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Describe components of a Computer Network.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>The main components of a Computer Network are:</p>
+      <ul>
+        <li><strong>Nodes/End Devices:</strong> Computers, smartphones, printers — the devices that send and receive data.</li>
+        <li><strong>Network Interface Card (NIC):</strong> Hardware in each device that allows it to connect to the network.</li>
+        <li><strong>Transmission Media:</strong> The path data travels — cables (twisted pair, coaxial, fiber) or wireless (Wi-Fi, Bluetooth).</li>
+        <li><strong>Networking Devices:</strong> Hub, Switch, Router, Bridge — devices that connect and direct traffic in the network.</li>
+        <li><strong>Protocols:</strong> Rules governing communication — TCP/IP, HTTP, FTP.</li>
+        <li><strong>Servers:</strong> Powerful computers that provide services (web, email, file storage) to other computers (clients).</li>
+        <li><strong>Operating System / Network Software:</strong> Software that manages network communication.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Protocol Hierarchy.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Protocol Hierarchy</strong> means organizing network functions into a stack of layers, where each layer has a specific role and communicates only with the layers directly above and below it.</p>
+      <ul>
+        <li>Each layer provides services to the layer above it.</li>
+        <li>Each layer uses services of the layer below it.</li>
+        <li>Layers communicate with corresponding layers on the other side using <strong>peer protocols</strong>.</li>
+        <li>The interface between layers defines what services one layer offers to the next.</li>
+      </ul>
+      <p><strong>Example:</strong> OSI model has 7 layers arranged in hierarchy — Physical at bottom, Application at top. Each layer has its own protocols (HTTP at Application, TCP at Transport, IP at Network, etc.).</p>
+      <p><strong>Benefit:</strong> Easy to understand, design, and troubleshoot. Changes in one layer don't affect others.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Write merits of Layered Architecture.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Merits (Advantages) of Layered Architecture:</strong></p>
+      <ul>
+        <li><strong>Modularity:</strong> Each layer is independent — can be designed, tested, and modified separately.</li>
+        <li><strong>Standardization:</strong> Well-defined interfaces allow different vendors to build compatible products.</li>
+        <li><strong>Easy Troubleshooting:</strong> Problems can be isolated to a specific layer, making debugging easier.</li>
+        <li><strong>Interoperability:</strong> Different systems from different manufacturers can communicate as long as they follow the same layer standards.</li>
+        <li><strong>Simplified Development:</strong> Developers only need to focus on their layer without worrying about others.</li>
+        <li><strong>Flexibility:</strong> One layer can be replaced or upgraded without affecting other layers.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Write demerits of Layered Architecture.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Demerits (Disadvantages) of Layered Architecture:</strong></p>
+      <ul>
+        <li><strong>Overhead:</strong> Each layer adds its own header/trailer to the data — increases overall data size and processing time.</li>
+        <li><strong>Duplication of Functions:</strong> Some functions (like error control) are repeated in multiple layers — wasteful.</li>
+        <li><strong>Not Efficient for Simple Tasks:</strong> For a simple communication task, going through all 7 layers is overkill.</li>
+        <li><strong>Rigid Structure:</strong> The strict layer boundaries can sometimes prevent optimization across layers.</li>
+        <li><strong>Complexity:</strong> Understanding and implementing all layers correctly requires significant expertise.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📖 Long Answer Questions (5 marks)</div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain OSI Reference Model with neat diagram. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>The <strong>OSI (Open Systems Interconnection) Model</strong> is a conceptual framework developed by ISO that divides network communication into 7 distinct layers. Each layer has a specific role.</p>
+      <div class="diagram-box"><div class="diagram-title">OSI Model — Draw this in exam!</div>┌─────────────────────────────────────────┐
+│  7. APPLICATION LAYER                   │ HTTP, FTP, SMTP, DNS
+├─────────────────────────────────────────┤
+│  6. PRESENTATION LAYER                  │ SSL, Encryption, JPEG
+├─────────────────────────────────────────┤
+│  5. SESSION LAYER                       │ NetBIOS, RPC
+├─────────────────────────────────────────┤
+│  4. TRANSPORT LAYER                     │ TCP, UDP
+├─────────────────────────────────────────┤
+│  3. NETWORK LAYER                       │ IP, ICMP, Routers
+├─────────────────────────────────────────┤
+│  2. DATA LINK LAYER                     │ Ethernet, MAC, Switches
+├─────────────────────────────────────────┤
+│  1. PHYSICAL LAYER                      │ Cables, Hubs, Signals
+└─────────────────────────────────────────┘</div>
+      <p><strong>Layer-by-layer explanation:</strong></p>
+      <ul>
+        <li><strong>Layer 1 — Physical:</strong> Transmits raw bits (0s and 1s) over physical medium. Deals with voltage, cables, connectors, and signal types.</li>
+        <li><strong>Layer 2 — Data Link:</strong> Transfers frames between two directly connected nodes. Handles MAC addressing, framing, and error detection (CRC). Device: Switch.</li>
+        <li><strong>Layer 3 — Network:</strong> Routes packets across networks using logical IP addresses. Device: Router.</li>
+        <li><strong>Layer 4 — Transport:</strong> Provides end-to-end reliable data delivery. Handles segmentation, flow control, and error recovery. Protocols: TCP, UDP.</li>
+        <li><strong>Layer 5 — Session:</strong> Establishes, manages, and terminates sessions (connections) between applications.</li>
+        <li><strong>Layer 6 — Presentation:</strong> Translates data format, handles encryption, decryption, and data compression.</li>
+        <li><strong>Layer 7 — Application:</strong> Provides network services to end-user applications. Protocols: HTTP, FTP, SMTP.</li>
+      </ul>
+      <div class="memory-trick"><div class="label">🧠 Mnemonic</div><p>Bottom to top: <strong>"Please Do Not Throw Sausage Pizza Away"</strong><br>Physical, Data Link, Network, Transport, Session, Presentation, Application</p></div>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Explain TCP/IP Reference Model in detail. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>The <strong>TCP/IP Model</strong> (also called the Internet Model) is a practical 4-layer networking model developed by DARPA. It is the actual model used by the Internet today.</p>
+      <div class="diagram-box"><div class="diagram-title">TCP/IP Model — Draw this in exam!</div>┌──────────────────────────────────────────┐
+│  4. APPLICATION LAYER                    │ HTTP, FTP, SMTP, DNS, Telnet
+├──────────────────────────────────────────┤
+│  3. TRANSPORT LAYER                      │ TCP (reliable), UDP (fast)
+├──────────────────────────────────────────┤
+│  2. INTERNET LAYER                       │ IP, ICMP, ARP
+├──────────────────────────────────────────┤
+│  1. NETWORK ACCESS (LINK) LAYER          │ Ethernet, Wi-Fi, Hardware
+└──────────────────────────────────────────┘</div>
+      <ul>
+        <li><strong>Layer 1 — Network Access Layer:</strong> Handles physical transmission of data. Deals with hardware, MAC addresses, and access to physical media (Ethernet cables, Wi-Fi). Combines OSI's Physical and Data Link layers.</li>
+        <li><strong>Layer 2 — Internet Layer:</strong> Provides logical IP addressing and routing of packets from source to destination across multiple networks. Main protocol: IP. Also includes ICMP (error reporting) and ARP (MAC-to-IP mapping).</li>
+        <li><strong>Layer 3 — Transport Layer:</strong> Provides end-to-end communication between applications. TCP gives reliable, ordered delivery; UDP gives fast, connectionless delivery.</li>
+        <li><strong>Layer 4 — Application Layer:</strong> Provides protocols for specific user applications — HTTP (web), FTP (file transfer), SMTP (email), DNS (domain names).</li>
+      </ul>
+      <p><strong>Conclusion:</strong> TCP/IP is simpler, practical, and widely deployed. It is the foundation of all Internet communication.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Compare OSI and TCP/IP Reference Models. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Comparison between OSI and TCP/IP models:</p>
+      <table>
+        <tr><th>Feature</th><th>OSI Model</th><th>TCP/IP Model</th></tr>
+        <tr><td>Full Form</td><td>Open Systems Interconnection</td><td>Transmission Control Protocol / Internet Protocol</td></tr>
+        <tr><td>Layers</td><td>7 layers</td><td>4 layers</td></tr>
+        <tr><td>Developed by</td><td>ISO</td><td>DARPA (US Dept. of Defense)</td></tr>
+        <tr><td>Type</td><td>Conceptual / Reference model</td><td>Practical / Implementation model</td></tr>
+        <tr><td>Session &amp; Presentation</td><td>Separate dedicated layers</td><td>Merged into Application layer</td></tr>
+        <tr><td>Physical &amp; Data Link</td><td>Two separate layers</td><td>Combined as Network Access layer</td></tr>
+        <tr><td>Protocol independent</td><td>Yes</td><td>No (built around TCP and IP)</td></tr>
+        <tr><td>Usage today</td><td>Used for teaching and design reference</td><td>Used in real Internet and networks</td></tr>
+        <tr><td>Reliability</td><td>Defined at Transport layer</td><td>Mainly at Transport layer (TCP)</td></tr>
+        <tr><td>Complexity</td><td>More complex (7 layers)</td><td>Simpler (4 layers)</td></tr>
+      </table>
+      <p><strong>Conclusion:</strong> OSI is the theoretical standard used for understanding and teaching networking concepts. TCP/IP is the practical standard that powers the real Internet.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Network Standardization.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>Network Standardization</strong> means establishing common rules, formats, and procedures that allow different hardware and software from different manufacturers to work together in a network.</p>
+      <p><strong>Why standardization is needed:</strong></p>
+      <ul>
+        <li>Ensures interoperability — devices from different vendors can communicate.</li>
+        <li>Reduces cost — standard components are widely produced and cheaper.</li>
+        <li>Promotes competition — multiple companies can make compatible products.</li>
+        <li>Simplifies troubleshooting and maintenance.</li>
+      </ul>
+      <p><strong>Key Standardization Bodies:</strong></p>
+      <ul>
+        <li><strong>ISO</strong> (International Organization for Standardization) — developed the OSI model.</li>
+        <li><strong>IEEE</strong> (Institute of Electrical and Electronics Engineers) — developed Ethernet (802.3) and Wi-Fi (802.11) standards.</li>
+        <li><strong>IETF</strong> (Internet Engineering Task Force) — manages Internet standards including TCP/IP.</li>
+        <li><strong>ITU</strong> (International Telecommunication Union) — telecommunications standards.</li>
+        <li><strong>ANSI</strong> (American National Standards Institute) — US national standards.</li>
+      </ul>
+      <p><strong>Examples of standards:</strong> IEEE 802.3 (Ethernet), IEEE 802.11 (Wi-Fi), TCP/IP protocol suite, HTTP for web communication.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- UNIT 2: NETWORKING DEVICES -->
+<div id="u2-devices" class="section">
+  <div class="unit-header"><div class="unit-num u2">2</div><div class="unit-header-text"><h2>Networking Devices</h2><p>🔥 Repeater, Hub, Switch, Bridge, Router, Gateway</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">All Networking Devices + Hub vs Switch <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Device</th><th>Layer</th><th>Function</th><th>Example</th></tr>
+        <tr><td><strong>Repeater</strong></td><td>Physical (L1)</td><td>Amplifies/regenerates signal to extend range</td><td>Wi-Fi range extender</td></tr>
+        <tr><td><strong>Hub</strong></td><td>Physical (L1)</td><td>Broadcasts data to ALL ports — dumb device</td><td>Old office hubs</td></tr>
+        <tr><td><strong>Switch</strong></td><td>Data Link (L2)</td><td>Sends data to SPECIFIC device using MAC address — smart</td><td>Office/college switch</td></tr>
+        <tr><td><strong>Bridge</strong></td><td>Data Link (L2)</td><td>Connects two LAN segments, filters traffic</td><td>Two-building connection</td></tr>
+        <tr><td><strong>Router</strong></td><td>Network (L3)</td><td>Routes packets between different networks using IP</td><td>Home Wi-Fi router</td></tr>
+        <tr><td><strong>Gateway</strong></td><td>All layers</td><td>Protocol translator between different networks</td><td>Corporate firewalls</td></tr>
+      </table>
+      <div class="section-tag">Hub vs Switch — Most Expected Comparison</div>
+      <table>
+        <tr><th>Feature</th><th>Hub</th><th>Switch</th></tr>
+        <tr><td>Layer</td><td>Physical Layer (L1)</td><td>Data Link Layer (L2)</td></tr>
+        <tr><td>Intelligence</td><td>Dumb — no intelligence</td><td>Smart — uses MAC table</td></tr>
+        <tr><td>Data Transmission</td><td>Broadcasts to ALL ports</td><td>Sends to SPECIFIC port only</td></tr>
+        <tr><td>Collision</td><td>High collision (shared medium)</td><td>No collision (dedicated path)</td></tr>
+        <tr><td>Speed</td><td>Slow (10/100 Mbps)</td><td>Fast (up to 10 Gbps)</td></tr>
+        <tr><td>Security</td><td>Low (all see all traffic)</td><td>High (only intended receiver gets data)</td></tr>
+        <tr><td>Cost</td><td>Cheap</td><td>More expensive</td></tr>
+        <tr><td>Use Today</td><td>Obsolete</td><td>Widely used</td></tr>
+      </table>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p><strong>Hub = Shouts in the room</strong> (everyone hears)<br><strong>Switch = Whispers to one person</strong> (only that person hears)</p></div>
+      <div class="info-box"><strong>SD-WAN (Software-Defined Wide Area Network):</strong> A modern approach that uses software to manage and control WAN connections. Instead of expensive physical routers, SD-WAN uses software to intelligently route traffic. Benefit: Cost-effective, flexible, cloud-friendly.</div>
+      <div class="answer-box">
+        <div class="label">✅ Perfect 5-Mark Answer — Networking Devices</div>
+        <p><strong>Networking devices</strong> connect computers in a network. Key devices:</p>
+        <ul>
+          <li><strong>Repeater:</strong> Operates at Physical layer. Regenerates weak signals to extend network range without processing data content.</li>
+          <li><strong>Hub:</strong> Physical layer device. Broadcasts incoming data to all connected ports. Creates collision domain. Now obsolete.</li>
+          <li><strong>Switch:</strong> Data Link layer device. Uses MAC address table to forward frames to specific port only. Eliminates collisions. Used in modern LANs.</li>
+          <li><strong>Bridge:</strong> Connects two LAN segments. Filters traffic based on MAC addresses. Reduces network congestion.</li>
+          <li><strong>Router:</strong> Network layer device. Routes packets between different networks using IP addresses. Essential for internet connectivity.</li>
+          <li><strong>Gateway:</strong> Works at all layers. Translates between different protocols/network architectures. Acts as entry/exit point of a network.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPOLOGIES -->
+<div id="u2-topo" class="section">
+  <div class="unit-header"><div class="unit-num u2">2</div><div class="unit-header-text"><h2>Network Topologies</h2><p>Bus, Ring, Star, Tree — with advantages & disadvantages</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Network Topologies — All Types <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="diagram-box"><div class="diagram-title">Bus Topology</div>┌────┐   ┌────┐   ┌────┐   ┌────┐
+│ PC │   │ PC │   │ PC │   │ PC │
+└─┬──┘   └─┬──┘   └─┬──┘   └─┬──┘
+  └─────────┴─────────┴─────────┘
+         Single Bus (Backbone)</div>
+      <div class="diagram-box"><div class="diagram-title">Star Topology</div>       ┌────┐
+       │ PC │
+       └──┬─┘
+┌────┐    │    ┌────┐
+│ PC ├────┼────┤ PC │
+└────┘    │    └────┘
+       ┌──┴─┐
+       │HUB/│
+       │SW  │
+       └──┬─┘
+       ┌──┴─┐
+       │ PC │
+       └────┘</div>
+      <div class="diagram-box"><div class="diagram-title">Ring Topology</div>┌────┐ ──→ ┌────┐
+│ PC │     │ PC │
+└────┘     └────┘
+  ↑              ↓
+┌────┐     ┌────┐
+│ PC │ ←── │ PC │
+└────┘     └────┘</div>
+      <table>
+        <tr><th>Topology</th><th>Advantage</th><th>Disadvantage</th></tr>
+        <tr><td><strong>Bus</strong></td><td>Simple, cheap, easy install</td><td>Single failure breaks all; hard to troubleshoot</td></tr>
+        <tr><td><strong>Star</strong></td><td>Easy to add/remove; failure of one node doesn't affect others</td><td>Central hub failure = entire network down; more cable</td></tr>
+        <tr><td><strong>Ring</strong></td><td>Equal access; no collision; good performance</td><td>Single failure can break ring; difficult to troubleshoot</td></tr>
+        <tr><td><strong>Tree/Hierarchical</strong></td><td>Scalable; easy to manage; good for large networks</td><td>Root failure affects all; complex cabling</td></tr>
+      </table>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p><strong>BSRT</strong> — "Big Stars Ring Trees" = Bus, Star, Ring, Tree</p></div>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p>Network topology defines the physical or logical arrangement of computers in a network. Main types:</p>
+        <p><strong>Bus:</strong> All devices connected to a single backbone cable. Data travels in both directions. Cheap but single point of failure.</p>
+        <p><strong>Star:</strong> All devices connected to a central hub/switch. Most common today. Easy to add devices; hub failure brings down whole network.</p>
+        <p><strong>Ring:</strong> Each device connected to exactly two others forming a ring. Token-based access. One failure can break the network.</p>
+        <p><strong>Tree (Hierarchical):</strong> Combination of star and bus. Used in large organizations. Scalable and easy to manage but root failure is critical.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SWITCHING -->
+<div id="u2-switching" class="section">
+  <div class="unit-header"><div class="unit-num u2">2</div><div class="unit-header-text"><h2>Switching Techniques</h2><p>Circuit, Message, Packet Switching</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Circuit, Message & Packet Switching <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Feature</th><th>Circuit Switching</th><th>Message Switching</th><th>Packet Switching</th></tr>
+        <tr><td>Dedicated path</td><td>Yes</td><td>No</td><td>No</td></tr>
+        <tr><td>Connection setup</td><td>Required before data</td><td>Not required</td><td>Not required</td></tr>
+        <tr><td>Data unit</td><td>Continuous stream</td><td>Entire message</td><td>Fixed-size packets</td></tr>
+        <tr><td>Example</td><td>Telephone call</td><td>Email (store &amp; forward)</td><td>Internet</td></tr>
+        <tr><td>Efficiency</td><td>Low (wastes bandwidth)</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Delay</td><td>Low once connected</td><td>High</td><td>Variable</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p><strong>Circuit Switching:</strong> A dedicated path is established before communication begins. Resources are reserved for the entire duration. Used in traditional telephone networks. Advantage: guaranteed bandwidth; Disadvantage: wasteful if idle.</p>
+        <p><strong>Message Switching:</strong> Entire message is sent from node to node using store-and-forward technique. No dedicated path. Like sending a letter through postal offices.</p>
+        <p><strong>Packet Switching:</strong> Data is broken into small packets. Each packet travels independently through the network and reassembled at destination. Used in Internet (TCP/IP). Most efficient — no dedicated path needed.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MULTIPLEXING -->
+<div id="u2-mux" class="section">
+  <div class="unit-header"><div class="unit-num u2">2</div><div class="unit-header-text"><h2>Multiplexing</h2><p>FDM, TDM, WDM</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">FDM, TDM, WDM Explained <span class="prob-badge medium">Medium</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <p><strong>Multiplexing</strong> = sending multiple signals over a single medium at the same time. Like a highway with multiple lanes — many cars (signals) travel at once.</p>
+      <table>
+        <tr><th>Type</th><th>Full Form</th><th>How It Works</th><th>Used In</th></tr>
+        <tr><td><strong>FDM</strong></td><td>Frequency Division Multiplexing</td><td>Each signal gets different frequency band simultaneously</td><td>Radio, TV, Cable TV</td></tr>
+        <tr><td><strong>TDM</strong></td><td>Time Division Multiplexing</td><td>Each signal gets a time slot in turns (round-robin)</td><td>Telephone, Digital networks</td></tr>
+        <tr><td><strong>WDM</strong></td><td>Wavelength Division Multiplexing</td><td>Each signal uses different wavelength of light</td><td>Optical fiber networks</td></tr>
+      </table>
+      <div class="memory-trick"><div class="label">🧠 Memory Trick</div><p><strong>FDM</strong> = Different Frequencies (like FM radio stations 91.1, 98.3, 104.5)<br><strong>TDM</strong> = Time slots (like sharing one phone line in turns)<br><strong>WDM</strong> = Different colors of light in fiber cable</p></div>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p><strong>Multiplexing</strong> is the technique of combining multiple signals into one for transmission over a shared medium.</p>
+        <ul>
+          <li><strong>FDM (Frequency Division Multiplexing):</strong> Divides bandwidth into separate frequency bands. Each channel gets exclusive use of a band. Used in analog systems like radio and TV. Signals transmitted simultaneously.</li>
+          <li><strong>TDM (Time Division Multiplexing):</strong> Divides time into slots. Each channel gets a time slot in rotation. Used in digital telephone networks. More efficient use of digital channels.</li>
+          <li><strong>WDM (Wavelength Division Multiplexing):</strong> Uses different wavelengths (colors) of light in optical fibers. Multiple data streams travel simultaneously. Used in high-speed fiber optic networks. Extremely high bandwidth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 2 QUESTION BANK WITH ANSWERS -->
+<div id="u2-qbank" class="section">
+  <div class="unit-header"><div class="unit-num u2">2</div><div class="unit-header-text"><h2>Unit 2 — Question Bank with Answers</h2><p>Click any question to see the full answer</p></div></div>
+
+  <div class="section-tag" style="margin-bottom:10px;">📝 Very Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. What is Repeater?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Repeater</strong> is a network device that operates at the <strong>Physical Layer (Layer 1)</strong> of the OSI model. It receives a weak or degraded signal and regenerates (amplifies and retransmits) it to extend the range of the network.</p><ul><li>Used when the cable length exceeds its maximum limit</li><li>Does NOT filter or interpret data — just boosts signal</li><li>Example: Wi-Fi range extender in your home</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Define Hub.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Hub</strong> is a basic networking device that operates at the <strong>Physical Layer (Layer 1)</strong>. When it receives data on one port, it broadcasts (sends) that data to ALL other ports, regardless of the destination.</p><ul><li>Also called a "dumb" device — no intelligence</li><li>All devices share the same bandwidth</li><li>Creates a single collision domain</li><li>Now largely replaced by switches</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. What is Switch?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Switch</strong> is an intelligent networking device that operates at the <strong>Data Link Layer (Layer 2)</strong>. It uses a MAC address table to send data only to the specific port where the destination device is connected.</p><ul><li>Smart device — learns MAC addresses automatically</li><li>Reduces unnecessary traffic (no broadcasting like hub)</li><li>Each port has its own dedicated bandwidth</li><li>Most common device in modern LANs</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. What is Router?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Router</strong> is a networking device that operates at the <strong>Network Layer (Layer 3)</strong>. It connects two or more different networks and routes data packets between them using IP addresses.</p><ul><li>Reads destination IP address of each packet</li><li>Finds the best path to send the packet</li><li>Separates broadcast domains</li><li>Example: Your home Wi-Fi router connects your home LAN to the Internet (WAN)</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. What is Gateway?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Gateway</strong> is a network device that acts as an entry/exit point between two different networks that use different protocols. It operates at all layers of the OSI model and performs protocol translation.</p><ul><li>Translates data between incompatible protocols or architectures</li><li>Example: Connecting a corporate LAN to the Internet</li><li>Email gateway converts between different email formats</li><li>More intelligent than a router</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q6. What is SD-WAN?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>SD-WAN (Software-Defined Wide Area Network)</strong> is an emerging technology that uses software to manage, control, and optimize a wide area network. Instead of relying on expensive dedicated hardware routers, it uses software-based control to intelligently route traffic.</p><ul><li>Reduces hardware costs significantly</li><li>Allows central management of all WAN links</li><li>Can use multiple connection types (broadband, LTE, MPLS) simultaneously</li><li>Better suited for cloud-based applications</li><li>Example: A company with 100 branches can manage all network traffic from one software dashboard</li></ul></div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📋 Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain working of Switch.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>A switch works using a <strong>MAC Address Table</strong> (also called CAM table). Here is how it works step by step:</p>
+      <ol>
+        <li><strong>Learning:</strong> When a device sends data, the switch reads the source MAC address and records it with the port number in its MAC table.</li>
+        <li><strong>Forwarding:</strong> When a frame arrives, the switch checks the destination MAC address in its table and sends the frame ONLY to the correct port.</li>
+        <li><strong>Flooding:</strong> If the destination MAC is not yet in the table, the switch sends the frame to ALL ports (like a hub) until it learns the address.</li>
+        <li><strong>Filtering:</strong> If source and destination are on the same port, the frame is dropped (filtered).</li>
+      </ol>
+      <p><strong>Advantage:</strong> Only the intended recipient receives the data — no wasted bandwidth, more secure, no collisions.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Differentiate Hub and Switch.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <table>
+        <tr><th>Feature</th><th>Hub</th><th>Switch</th></tr>
+        <tr><td>OSI Layer</td><td>Physical Layer (L1)</td><td>Data Link Layer (L2)</td></tr>
+        <tr><td>Intelligence</td><td>Dumb — no decision making</td><td>Smart — uses MAC address table</td></tr>
+        <tr><td>Data Transmission</td><td>Broadcasts to ALL ports</td><td>Sends to specific destination port only</td></tr>
+        <tr><td>Collision Domain</td><td>One shared collision domain</td><td>Each port is a separate collision domain</td></tr>
+        <tr><td>Bandwidth</td><td>Shared among all ports</td><td>Dedicated per port</td></tr>
+        <tr><td>Speed</td><td>10/100 Mbps</td><td>Up to 10 Gbps</td></tr>
+        <tr><td>Security</td><td>Low — all devices see all traffic</td><td>High — only target receives data</td></tr>
+        <tr><td>Cost</td><td>Cheaper</td><td>More expensive</td></tr>
+        <tr><td>Status</td><td>Obsolete</td><td>Widely used today</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Router and its functions.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>A <strong>Router</strong> is a Network Layer (Layer 3) device that connects multiple networks and routes data packets between them using IP addresses.</p>
+      <p><strong>Functions of a Router:</strong></p>
+      <ul>
+        <li><strong>Routing:</strong> Determines the best path for each packet to reach its destination using routing tables and algorithms.</li>
+        <li><strong>Packet Forwarding:</strong> Forwards each incoming packet to the appropriate outgoing interface toward its destination.</li>
+        <li><strong>Network Segmentation:</strong> Separates different networks (e.g., home LAN from Internet).</li>
+        <li><strong>NAT (Network Address Translation):</strong> Translates private IP addresses to public IP addresses.</li>
+        <li><strong>Firewall/Security:</strong> Basic routers include packet filtering to block unauthorized traffic.</li>
+        <li><strong>DHCP:</strong> Assigns IP addresses to devices on the local network automatically.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Bus Topology.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>In <strong>Bus Topology</strong>, all devices are connected to a single shared cable called the <strong>backbone</strong> or bus. Data travels along this cable in both directions.</p>
+      <div class="diagram-box"><div class="diagram-title">Bus Topology</div>[PC1]---[PC2]---[PC3]---[PC4]---[PC5]
+  |___________________________|
+          Single Backbone Cable
+     (Terminators at both ends)</div>
+      <p><strong>Advantages:</strong></p>
+      <ul><li>Simple and inexpensive to install</li><li>Requires less cable than star topology</li><li>Easy to add new devices</li></ul>
+      <p><strong>Disadvantages:</strong></p>
+      <ul><li>If backbone cable breaks, entire network goes down</li><li>Difficult to troubleshoot faults</li><li>Performance degrades with more devices</li><li>Limited cable length</li></ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Explain Star Topology.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>In <strong>Star Topology</strong>, all devices are connected to a central hub or switch. Every device has its own dedicated cable running to the center.</p>
+      <div class="diagram-box"><div class="diagram-title">Star Topology</div>    [PC1]   [PC2]
+       \      /
+        [HUB/SW]  ← Central device
+       /      \
+    [PC3]   [PC4]</div>
+      <p><strong>Advantages:</strong></p>
+      <ul><li>Easy to add or remove devices without affecting others</li><li>Failure of one device does NOT affect the rest</li><li>Easy to troubleshoot — just check the cable/device</li><li>Most widely used topology today</li></ul>
+      <p><strong>Disadvantages:</strong></p>
+      <ul><li>If the central hub/switch fails, entire network goes down</li><li>Requires more cable than bus topology</li><li>More expensive due to central device</li></ul>
+    </div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📖 Long Answer Questions (5 marks)</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain Networking Devices in detail. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Networking devices connect computers and manage data flow in a network. Key devices:</p>
+      <ul>
+        <li><strong>Repeater (Layer 1):</strong> Regenerates weak signals to extend the network range. Does not process data. Example: Wi-Fi extender.</li>
+        <li><strong>Hub (Layer 1):</strong> Multi-port device that broadcasts incoming data to all connected ports. No intelligence — creates collisions. Now obsolete.</li>
+        <li><strong>Switch (Layer 2):</strong> Uses MAC address table to forward frames only to the destination port. Intelligent, eliminates collisions, dedicated bandwidth per port. Standard device in modern LANs.</li>
+        <li><strong>Bridge (Layer 2):</strong> Connects two LAN segments. Filters traffic by MAC address — only passes traffic meant for the other segment. Reduces overall network congestion.</li>
+        <li><strong>Router (Layer 3):</strong> Routes packets between different networks using IP addresses. Maintains routing tables. Connects home/office LAN to the Internet. Separates broadcast domains.</li>
+        <li><strong>Gateway (All Layers):</strong> Connects networks with different protocols. Translates data formats between incompatible networks. Acts as entry/exit point. Example: Connecting an IPv4 network to an IPv6 network.</li>
+      </ul>
+      <p><strong>Emerging Technology — SD-WAN:</strong> Uses software to manage and control WAN connections, replacing expensive dedicated hardware. Flexible, cloud-friendly, and cost-effective.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Explain Network Topologies with advantages and disadvantages. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>Network Topology</strong> refers to the physical or logical arrangement of computers and devices in a network.</p>
+      <table>
+        <tr><th>Topology</th><th>Description</th><th>Advantages</th><th>Disadvantages</th></tr>
+        <tr><td><strong>Bus</strong></td><td>All devices on one backbone cable</td><td>Simple, cheap, less cable</td><td>Backbone failure = total failure; hard to troubleshoot</td></tr>
+        <tr><td><strong>Star</strong></td><td>All devices connect to central hub/switch</td><td>Easy to add devices; one failure doesn't affect others</td><td>Central device failure = total failure; more cable needed</td></tr>
+        <tr><td><strong>Ring</strong></td><td>Each device connects to two neighbors forming a ring</td><td>Equal access; predictable performance; no collisions</td><td>One break can disrupt whole ring; hard to add devices</td></tr>
+        <tr><td><strong>Tree/Hierarchical</strong></td><td>Combination of star and bus; devices in hierarchy</td><td>Scalable; easy central management; good for large networks</td><td>Root/backbone failure affects all; complex cabling</td></tr>
+      </table>
+      <p><strong>Most used today:</strong> Star topology — because adding/removing devices is easy and one device failure doesn't bring down the whole network.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Switching techniques.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Switching is the method of directing data from source to destination in a network. Three main types:</p>
+      <ul>
+        <li><strong>Circuit Switching:</strong> A dedicated physical path is established between sender and receiver before communication begins. The path remains reserved for the entire duration of the call. Example: Traditional telephone system. Advantage: Guaranteed, constant bandwidth. Disadvantage: Wasteful if the channel is idle.</li>
+        <li><strong>Message Switching:</strong> The entire message is sent from one node to the next using store-and-forward method. No dedicated path. Each node stores the message and then forwards it. Advantage: No dedicated path needed. Disadvantage: Large storage required at each node; high delay.</li>
+        <li><strong>Packet Switching:</strong> Data is broken into small units called packets. Each packet travels independently and may take different routes. Reassembled at destination. Example: Internet. Advantage: Efficient use of bandwidth; robust; handles burst traffic. Disadvantage: Variable delay; packets may arrive out of order.</li>
+      </ul>
+      <table>
+        <tr><th>Feature</th><th>Circuit</th><th>Message</th><th>Packet</th></tr>
+        <tr><td>Dedicated path</td><td>Yes</td><td>No</td><td>No</td></tr>
+        <tr><td>Delay</td><td>Low</td><td>High</td><td>Variable</td></tr>
+        <tr><td>Used in</td><td>Telephone</td><td>Email (old)</td><td>Internet</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Multiplexing techniques (FDM, TDM, WDM).</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>Multiplexing</strong> is the technique of combining multiple signals and transmitting them simultaneously over a single communication channel, thus making efficient use of the medium.</p>
+      <ul>
+        <li><strong>FDM — Frequency Division Multiplexing:</strong> The total bandwidth of the channel is divided into multiple smaller frequency bands. Each signal is assigned a unique frequency band and transmitted simultaneously. Used in analog systems. Example: FM radio stations (91.1 MHz, 98.3 MHz, etc. — each gets its own frequency). Advantage: Simple; no timing needed. Disadvantage: Wasted bandwidth if a channel is idle.</li>
+        <li><strong>TDM — Time Division Multiplexing:</strong> The channel is divided into time slots. Each signal gets a specific time slot in a repeating cycle (round-robin fashion). Used in digital telephone networks. Example: Like sharing a single road where each car (signal) gets a fixed time window to use it. Advantage: Efficient for digital signals. Disadvantage: If a device has nothing to send, its time slot is wasted.</li>
+        <li><strong>WDM — Wavelength Division Multiplexing:</strong> Used exclusively in optical fiber. Each signal is assigned a different wavelength (color) of light. Multiple signals travel through the fiber simultaneously on different wavelengths. Used in high-speed internet backbone. Advantage: Extremely high bandwidth. Disadvantage: Expensive equipment needed.</li>
+      </ul>
+      <table>
+        <tr><th>Type</th><th>Divides</th><th>Medium</th><th>Used In</th></tr>
+        <tr><td>FDM</td><td>Frequency</td><td>Analog</td><td>Radio, TV, Cable</td></tr>
+        <tr><td>TDM</td><td>Time slots</td><td>Digital</td><td>Telephone, T1 lines</td></tr>
+        <tr><td>WDM</td><td>Wavelengths of light</td><td>Optical fiber</td><td>Internet backbone</td></tr>
+      </table>
+    </div></div>
+  </div>
+</div>
+
+<!-- UNIT 3: TRANSMISSION MEDIA -->
+<div id="u3-media" class="section">
+  <div class="unit-header"><div class="unit-num u3">3</div><div class="unit-header-text"><h2>Transmission Media</h2><p>🔥 Twisted Pair, Coaxial, Optical Fiber, Wireless</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Types of Transmission Media — Complete <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <table>
+        <tr><th>Media</th><th>Speed</th><th>Cost</th><th>Interference</th><th>Use</th></tr>
+        <tr><td><strong>Twisted Pair</strong></td><td>Low-Medium</td><td>Cheap</td><td>High</td><td>Telephone, LAN</td></tr>
+        <tr><td><strong>Coaxial Cable</strong></td><td>Medium</td><td>Moderate</td><td>Medium</td><td>Cable TV, old Ethernet</td></tr>
+        <tr><td><strong>Optical Fiber</strong></td><td>Very High</td><td>Expensive</td><td>None</td><td>Internet backbone, hospitals</td></tr>
+        <tr><td><strong>Wireless (Radio)</strong></td><td>Medium</td><td>No cable cost</td><td>High</td><td>Wi-Fi, mobile</td></tr>
+        <tr><td><strong>Microwave</strong></td><td>High</td><td>High setup</td><td>Weather</td><td>Long-distance, satellite</td></tr>
+      </table>
+      <div class="info-box">
+        <strong>Twisted Pair:</strong> Two insulated copper wires twisted together. Twisting reduces electromagnetic interference. Two types: UTP (Unshielded) used in home/office LAN; STP (Shielded) used in factories.<br><br>
+        <strong>Coaxial Cable:</strong> Central conductor + insulating layer + metallic shield + outer covering. Better shielding than twisted pair. Used for cable TV and early Ethernet.<br><br>
+        <strong>Optical Fiber:</strong> Transmits data as light pulses through glass/plastic fiber. Fastest, lightest, immune to electromagnetic interference. Very expensive but used for backbone networks.
+      </div>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer — Transmission Media Comparison</div>
+        <p>Transmission media is the physical path between sender and receiver. Two types: <strong>Guided</strong> (wired) and <strong>Unguided</strong> (wireless).</p>
+        <ul>
+          <li><strong>Twisted Pair Cable:</strong> Two twisted copper wires. Cheap, easy to install. Used in telephone and LAN. Susceptible to interference. Two types: UTP and STP.</li>
+          <li><strong>Coaxial Cable:</strong> Central conductor surrounded by insulator and metallic shield. Better shielding than twisted pair. Used in cable TV and old Ethernet networks.</li>
+          <li><strong>Optical Fiber:</strong> Transmits light signals through glass fiber. Extremely high bandwidth, immune to electromagnetic interference, lightweight. Used for long-distance and backbone networks. Disadvantage: expensive, difficult to install.</li>
+          <li><strong>Wireless:</strong> Radio waves, microwaves, infrared. No cables needed. Used in Wi-Fi, satellite, cellular. Susceptible to interference, weather effects, and security issues.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA LINK LAYER -->
+<div id="u3-dll" class="section">
+  <div class="unit-header"><div class="unit-num u3">3</div><div class="unit-header-text"><h2>Data Link Layer</h2><p>Framing, Flow Control, Stop & Wait ARQ</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">DLL Services + Stop & Wait ARQ <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="section-tag">DLL Services</div>
+      <ul>
+        <li><strong>Framing:</strong> Divides bit stream into frames (data units). Adds header/trailer to each frame.</li>
+        <li><strong>Error Control:</strong> Detects and corrects errors in transmission using techniques like CRC, Hamming Code.</li>
+        <li><strong>Flow Control:</strong> Ensures sender doesn't overwhelm receiver. Controls rate of data transmission.</li>
+        <li><strong>Access Control:</strong> Who can use the shared medium at a given time.</li>
+      </ul>
+      <div class="section-tag">Stop & Wait ARQ</div>
+      <p><strong>ARQ = Automatic Repeat reQuest.</strong> In Stop & Wait — sender sends ONE frame, then STOPS and WAITS for acknowledgement (ACK). If ACK received → send next. If no ACK (timeout) → resend same frame.</p>
+      <div class="diagram-box"><div class="diagram-title">Stop & Wait ARQ Flow</div>Sender                    Receiver
+  │                             │
+  │────── Frame 0 ─────────────→│
+  │                             │ (receives OK)
+  │←────── ACK 0 ───────────────│
+  │                             │
+  │────── Frame 1 ─────────────→│
+  │              (lost/error)   │
+  │  [timeout... no ACK]        │
+  │────── Frame 1 ─────────────→│ (resend)
+  │←────── ACK 1 ───────────────│</div>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer — Stop & Wait ARQ</div>
+        <p>Stop and Wait ARQ is a simple flow control and error control protocol in the Data Link Layer.</p>
+        <p><strong>Working:</strong></p>
+        <ol>
+          <li>Sender transmits one frame and starts a timer.</li>
+          <li>Sender waits for ACK (Acknowledgement) from receiver.</li>
+          <li>If ACK received before timer expires → send next frame.</li>
+          <li>If timer expires without ACK (frame lost or corrupted) → retransmit same frame.</li>
+          <li>If receiver detects error (using CRC) → sends NAK → sender retransmits.</li>
+        </ol>
+        <p><strong>Advantage:</strong> Simple to implement.</p>
+        <p><strong>Disadvantage:</strong> Inefficient — sender idle while waiting. Bandwidth wasted.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ERROR DETECTION -->
+<div id="u3-error" class="section">
+  <div class="unit-header"><div class="unit-num u3">3</div><div class="unit-header-text"><h2>Error Detection & Correction</h2><p>🔥 Parity Bits, CRC, Hamming Code</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Parity Bit, CRC, and Hamming Code <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="section-tag">1. Parity Bit (Error Detection)</div>
+      <p>A <strong>parity bit</strong> is an extra bit added to data to make the total number of 1s either even (even parity) or odd (odd parity).</p>
+      <div class="info-box"><strong>Example:</strong> Data = 1010011 (four 1s = even). With even parity, parity bit = 0 (total stays even). If during transmission a bit flips, receiver counts 1s → odd = error detected!</div>
+      <div class="section-tag">2. CRC — Cyclic Redundancy Check (Error Detection)</div>
+      <p><strong>CRC</strong> is a powerful error detection technique. Sender treats data as a binary polynomial and divides it by a generator polynomial. The remainder (CRC code) is appended to data. Receiver performs same division — if remainder is 0, no error.</p>
+      <div class="section-tag">3. Hamming Code (Error Correction)</div>
+      <p><strong>Hamming Code</strong> can detect AND correct single-bit errors. It inserts parity bits at positions that are powers of 2 (1, 2, 4, 8...) in the data.</p>
+      <div class="info-box"><strong>Hamming Distance:</strong> The minimum number of bits that must change to go from one valid codeword to another. To detect d errors: Hamming distance ≥ d+1. To correct d errors: Hamming distance ≥ 2d+1.</div>
+      <table>
+        <tr><th>Technique</th><th>Detects</th><th>Corrects</th><th>Complexity</th></tr>
+        <tr><td><strong>Parity Bit</strong></td><td>Single-bit error</td><td>No</td><td>Simple</td></tr>
+        <tr><td><strong>CRC</strong></td><td>Burst errors</td><td>No</td><td>Medium</td></tr>
+        <tr><td><strong>Hamming Code</strong></td><td>Single-bit error</td><td>Yes (single-bit)</td><td>Medium</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer — Error Detection & Correction</div>
+        <p>Errors occur during data transmission due to noise. Techniques:</p>
+        <p><strong>Parity Bit:</strong> An extra bit added to make total 1s even/odd. Simple but detects only single-bit errors. Cannot correct errors.</p>
+        <p><strong>CRC (Cyclic Redundancy Check):</strong> Powerful error detection. Sender appends CRC remainder to message. Receiver divides received data by same polynomial — zero remainder means no error. Detects burst errors. Used in Ethernet, Wi-Fi.</p>
+        <p><strong>Hamming Code:</strong> Error correcting code. Inserts parity bits at specific positions (powers of 2). Can detect 2-bit errors and correct 1-bit errors automatically. Used in computer memory (ECC RAM). Hamming Distance determines detection/correction capability.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROUTING ALGORITHMS -->
+<div id="u3-routing" class="section">
+  <div class="unit-header"><div class="unit-num u3">3</div><div class="unit-header-text"><h2>Routing Algorithms</h2><p>🔥 Shortest Path, Distance Vector, Link State</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Routing Principles & Algorithms <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="info-box"><strong>Real-Life Example:</strong> Google Maps finding the best route from Bhuj to Vadodara is like routing algorithms — they find the best path for data packets through a network!</div>
+      <div class="section-tag">Types of Routing</div>
+      <table>
+        <tr><th>Algorithm</th><th>How It Works</th><th>Key Feature</th></tr>
+        <tr><td><strong>Shortest Path</strong></td><td>Dijkstra's algorithm finds minimum cost path</td><td>Finds optimal single-source path</td></tr>
+        <tr><td><strong>Flooding</strong></td><td>Packet sent to ALL neighbors</td><td>100% delivery but wasteful</td></tr>
+        <tr><td><strong>Distance Vector</strong></td><td>Each router knows distance to neighbors; shares table</td><td>Bellman-Ford; RIP protocol</td></tr>
+        <tr><td><strong>Link State</strong></td><td>Each router knows complete topology; runs Dijkstra</td><td>OSPF; faster convergence</td></tr>
+        <tr><td><strong>Hierarchical</strong></td><td>Network divided into regions; inter/intra region routing</td><td>Scalable for large networks</td></tr>
+      </table>
+      <div class="section-tag">Distance Vector vs Link State</div>
+      <table>
+        <tr><th>Feature</th><th>Distance Vector</th><th>Link State</th></tr>
+        <tr><td>Knowledge</td><td>Only neighbors</td><td>Complete topology</td></tr>
+        <tr><td>Algorithm</td><td>Bellman-Ford</td><td>Dijkstra</td></tr>
+        <tr><td>Protocol</td><td>RIP</td><td>OSPF</td></tr>
+        <tr><td>Convergence</td><td>Slow</td><td>Fast</td></tr>
+        <tr><td>Bandwidth</td><td>Less</td><td>More</td></tr>
+        <tr><td>Scalability</td><td>Poor</td><td>Better</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p>Routing algorithms determine the best path for packets in a network.</p>
+        <p><strong>Flooding:</strong> Every incoming packet sent to all outgoing links except where it came from. Guarantees delivery but very inefficient — creates duplicate packets.</p>
+        <p><strong>Distance Vector Routing:</strong> Each router maintains a table with distance to every other router. Shares table with neighbors periodically. Uses Bellman-Ford algorithm. Example: RIP protocol. Problem: slow convergence, count-to-infinity problem.</p>
+        <p><strong>Link State Routing:</strong> Each router learns complete network topology by flooding link state packets. Runs Dijkstra's algorithm locally. Faster convergence. Example: OSPF protocol. Better for large networks.</p>
+        <p><strong>Hierarchical Routing:</strong> Network is divided into regions. Routing within a region is done locally; between regions uses inter-region routing. Highly scalable for large networks like the Internet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 3 QUESTION BANK WITH ANSWERS -->
+<div id="u3-qbank" class="section">
+  <div class="unit-header"><div class="unit-num u3">3</div><div class="unit-header-text"><h2>Unit 3 — Question Bank with Answers</h2><p>Click any question to see the full answer</p></div></div>
+
+  <div class="section-tag" style="margin-bottom:10px;">📝 Very Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. What is Twisted Pair Cable?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Twisted Pair Cable</strong> consists of two insulated copper wires twisted together in a helical pattern. The twisting reduces electromagnetic interference (EMI) from external sources and crosstalk between adjacent pairs.</p><ul><li><strong>UTP (Unshielded Twisted Pair):</strong> No extra shielding. Used in home/office LAN (Ethernet Cat5e, Cat6)</li><li><strong>STP (Shielded Twisted Pair):</strong> Has additional metal shielding. Used in industrial environments</li><li>Cheapest and most widely used transmission medium</li><li>Speed: 10 Mbps to 10 Gbps depending on category</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. What is Optical Fiber?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Optical Fiber</strong> is a transmission medium that uses thin strands of glass or plastic to transmit data as pulses of light. It uses total internal reflection to carry light signals along the fiber.</p><ul><li>Extremely high bandwidth — can carry terabits per second</li><li>Completely immune to electromagnetic interference (EMI)</li><li>Very low signal loss over long distances</li><li>Lightweight and thin</li><li>Used for internet backbone, undersea cables, hospitals, military</li><li>Disadvantage: Expensive, fragile, difficult to splice/install</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. What is CRC?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>CRC (Cyclic Redundancy Check)</strong> is a powerful error detection technique used in the Data Link Layer. The sender performs polynomial division on the data and appends the remainder (CRC code) to the message. The receiver performs the same division — if the remainder is zero, no error occurred; otherwise, an error is detected.</p><ul><li>Detects burst errors very effectively</li><li>Used in Ethernet, Wi-Fi, storage devices (USB, hard drives)</li><li>Cannot correct errors — only detects them</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. What is Framing?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Framing</strong> is a function of the Data Link Layer that divides the continuous stream of bits received from the Network Layer into manageable units called <strong>frames</strong>. Each frame has a header (containing source/destination MAC address) and a trailer (containing error detection bits like CRC).</p><ul><li>Allows the receiver to identify where one frame ends and the next begins</li><li>Methods: Fixed-size framing, character count, flag bytes, bit stuffing</li><li>Example: Ethernet frame has a fixed structure with preamble, addresses, data, and CRC</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Define Flow Control.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Flow Control</strong> is a mechanism that regulates the rate of data transmission between a sender and receiver to prevent the sender from overwhelming the receiver with too much data.</p><ul><li>If receiver's buffer is full and sender keeps sending, data will be lost</li><li>Flow control tells the sender to slow down or stop temporarily</li><li><strong>Stop and Wait:</strong> Send one frame, wait for ACK</li><li><strong>Sliding Window:</strong> Send multiple frames within a window size before needing ACK</li><li>Operates at both Data Link Layer and Transport Layer</li></ul></div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📋 Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain Coaxial Cable.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Coaxial Cable</strong> (coax) consists of a central copper conductor surrounded by an insulating layer, a metallic shield (braided wire), and an outer plastic covering.</p>
+      <div class="diagram-box"><div class="diagram-title">Coaxial Cable Structure</div>[Outer jacket] → [Metallic shield] → [Insulator] → [Central conductor]</div>
+      <ul>
+        <li>Better shielding than twisted pair — less interference</li>
+        <li>Can carry higher frequencies over longer distances</li>
+        <li>Two types: <strong>Thicknet</strong> (10Base5) and <strong>Thinnet</strong> (10Base2)</li>
+        <li>Used in: Cable TV (CATV), old Ethernet networks, CCTV systems</li>
+        <li>Disadvantage: Heavier, more expensive than twisted pair, difficult to install in tight spaces</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Explain Wireless Transmission.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Wireless Transmission</strong> sends data through the air using electromagnetic waves — no physical cables needed. Types:</p>
+      <ul>
+        <li><strong>Radio Waves (3 KHz – 1 GHz):</strong> Omnidirectional — spread in all directions. Penetrate walls easily. Used for AM/FM radio, Wi-Fi (802.11), Bluetooth.</li>
+        <li><strong>Microwave (1 GHz – 300 GHz):</strong> Line-of-sight transmission — towers must face each other directly. Used for long-distance communication, satellite links, mobile phone towers.</li>
+        <li><strong>Infrared:</strong> Short range, blocked by walls. Used for TV remote controls, short-range device communication.</li>
+        <li><strong>Satellite:</strong> Data sent to a satellite in orbit and reflected back to Earth. Covers very large areas. Used for GPS, TV broadcasting, internet in remote areas. Disadvantage: High latency due to distance.</li>
+      </ul>
+      <p>Wireless transmission advantage: No cables, mobility, easy to set up. Disadvantage: Interference, security issues, lower speed than fiber.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Parity Bit.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>A <strong>Parity Bit</strong> is an extra bit appended to a group of data bits to make the total number of 1s either even (<strong>even parity</strong>) or odd (<strong>odd parity</strong>). Used for basic error detection.</p>
+      <p><strong>Working Example (Even Parity):</strong></p>
+      <ul>
+        <li>Data: 1010001 → Number of 1s = 3 (odd)</li>
+        <li>To make it even, add parity bit = 1</li>
+        <li>Transmitted: 10100011 (four 1s = even)</li>
+        <li>If one bit flips during transmission, the count of 1s becomes odd → error detected!</li>
+      </ul>
+      <p><strong>Limitations:</strong></p>
+      <ul>
+        <li>Can only detect ODD number of bit errors (1, 3, 5...)</li>
+        <li>Cannot detect even number of errors (2 flips = still even count)</li>
+        <li>Cannot correct errors — only detect</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. What is Hamming Code?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Hamming Code</strong> is an error-correcting code invented by Richard Hamming. It adds redundant parity bits at specific positions (powers of 2: 1, 2, 4, 8...) in the data to detect AND correct single-bit errors.</p>
+      <p><strong>Key Concept — Hamming Distance:</strong></p>
+      <ul>
+        <li>Hamming Distance = minimum number of bit changes needed between two valid codewords</li>
+        <li>To <strong>detect</strong> d errors: Hamming distance ≥ d + 1</li>
+        <li>To <strong>correct</strong> d errors: Hamming distance ≥ 2d + 1</li>
+      </ul>
+      <p><strong>Example:</strong> For single-bit error correction, Hamming distance must be ≥ 3.</p>
+      <p><strong>Application:</strong> Used in computer memory (ECC RAM), satellite communication, and digital storage systems.</p>
+      <p><strong>Advantage over Parity:</strong> Can not only detect but also automatically CORRECT single-bit errors.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Explain Stop and Wait ARQ.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>Stop and Wait ARQ (Automatic Repeat reQuest)</strong> is a basic flow control and error control protocol where the sender transmits one frame and then waits for an acknowledgement before sending the next.</p>
+      <div class="diagram-box"><div class="diagram-title">Stop and Wait — Working</div>Sender               Receiver
+  |                       |
+  |--- Frame 0 ---------->|
+  |                       | (OK, no error)
+  |<-- ACK 0 -------------|
+  |                       |
+  |--- Frame 1 ---------->| (LOST!)
+  |   [Timer expires]     |
+  |--- Frame 1 ---------->| (Retransmit)
+  |<-- ACK 1 -------------|</div>
+      <p><strong>Steps:</strong> (1) Sender sends Frame 0 and starts timer. (2) Receiver checks for errors. If OK, sends ACK 0. (3) Sender receives ACK → sends Frame 1. (4) If timer expires without ACK → sender retransmits the same frame.</p>
+      <p><strong>Advantage:</strong> Simple to implement, guaranteed delivery.</p>
+      <p><strong>Disadvantage:</strong> Very inefficient — sender is idle while waiting for ACK. Wastes bandwidth, especially over long distances.</p>
+    </div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📖 Long Answer Questions (5 marks)</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain Transmission Media with comparison. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Transmission media is the physical path through which data travels from sender to receiver. Two main categories:</p>
+      <p><strong>A. Guided (Wired) Media:</strong></p>
+      <ul>
+        <li><strong>Twisted Pair:</strong> Two twisted copper wires. Cheapest. Two types: UTP (home/office LAN) and STP (industrial). Speed: up to 10 Gbps. Susceptible to interference.</li>
+        <li><strong>Coaxial Cable:</strong> Central copper conductor + metallic shield. Better noise immunity than twisted pair. Used for cable TV. Speed: up to 10 Gbps.</li>
+        <li><strong>Optical Fiber:</strong> Light pulses through glass fiber. Highest bandwidth, immune to EMI, used for backbone networks and long distances. Very expensive.</li>
+      </ul>
+      <p><strong>B. Unguided (Wireless) Media:</strong></p>
+      <ul>
+        <li><strong>Radio Waves:</strong> Omnidirectional, penetrate walls. Used in Wi-Fi and Bluetooth.</li>
+        <li><strong>Microwave:</strong> Line-of-sight, high frequency. Used for mobile networks and satellite.</li>
+        <li><strong>Infrared:</strong> Very short range, blocked by walls. Used in TV remotes.</li>
+      </ul>
+      <table>
+        <tr><th>Media</th><th>Speed</th><th>Cost</th><th>Distance</th><th>Interference</th></tr>
+        <tr><td>Twisted Pair</td><td>Up to 10 Gbps</td><td>Low</td><td>100m</td><td>High</td></tr>
+        <tr><td>Coaxial</td><td>Up to 10 Gbps</td><td>Medium</td><td>500m</td><td>Medium</td></tr>
+        <tr><td>Optical Fiber</td><td>Tbps range</td><td>High</td><td>Km range</td><td>None</td></tr>
+        <tr><td>Wireless</td><td>Variable</td><td>Low install</td><td>Variable</td><td>High</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Explain Data Link Layer services.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>The <strong>Data Link Layer (DLL)</strong> is Layer 2 of the OSI model. It provides reliable data transfer between two directly connected nodes. Its main services are:</p>
+      <ul>
+        <li><strong>Framing:</strong> DLL takes packets from the Network Layer and encapsulates them into frames by adding a header (MAC addresses) and trailer (CRC for error detection). This defines frame boundaries for the receiver.</li>
+        <li><strong>Physical Addressing (MAC):</strong> Adds the sender's and receiver's MAC (Media Access Control) addresses to each frame for local delivery within the network.</li>
+        <li><strong>Error Control:</strong> Detects (and sometimes corrects) errors that occur during transmission using techniques like Parity, CRC, and Hamming Code. Uses ARQ protocols for retransmission.</li>
+        <li><strong>Flow Control:</strong> Ensures the sender does not transmit faster than the receiver can process. Prevents buffer overflow at the receiver using Stop-and-Wait or Sliding Window protocols.</li>
+        <li><strong>Access Control:</strong> When multiple devices share the same medium, DLL decides which device can transmit at a given time using protocols like CSMA/CD (Ethernet).</li>
+      </ul>
+      <p>Devices at DLL: <strong>Switch, Bridge, NIC</strong>. Protocol example: <strong>Ethernet</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Error Detection and Correction techniques. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Errors occur during transmission due to noise, attenuation, or distortion. Techniques to handle errors:</p>
+      <p><strong>Error Detection Techniques:</strong></p>
+      <ul>
+        <li><strong>Parity Bit:</strong> Adds one extra bit to make total 1s even or odd. Sender adds parity bit; receiver checks parity. Simple but detects only single-bit errors.</li>
+        <li><strong>CRC (Cyclic Redundancy Check):</strong> Treats data as a binary polynomial, divides by a generator polynomial, and appends remainder as CRC. Receiver divides received data — zero remainder = no error. Very powerful — detects burst errors. Used in Ethernet, Wi-Fi, USB.</li>
+      </ul>
+      <p><strong>Error Correction Technique:</strong></p>
+      <ul>
+        <li><strong>Hamming Code:</strong> Adds redundant parity bits at positions that are powers of 2 (1, 2, 4, 8...). Each parity bit covers specific data bits. If an error occurs, the combination of failed parity checks points to the exact bit position — which can then be flipped to correct the error. Can detect 2-bit errors and correct 1-bit errors.</li>
+      </ul>
+      <table>
+        <tr><th>Technique</th><th>Type</th><th>Detects</th><th>Corrects</th></tr>
+        <tr><td>Parity Bit</td><td>Detection</td><td>Single-bit</td><td>No</td></tr>
+        <tr><td>CRC</td><td>Detection</td><td>Burst errors</td><td>No</td></tr>
+        <tr><td>Hamming Code</td><td>Correction</td><td>2-bit</td><td>1-bit</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Routing Algorithms. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Routing algorithms determine the best path for data packets to travel from source to destination in a network.</p>
+      <ul>
+        <li><strong>Shortest Path Algorithm (Dijkstra's):</strong> Finds the path with minimum cost (distance/hops) between source and destination. Builds a graph of the network and calculates shortest routes to all nodes. Used as the base for Link State routing.</li>
+        <li><strong>Flooding:</strong> Every incoming packet is sent out on all outgoing links except the one it arrived on. Guarantees delivery but generates massive duplicate traffic. Used in military networks where reliability is critical.</li>
+        <li><strong>Distance Vector Routing:</strong> Each router maintains a table (vector) of distances to all other routers. Routers share their tables with neighbors periodically. Uses Bellman-Ford algorithm. Example: RIP protocol. Disadvantage: Slow convergence, count-to-infinity problem.</li>
+        <li><strong>Link State Routing:</strong> Each router floods the network with information about its direct links (Link State Packets). Every router builds a complete map of the network, then runs Dijkstra's algorithm locally. Example: OSPF protocol. Advantage: Faster convergence, more accurate. Disadvantage: Uses more memory and bandwidth.</li>
+        <li><strong>Hierarchical Routing:</strong> Network is divided into regions. Routers only know detailed information about their own region and summary information about other regions. Highly scalable — used in the Internet (BGP between autonomous systems).</li>
+      </ul>
+      <table>
+        <tr><th>Algorithm</th><th>Protocol</th><th>Knowledge</th><th>Convergence</th></tr>
+        <tr><td>Distance Vector</td><td>RIP</td><td>Neighbors only</td><td>Slow</td></tr>
+        <tr><td>Link State</td><td>OSPF</td><td>Full topology</td><td>Fast</td></tr>
+        <tr><td>Flooding</td><td>—</td><td>None needed</td><td>Instant</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Explain Congestion and its factors.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>Congestion</strong> occurs in a network when the volume of data (traffic) exceeds the capacity of the network to handle it, resulting in packet delay, dropped packets, and reduced performance.</p>
+      <p><strong>Analogy:</strong> Like a traffic jam on a highway — too many cars (packets) for the road (network) to handle.</p>
+      <p><strong>Factors causing Congestion:</strong></p>
+      <ul>
+        <li><strong>Insufficient Bandwidth:</strong> Network links with low capacity cannot handle high data volumes.</li>
+        <li><strong>Slow Routers:</strong> If routers process packets slowly, queues build up causing delay.</li>
+        <li><strong>Buffer Overflow:</strong> When a router's buffer (queue) is full, new arriving packets are dropped.</li>
+        <li><strong>Bursty Traffic:</strong> Sudden spikes in traffic (e.g., everyone downloads at same time) exceed capacity.</li>
+        <li><strong>Retransmissions:</strong> When packets are lost due to congestion, senders retransmit — adding MORE traffic and worsening the problem.</li>
+      </ul>
+      <p><strong>Congestion Control Methods:</strong></p>
+      <ul>
+        <li><strong>Leaky Bucket:</strong> Limits output rate to a constant value</li>
+        <li><strong>Token Bucket:</strong> Allows controlled burst traffic</li>
+        <li><strong>Choke Packets:</strong> Congested router sends warning to source to slow down</li>
+        <li><strong>Load Shedding:</strong> Dropping packets when buffers are full</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+
+<!-- UNIT 4: TCP vs UDP -->
+<div id="u4-transport" class="section">
+  <div class="unit-header"><div class="unit-num u4">4</div><div class="unit-header-text"><h2>TCP vs UDP — Transport Layer</h2><p>🔥 Most Expected Comparison!</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">TCP Protocol — Complete Explanation <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="info-box"><strong>Real-Life Example:</strong> TCP = Registered Post (you get acknowledgement, guaranteed delivery, in order). UDP = Normal Post (fast, no tracking, may be lost).</div>
+      <table>
+        <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+        <tr><td>Full Form</td><td>Transmission Control Protocol</td><td>User Datagram Protocol</td></tr>
+        <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+        <tr><td>Reliability</td><td>Reliable — guarantees delivery</td><td>Unreliable — no guarantee</td></tr>
+        <tr><td>Ordering</td><td>In-order delivery</td><td>No ordering</td></tr>
+        <tr><td>Speed</td><td>Slower (due to overhead)</td><td>Faster</td></tr>
+        <tr><td>Error Check</td><td>Yes</td><td>Minimal</td></tr>
+        <tr><td>Flow Control</td><td>Yes (sliding window)</td><td>No</td></tr>
+        <tr><td>Header Size</td><td>20 bytes</td><td>8 bytes</td></tr>
+        <tr><td>Use Case</td><td>HTTP, Email, FTP</td><td>Video streaming, Gaming, DNS</td></tr>
+      </table>
+      <div class="section-tag">TCP 3-Way Handshake</div>
+      <div class="diagram-box"><div class="diagram-title">TCP Connection Setup</div>Client                    Server
+  │                            │
+  │────── SYN ────────────────→│  Step 1: Client says "hello"
+  │←───── SYN+ACK ─────────────│  Step 2: Server says "hello back"
+  │────── ACK ────────────────→│  Step 3: Client confirms
+  │                            │
+  │     [Connection Established]│</div>
+      <div class="answer-box">
+        <div class="label">✅ Perfect 5-Mark Answer — TCP vs UDP</div>
+        <p>The Transport layer provides end-to-end communication. Two main protocols:</p>
+        <p><strong>TCP (Transmission Control Protocol):</strong></p>
+        <ul>
+          <li>Connection-oriented: uses 3-way handshake (SYN, SYN+ACK, ACK) before data transfer</li>
+          <li>Reliable: guarantees all packets arrive correctly and in order</li>
+          <li>Flow control using sliding window; congestion control</li>
+          <li>Header: 20 bytes. Used for HTTP, HTTPS, FTP, Email</li>
+        </ul>
+        <p><strong>UDP (User Datagram Protocol):</strong></p>
+        <ul>
+          <li>Connectionless: no setup required — just send data</li>
+          <li>Unreliable: no guarantee of delivery or ordering</li>
+          <li>No flow control. Header: only 8 bytes — very lightweight</li>
+          <li>Used for Video streaming, DNS, VoIP, online gaming</li>
+        </ul>
+        <p>Choice depends on need: use TCP when accuracy matters, UDP when speed matters.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QoS ALGORITHMS -->
+<div id="u4-qos" class="section">
+  <div class="unit-header"><div class="unit-num u4">4</div><div class="unit-header-text"><h2>QoS Algorithms</h2><p>Leaky Bucket & Token Bucket</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Leaky Bucket & Token Bucket Algorithm <span class="prob-badge medium">Medium</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="section-tag">Leaky Bucket Algorithm</div>
+      <p>Like a bucket with a hole at bottom. No matter how fast water (data) enters, it drips out at a constant rate. Used for <strong>traffic shaping</strong> — smooths bursty traffic into constant stream.</p>
+      <div class="diagram-box"><div class="diagram-title">Leaky Bucket</div>  Incoming Traffic (any rate)
+          ↓ ↓ ↓ ↓ ↓ (bursty)
+    ┌──────────────────┐
+    │     BUCKET       │  (Buffer)
+    │  (capacity = n)  │
+    └─────────┬────────┘
+              │
+      Constant rate output
+          → → → → →</div>
+      <div class="section-tag">Token Bucket Algorithm</div>
+      <p>Tokens are added to a bucket at a constant rate. To send a packet, you need a token. If tokens available → send; if not → wait. Allows <strong>bursts</strong> (if tokens accumulated).</p>
+      <table>
+        <tr><th>Feature</th><th>Leaky Bucket</th><th>Token Bucket</th></tr>
+        <tr><td>Output rate</td><td>Always constant</td><td>Variable (allows bursts)</td></tr>
+        <tr><td>Bursty traffic</td><td>Discards excess</td><td>Allows bursts up to bucket size</td></tr>
+        <tr><td>Use case</td><td>Strict rate limiting</td><td>Flexible rate limiting</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p>QoS (Quality of Service) algorithms control the rate of packet transmission to ensure network performance.</p>
+        <p><strong>Leaky Bucket:</strong> Incoming packets (any rate) stored in buffer (bucket). Transmitted at constant rate. If bucket full, packets discarded. Smooths out bursty traffic. Disadvantage: inefficient for bursty legitimate traffic.</p>
+        <p><strong>Token Bucket:</strong> Tokens added to bucket at constant rate r. Each packet needs a token. If token available → send packet immediately; else → wait. Can burst up to bucket size b. More flexible than Leaky Bucket. Used in most real networks.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATION LAYER -->
+<div id="u4-app" class="section">
+  <div class="unit-header"><div class="unit-num u4">4</div><div class="unit-header-text"><h2>Application Layer</h2><p>Email, File Transfer, DNS</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Email Transmission End-to-End <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <div class="diagram-box"><div class="diagram-title">Email Transmission Process</div>Sender                                          Receiver
+[You type email]                               [Friend reads email]
+     ↓                                                ↑
+[Email Client]                              [Email Client]
+(Outlook/Gmail)                             (Outlook/Gmail)
+     ↓ SMTP                                       ↑ POP3/IMAP
+[Sender Mail Server] ──── SMTP ────→ [Receiver Mail Server]
+(smtp.gmail.com)                          (smtp.yahoo.com)</div>
+      <p><strong>Protocols used:</strong></p>
+      <ul>
+        <li><strong>SMTP</strong> (Simple Mail Transfer Protocol) — sends email from client to server and between servers (port 25)</li>
+        <li><strong>POP3</strong> (Post Office Protocol) — downloads email from server to client (port 110)</li>
+        <li><strong>IMAP</strong> (Internet Message Access Protocol) — reads email on server without downloading (port 143)</li>
+      </ul>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer — Email Transmission</div>
+        <p>Email transmission involves the following steps:</p>
+        <ol>
+          <li>User composes email in email client (Gmail, Outlook).</li>
+          <li>Email client uses <strong>SMTP</strong> to send message to sender's mail server.</li>
+          <li>Sender's mail server uses <strong>DNS</strong> to find receiver's mail server address.</li>
+          <li>Sender's server transfers email to receiver's server using <strong>SMTP</strong>.</li>
+          <li>Receiver's email client retrieves email using <strong>POP3</strong> (downloads) or <strong>IMAP</strong> (reads on server).</li>
+        </ol>
+        <p>SMTP is push protocol (sending); POP3/IMAP are pull protocols (receiving).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCKETS -->
+<div id="u4-socket" class="section">
+  <div class="unit-header"><div class="unit-num u4">4</div><div class="unit-header-text"><h2>Socket Programming</h2><p>What is Socket? Types of Sockets</p></div></div>
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggle(this)">
+      <span class="topic-title">Sockets — Definition, Types, Uses <span class="prob-badge high">High Chance</span></span>
+      <span class="topic-arrow">▼</span>
+    </div>
+    <div class="topic-body">
+      <p>A <strong>Socket</strong> is an endpoint for communication between two programs running on a network. Think of a socket like a telephone — you need a phone on both ends to make a call.</p>
+      <div class="info-box"><strong>Real-Life:</strong> When you visit facebook.com, your browser creates a socket connecting to Facebook's server socket. Data flows through this socket connection.</div>
+      <div class="section-tag">Socket = IP Address + Port Number</div>
+      <p>Example: 192.168.1.1:80 (IP:Port) uniquely identifies a socket on a network.</p>
+      <div class="section-tag">Types of Sockets</div>
+      <table>
+        <tr><th>Type</th><th>Protocol</th><th>Feature</th><th>Use</th></tr>
+        <tr><td><strong>Stream Socket</strong></td><td>TCP</td><td>Reliable, connection-oriented</td><td>Web, Email, FTP</td></tr>
+        <tr><td><strong>Datagram Socket</strong></td><td>UDP</td><td>Unreliable, connectionless</td><td>Video streaming, DNS</td></tr>
+        <tr><td><strong>Raw Socket</strong></td><td>IP/ICMP</td><td>Low-level access</td><td>Network tools (ping)</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="label">✅ 5-Mark Answer</div>
+        <p>A <strong>socket</strong> is a software interface that provides a communication endpoint between two processes over a network. It is defined by a combination of IP address and port number.</p>
+        <p><strong>Types of Sockets:</strong></p>
+        <ul>
+          <li><strong>Stream Socket (SOCK_STREAM):</strong> Uses TCP. Provides reliable, ordered, connection-oriented communication. Used for HTTP, FTP, Email.</li>
+          <li><strong>Datagram Socket (SOCK_DGRAM):</strong> Uses UDP. Connectionless, fast but unreliable. Used for video streaming, DNS queries, gaming.</li>
+          <li><strong>Raw Socket:</strong> Provides access to lower-level protocols. Used by network diagnostic tools like ping (ICMP).</li>
+        </ul>
+        <p>Socket communication involves: socket() → bind() → listen() → accept() → send/recv() → close().</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 4 QUESTION BANK WITH ANSWERS -->
+<div id="u4-qbank" class="section">
+  <div class="unit-header"><div class="unit-num u4">4</div><div class="unit-header-text"><h2>Unit 4 — Question Bank with Answers</h2><p>Click any question to see the full answer</p></div></div>
+
+  <div class="section-tag" style="margin-bottom:10px;">📝 Very Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. What is TCP?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>TCP (Transmission Control Protocol)</strong> is a connection-oriented, reliable Transport Layer protocol. It guarantees that all data sent from sender reaches the receiver correctly, in the right order, without duplication.</p><ul><li>Uses 3-way handshake (SYN → SYN+ACK → ACK) to establish connection</li><li>Header size: 20 bytes</li><li>Provides error control, flow control, congestion control</li><li>Used by: HTTP, HTTPS, FTP, SMTP (email), SSH</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. What is UDP?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>UDP (User Datagram Protocol)</strong> is a connectionless, unreliable Transport Layer protocol. It sends data without establishing a connection and without guaranteeing delivery, order, or error correction.</p><ul><li>No connection setup — just send data directly</li><li>Header size: only 8 bytes (very lightweight)</li><li>No flow control or congestion control</li><li>Faster than TCP due to no overhead</li><li>Used by: Video streaming, DNS, VoIP, online gaming, DHCP</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. What is Socket?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p>A <strong>Socket</strong> is a software endpoint that provides a communication interface between two programs running on a network. It is defined by a combination of an IP address and a port number.</p><ul><li>Socket = IP Address + Port Number (e.g., 192.168.1.1:80)</li><li>Acts as a door through which an application can send and receive data</li><li>Example: When you visit a website, your browser creates a socket to the web server's socket</li><li>Two types: Stream Socket (TCP) and Datagram Socket (UDP)</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Define QoS.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>QoS (Quality of Service)</strong> refers to the ability of a network to provide different levels of priority to different types of network traffic, ensuring reliable performance for critical applications like voice and video.</p><ul><li>QoS parameters: Bandwidth, Delay (Latency), Jitter, Packet Loss</li><li>Ensures video calls don't stutter, VoIP calls are clear</li><li>Techniques: Leaky Bucket, Token Bucket, Traffic Shaping</li><li>Example: Your router gives priority to video streaming over file downloads</li></ul></div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. What is Email?</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div><p><strong>Email (Electronic Mail)</strong> is an application layer service that allows users to compose, send, receive, and store messages electronically over a computer network.</p><ul><li><strong>SMTP</strong> — used to SEND email (port 25)</li><li><strong>POP3</strong> — used to DOWNLOAD and read email (port 110)</li><li><strong>IMAP</strong> — used to READ email on server without downloading (port 143)</li><li>Email consists of: Header (To, From, Subject, Date) and Body (message content)</li><li>Attachments can include files, images, documents</li></ul></div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📋 Short Answer Questions</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain Services of Transport Layer.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>The <strong>Transport Layer</strong> (Layer 4) provides end-to-end communication services between application processes. Its key services are:</p>
+      <ul>
+        <li><strong>Segmentation and Reassembly:</strong> Breaks large data into smaller segments for transmission; reassembles them at the destination.</li>
+        <li><strong>Connection Management:</strong> Establishes, maintains, and terminates connections (TCP uses 3-way handshake).</li>
+        <li><strong>Reliable Delivery:</strong> Ensures all data arrives correctly using acknowledgements and retransmission (TCP only).</li>
+        <li><strong>Flow Control:</strong> Controls the rate of data transfer so the receiver isn't overwhelmed.</li>
+        <li><strong>Error Control:</strong> Detects and retransmits corrupted or lost segments.</li>
+        <li><strong>Multiplexing/Demultiplexing:</strong> Multiple applications can use the network simultaneously using port numbers to distinguish them.</li>
+        <li><strong>Congestion Control:</strong> Adjusts sending rate when the network is congested.</li>
+      </ul>
+      <p>Protocols: <strong>TCP</strong> (reliable, connection-oriented) and <strong>UDP</strong> (fast, connectionless).</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Differentiate TCP and UDP.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <table>
+        <tr><th>Feature</th><th>TCP</th><th>UDP</th></tr>
+        <tr><td>Full Form</td><td>Transmission Control Protocol</td><td>User Datagram Protocol</td></tr>
+        <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+        <tr><td>Reliability</td><td>Reliable — guarantees delivery</td><td>Unreliable — no guarantee</td></tr>
+        <tr><td>Ordering</td><td>In-order delivery</td><td>No ordering guarantee</td></tr>
+        <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+        <tr><td>Header</td><td>20 bytes</td><td>8 bytes</td></tr>
+        <tr><td>Flow Control</td><td>Yes (sliding window)</td><td>No</td></tr>
+        <tr><td>Error Control</td><td>Yes (ACK + retransmit)</td><td>Minimal (checksum only)</td></tr>
+        <tr><td>Use Case</td><td>HTTP, FTP, Email, SSH</td><td>DNS, Video, VoIP, Gaming</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain Leaky Bucket Algorithm.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>The <strong>Leaky Bucket Algorithm</strong> is a traffic shaping technique used to control the rate of data transmission in a network and prevent congestion.</p>
+      <div class="diagram-box"><div class="diagram-title">Leaky Bucket</div>Incoming packets (any rate) → [  BUCKET/BUFFER  ] → Output (constant rate)
+                              If bucket is FULL → packets DROPPED</div>
+      <p><strong>How it works:</strong></p>
+      <ul>
+        <li>Incoming packets (at any rate) are placed into a bucket (buffer)</li>
+        <li>Packets leak out of the bucket at a CONSTANT, fixed rate regardless of input</li>
+        <li>If the bucket overflows (buffer full), excess packets are DROPPED</li>
+      </ul>
+      <p><strong>Advantage:</strong> Converts bursty/irregular traffic into smooth, constant output. Prevents congestion.</p>
+      <p><strong>Disadvantage:</strong> Cannot handle legitimate burst traffic — even if the network is free, it cannot send faster than the fixed rate. Inflexible.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Token Bucket Algorithm.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p>The <strong>Token Bucket Algorithm</strong> is a more flexible traffic shaping technique. Tokens are added to a bucket at a constant rate. To send a packet, the sender must take one token from the bucket. If there are no tokens, the sender must wait.</p>
+      <div class="diagram-box"><div class="diagram-title">Token Bucket</div>Token source → [TOKEN BUCKET (max size b)] → Packet sent (needs 1 token)
+              (rate = r tokens/sec)     → If no tokens → WAIT</div>
+      <p><strong>How it works:</strong></p>
+      <ul>
+        <li>Tokens are generated at a constant rate r (tokens/second)</li>
+        <li>Bucket can hold maximum b tokens</li>
+        <li>To send a packet, remove one token from the bucket</li>
+        <li>If tokens are available, packets can be sent — even in bursts (up to bucket size b)</li>
+        <li>If no tokens → sender must wait</li>
+      </ul>
+      <p><strong>Advantage over Leaky Bucket:</strong> Allows controlled burst traffic — if tokens have accumulated, sender can transmit at higher rate temporarily. More flexible and realistic.</p>
+      <p><strong>Used in:</strong> Most real-world QoS systems, internet service provider traffic shaping.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Explain File Transfer Service.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Answer</div>
+      <p><strong>File Transfer Service</strong> is an Application Layer service that enables users to transfer files between computers on a network. The standard protocol is <strong>FTP (File Transfer Protocol)</strong>.</p>
+      <p><strong>Working of FTP:</strong></p>
+      <ul>
+        <li>FTP uses two connections: <strong>Control Connection (port 21)</strong> for commands and <strong>Data Connection (port 20)</strong> for actual file transfer.</li>
+        <li>Client connects to FTP server and authenticates (username/password)</li>
+        <li>Client can upload (PUT) or download (GET) files</li>
+        <li>Works over TCP — reliable file transfer</li>
+      </ul>
+      <p><strong>Other file transfer methods:</strong></p>
+      <ul>
+        <li><strong>SFTP</strong> (Secure FTP) — encrypted file transfer</li>
+        <li><strong>FTAM</strong> (File Transfer, Access and Management) — OSI standard for file transfer including remote access and management</li>
+        <li><strong>HTTP/HTTPS</strong> — also used to transfer files via web browsers</li>
+      </ul>
+      <p>FTAM (part of OSI Application Layer) provides three services: File Transfer (copy files), File Access (access parts of a remote file), and File Management (rename, delete remote files).</p>
+    </div></div>
+  </div>
+
+  <div class="section-tag" style="margin-top:24px;margin-bottom:10px;">📖 Long Answer Questions (5 marks)</div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q1. Explain TCP protocol. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>TCP (Transmission Control Protocol)</strong> is a connection-oriented, reliable Transport Layer protocol that provides guaranteed end-to-end data delivery.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li><strong>Connection-Oriented:</strong> A connection must be established using the 3-way handshake before data transfer.</li>
+        <li><strong>Reliable:</strong> Every segment must be acknowledged. Lost or corrupted segments are retransmitted.</li>
+        <li><strong>Ordered Delivery:</strong> Sequence numbers ensure data is reassembled in the correct order.</li>
+        <li><strong>Flow Control:</strong> Sliding window mechanism controls how much data can be sent before receiving an ACK.</li>
+        <li><strong>Congestion Control:</strong> Reduces sending rate when network is congested (slow start, congestion avoidance).</li>
+        <li><strong>Full Duplex:</strong> Data can flow in both directions simultaneously.</li>
+      </ul>
+      <p><strong>3-Way Handshake (Connection Establishment):</strong></p>
+      <div class="diagram-box"><div class="diagram-title">TCP 3-Way Handshake</div>Client                    Server
+  |--- SYN (seq=x) -------->|  "I want to connect"
+  |<-- SYN+ACK (seq=y,ack=x+1)--|  "OK, connect"
+  |--- ACK (ack=y+1) ------>|  "Confirmed"
+  |    [Data Transfer]      |</div>
+      <p><strong>Connection Termination:</strong> Uses 4-way handshake (FIN, ACK, FIN, ACK).</p>
+      <p><strong>Applications:</strong> HTTP (web browsing), HTTPS, FTP (file transfer), SMTP (email), SSH.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q2. Explain UDP protocol.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p><strong>UDP (User Datagram Protocol)</strong> is a connectionless, unreliable Transport Layer protocol that provides fast data transmission without the overhead of connection management.</p>
+      <p><strong>Key Features:</strong></p>
+      <ul>
+        <li><strong>Connectionless:</strong> No connection setup needed — data is sent directly as datagrams.</li>
+        <li><strong>Unreliable:</strong> No guarantee that packets are delivered, no ACK mechanism.</li>
+        <li><strong>No Ordering:</strong> Packets may arrive out of order — no sequence numbers.</li>
+        <li><strong>Low Overhead:</strong> Header is only 8 bytes (vs TCP's 20 bytes) — very lightweight.</li>
+        <li><strong>Fast:</strong> No handshaking, no waiting for ACK — ideal for real-time applications.</li>
+        <li><strong>Supports Broadcasting:</strong> Can send data to multiple receivers simultaneously.</li>
+      </ul>
+      <p><strong>UDP Header Fields:</strong> Source Port, Destination Port, Length, Checksum (only 4 fields × 2 bytes = 8 bytes total).</p>
+      <p><strong>When to use UDP:</strong></p>
+      <ul>
+        <li>When speed matters more than reliability</li>
+        <li>When occasional packet loss is acceptable (video/audio)</li>
+        <li>Real-time applications: Video streaming (YouTube), VoIP (WhatsApp calls), Online gaming, DNS, DHCP, TFTP</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q3. Explain end-to-end Email transmission. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>Email transmission involves the following complete process from sender to receiver:</p>
+      <div class="diagram-box"><div class="diagram-title">Email Transmission — Full Process</div>[Sender's Email Client] --SMTP--> [Sender's Mail Server]
+                                          |
+                                      DNS lookup
+                                          |
+                                          v
+                               [Receiver's Mail Server]
+                                          |
+                                    [Mailbox stored]
+                                          |
+[Receiver's Email Client] <--POP3/IMAP-- [Server]</div>
+      <p><strong>Step-by-step process:</strong></p>
+      <ol>
+        <li><strong>Composition:</strong> Sender writes email in their email client (Gmail, Outlook, Thunderbird).</li>
+        <li><strong>Submission (SMTP):</strong> Email client uses SMTP (port 587 or 25) to send the email to the sender's outgoing mail server.</li>
+        <li><strong>DNS Lookup:</strong> Sender's mail server looks up the receiver's mail server address using DNS MX (Mail Exchange) records.</li>
+        <li><strong>Server-to-Server Transfer (SMTP):</strong> Sender's mail server connects to receiver's mail server using SMTP and delivers the message.</li>
+        <li><strong>Storage:</strong> Receiver's mail server stores the email in the recipient's mailbox.</li>
+        <li><strong>Retrieval:</strong> Receiver's email client fetches the email using POP3 (downloads to local device) or IMAP (reads directly from server without downloading).</li>
+      </ol>
+      <p><strong>Key protocols:</strong> SMTP (send), POP3 (download), IMAP (server-side access), DNS (server discovery).</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q4. Explain Application Layer services.</span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>The <strong>Application Layer</strong> is the topmost layer (Layer 7) of the OSI model and Layer 4 of TCP/IP. It provides services directly to end users and applications.</p>
+      <p><strong>Key Services:</strong></p>
+      <ul>
+        <li><strong>File Transfer (FTP):</strong> Allows users to transfer files between computers. FTP uses port 20 (data) and 21 (control). Supports upload and download of files over TCP connection.</li>
+        <li><strong>Email (SMTP/POP3/IMAP):</strong> Electronic mail service. SMTP sends mail (port 25), POP3 downloads mail (port 110), IMAP reads mail on server (port 143).</li>
+        <li><strong>Web Browsing (HTTP/HTTPS):</strong> HTTP (port 80) transfers web pages. HTTPS (port 443) is the secure version with SSL/TLS encryption.</li>
+        <li><strong>DNS (Domain Name System):</strong> Translates human-readable domain names (google.com) into IP addresses (142.250.182.14). Uses port 53.</li>
+        <li><strong>Virtual Terminal (Telnet/SSH):</strong> Allows remote login to another computer. Telnet (port 23) is insecure; SSH (port 22) is secure version.</li>
+        <li><strong>DHCP:</strong> Automatically assigns IP addresses, subnet mask, and gateway to devices on a network.</li>
+      </ul>
+      <p>The Application Layer interacts directly with the user, making all network services accessible through familiar interfaces.</p>
+    </div></div>
+  </div>
+
+  <div class="topic-card"><div class="topic-header" onclick="toggle(this)"><span class="topic-title">Q5. Explain role and types of Sockets. <span class="prob-badge high">🔥 HOT</span></span><span class="topic-arrow">▼</span></div>
+    <div class="topic-body"><div class="answer-box"><div class="label">✅ Complete 5-Mark Answer</div>
+      <p>A <strong>Socket</strong> is a software abstraction that represents one endpoint of a two-way communication link between two programs running on a network. It is identified by an IP address and port number combination.</p>
+      <p><strong>Role of Sockets:</strong></p>
+      <ul>
+        <li>Provides a standard interface (API) for network communication in applications</li>
+        <li>Allows any programming language (Python, Java, C) to communicate over a network using the same socket system calls</li>
+        <li>Separates application logic from low-level network details</li>
+        <li>Common socket system calls: socket(), bind(), listen(), accept(), connect(), send(), recv(), close()</li>
+      </ul>
+      <p><strong>Types of Sockets:</strong></p>
+      <ul>
+        <li><strong>Stream Socket (SOCK_STREAM):</strong> Uses TCP. Provides reliable, connection-oriented, ordered communication. Used for web (HTTP), email (SMTP), file transfer (FTP).</li>
+        <li><strong>Datagram Socket (SOCK_DGRAM):</strong> Uses UDP. Connectionless, faster but unreliable. Used for DNS, video streaming, VoIP, gaming.</li>
+        <li><strong>Raw Socket (SOCK_RAW):</strong> Bypasses Transport layer. Provides direct access to IP and ICMP protocols. Used by network diagnostic tools like ping and traceroute.</li>
+      </ul>
+      <div class="diagram-box"><div class="diagram-title">Socket Communication Flow</div>Server: socket()→bind()→listen()→accept()→recv()/send()→close()
+Client: socket()→connect()→send()/recv()→close()</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- MCQ SECTION -->
+<div id="mcq-all" class="section">
+  <div class="unit-header"><div class="unit-num u1">?</div><div class="unit-header-text"><h2>MCQ Practice — All Units</h2><p>Click any option to check answer</p></div></div>
+  <div id="mcq-container"></div>
+</div>
+
+<!-- TOP 20 QUESTIONS -->
+<div id="top20" class="section">
+  <div class="hero-card">
+    <div class="hero-badge">⭐ Most Expected</div>
+    <h2>Top 20 Most Expected Questions</h2>
+    <p>Based on syllabus analysis, question bank patterns, and exam importance.</p>
+  </div>
+  <div id="top20-list"></div>
+</div>
+
+<!-- ONE DAY REVISION -->
+<div id="revision" class="section">
+  <div class="hero-card">
+    <div class="hero-badge">⚡ Last Day</div>
+    <h2>One-Day Revision Notes</h2>
+    <p>Read this the night before your exam. Cover ALL key points in 2-3 hours.</p>
+  </div>
+  <div id="revision-content"></div>
+</div>
+
+<!-- PREDICTED PAPER -->
+<div id="predicted" class="section">
+  <div class="hero-card">
+    <div class="hero-badge">📋 Predicted</div>
+    <h2>Predicted Exam Paper</h2>
+    <p>Based on syllabus coverage and question bank analysis — C4461C2</p>
+  </div>
+  <div id="predicted-content"></div>
+</div>
+
+  </div>
+</div>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<script>
+// Navigation
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+  const navItem = document.querySelector(`[onclick="show('${id}')"]`);
+  if(navItem) navItem.classList.add('active');
+  const titles = {home:'Dashboard','u1-intro':'Networks Intro','u1-osi':'OSI Model','u1-tcpip':'TCP/IP Model','u1-compare':'OSI vs TCP/IP','u1-qbank':'Unit 1 Q Bank','u2-devices':'Networking Devices','u2-topo':'Topologies','u2-switching':'Switching','u2-mux':'Multiplexing','u2-qbank':'Unit 2 Q Bank','u3-media':'Transmission Media','u3-dll':'Data Link Layer','u3-error':'Error Detection','u3-routing':'Routing','u3-qbank':'Unit 3 Q Bank','u4-transport':'TCP vs UDP','u4-qos':'QoS Algorithms','u4-app':'Application Layer','u4-socket':'Sockets','u4-qbank':'Unit 4 Q Bank','mcq-all':'MCQ Practice','top20':'Top 20 Questions','revision':'One-Day Revision','predicted':'Predicted Paper'};
+  document.getElementById('topbar-title').textContent = titles[id]||id;
+  window.scrollTo(0,0);
+}
+
+function toggle(header){
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.topic-arrow');
+  body.classList.toggle('open');
+  arrow.style.transform = body.classList.contains('open') ? 'rotate(180deg)':'rotate(0)';
+}
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('hidden');
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progress-fill').style.width = pct+'%';
+});
+
+// MCQ DATA
+const mcqs = [
+  {u:'Unit 1',q:'What does OSI stand for?',opts:['Open Systems Interconnection','Open Software Interface','Operating System Interface','Open Standard Interface'],ans:0,exp:'OSI = Open Systems Interconnection, a 7-layer reference model by ISO.'},
+  {u:'Unit 1',q:'How many layers does the OSI model have?',opts:['4','5','6','7'],ans:3,exp:'OSI model has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.'},
+  {u:'Unit 1',q:'Which layer of OSI model handles routing?',opts:['Physical','Data Link','Network','Transport'],ans:2,exp:'Network Layer (Layer 3) handles logical addressing and routing using IP addresses.'},
+  {u:'Unit 1',q:'TCP/IP model has how many layers?',opts:['3','4','5','7'],ans:1,exp:'TCP/IP model has 4 layers: Network Access, Internet, Transport, Application.'},
+  {u:'Unit 1',q:'Which protocol is used at the Internet layer of TCP/IP?',opts:['TCP','UDP','IP','HTTP'],ans:2,exp:'IP (Internet Protocol) operates at the Internet layer, handling addressing and routing.'},
+  {u:'Unit 1',q:'Which of the following is a WAN?',opts:['College LAN','Office network','Internet','Building network'],ans:2,exp:'The Internet is the most common WAN, spanning the entire globe.'},
+  {u:'Unit 1',q:'What is the full form of LAN?',opts:['Large Area Network','Local Area Network','Long Area Network','Light Area Network'],ans:1,exp:'LAN = Local Area Network — covers small area like office or building.'},
+  {u:'Unit 1',q:'Which layer provides encryption and compression?',opts:['Session','Presentation','Transport','Application'],ans:1,exp:'Presentation Layer (Layer 6) handles data formatting, encryption, and compression.'},
+  {u:'Unit 2',q:'Which device operates at the Physical layer?',opts:['Switch','Router','Hub','Bridge'],ans:2,exp:'Hub operates at Physical Layer (Layer 1) — it simply broadcasts signals to all ports.'},
+  {u:'Unit 2',q:'What does a switch use to forward frames?',opts:['IP address','MAC address','Port number','URL'],ans:1,exp:'Switch uses MAC address table to forward frames to the correct port only.'},
+  {u:'Unit 2',q:'Which device connects two different networks?',opts:['Hub','Switch','Bridge','Router'],ans:3,exp:'Router connects different networks using IP addresses — it routes packets between networks.'},
+  {u:'Unit 2',q:'In Star topology, all devices connect to:',opts:['Each other','A bus','A central hub/switch','Ring'],ans:2,exp:'Star topology has all devices connected to a central hub or switch.'},
+  {u:'Unit 2',q:'Which multiplexing uses different frequencies?',opts:['TDM','WDM','FDM','PDM'],ans:2,exp:'FDM (Frequency Division Multiplexing) assigns different frequency bands to different channels.'},
+  {u:'Unit 2',q:'Packet switching is used in:',opts:['Telephone calls','Internet','Cable TV','Radio'],ans:1,exp:'Internet uses packet switching — data broken into packets that travel independently.'},
+  {u:'Unit 2',q:'Which topology has a single backbone cable?',opts:['Star','Ring','Bus','Tree'],ans:2,exp:'Bus topology uses a single shared backbone cable for all devices.'},
+  {u:'Unit 2',q:'SD-WAN stands for:',opts:['Software-Defined WAN','System-Driven WAN','Structured-Data WAN','Speed-Data WAN'],ans:0,exp:'SD-WAN = Software-Defined Wide Area Network — uses software to manage WAN connections.'},
+  {u:'Unit 3',q:'Which medium has the highest bandwidth?',opts:['Twisted pair','Coaxial cable','Optical fiber','Wi-Fi'],ans:2,exp:'Optical fiber transmits light — provides highest bandwidth, lowest loss, immune to interference.'},
+  {u:'Unit 3',q:'CRC stands for:',opts:['Cyclic Redundancy Check','Cyclic Retry Count','Circular Repeat Code','Cyclic Redundancy Code'],ans:0,exp:'CRC = Cyclic Redundancy Check — a powerful error detection technique.'},
+  {u:'Unit 3',q:'Hamming code can:',opts:['Only detect errors','Only correct errors','Detect and correct single-bit errors','None of these'],ans:2,exp:'Hamming code can detect 2-bit errors and correct single-bit errors.'},
+  {u:'Unit 3',q:'In Stop and Wait ARQ, sender sends:',opts:['All frames at once','One frame then waits for ACK','Two frames at a time','Frames without waiting'],ans:1,exp:'Stop and Wait: sender sends ONE frame, stops, waits for ACK before sending next.'},
+  {u:'Unit 3',q:'Which routing algorithm uses Dijkstra?',opts:['Distance Vector','Link State','Flooding','RIP'],ans:1,exp:'Link State routing uses Dijkstras shortest path algorithm on complete network topology.'},
+  {u:'Unit 3',q:'RIP protocol uses which routing?',opts:['Link State','Flooding','Distance Vector','Hierarchical'],ans:2,exp:'RIP (Routing Information Protocol) uses Distance Vector routing algorithm.'},
+  {u:'Unit 3',q:'Parity bit can detect:',opts:['All errors','Burst errors','Single-bit errors','No errors'],ans:2,exp:'Parity bit only detects single-bit errors. It cannot detect even-number of bit errors.'},
+  {u:'Unit 3',q:'Optical fiber is immune to:',opts:['Physical damage','Electromagnetic interference','Bending','Water'],ans:1,exp:'Optical fiber uses light — completely immune to electromagnetic interference (EMI).'},
+  {u:'Unit 4',q:'TCP is:',opts:['Connectionless and unreliable','Connection-oriented and reliable','Connectionless and reliable','Connection-oriented and unreliable'],ans:1,exp:'TCP is connection-oriented (3-way handshake) and reliable (guarantees delivery).'},
+  {u:'Unit 4',q:'UDP header size is:',opts:['20 bytes','8 bytes','16 bytes','4 bytes'],ans:1,exp:'UDP header is only 8 bytes (source port, destination port, length, checksum) — very lightweight.'},
+  {u:'Unit 4',q:'Which protocol is used to SEND email?',opts:['POP3','IMAP','SMTP','FTP'],ans:2,exp:'SMTP (Simple Mail Transfer Protocol) is used to SEND emails. POP3/IMAP are for receiving.'},
+  {u:'Unit 4',q:'A socket is identified by:',opts:['IP address only','Port number only','IP address + Port number','MAC address'],ans:2,exp:'Socket = IP address + Port number. This combination uniquely identifies a network endpoint.'},
+  {u:'Unit 4',q:'Leaky bucket algorithm provides:',opts:['Variable output rate','Constant output rate','Bursty output','No rate control'],ans:1,exp:'Leaky Bucket always outputs at a CONSTANT rate regardless of how bursty the input is.'},
+  {u:'Unit 4',q:'Which socket type uses TCP?',opts:['Datagram Socket','Raw Socket','Stream Socket','Packet Socket'],ans:2,exp:'Stream Socket (SOCK_STREAM) uses TCP for reliable, connection-oriented communication.'},
+  {u:'Unit 4',q:'DNS is used for:',opts:['Sending email','IP to MAC mapping','Domain name to IP resolution','File transfer'],ans:2,exp:'DNS (Domain Name System) resolves human-readable domain names (google.com) to IP addresses.'},
+  {u:'Unit 4',q:'Which is faster for video streaming?',opts:['TCP','UDP','Both same','Neither'],ans:1,exp:'UDP is faster — no connection setup, no ACK overhead. Acceptable packet loss in video. Used for streaming.'},
+];
+
+function buildMCQs(){
+  var container = document.getElementById('mcq-container');
+  if(!container){return;}
+  var html = '';
+  var currentUnit = '';
+  for(var i=0;i<mcqs.length;i++){
+    var m=mcqs[i];
+    if(m.u!==currentUnit){
+      currentUnit=m.u;
+      html+='<div class="section-tag" style="margin-top:24px;margin-bottom:12px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#4f8ef7;">'+m.u+'</div>';
+    }
+    var optsHtml='';
+    for(var j=0;j<m.opts.length;j++){
+      optsHtml+='<div class="mcq-opt" onclick="checkMCQ(this,'+i+','+j+')">'+String.fromCharCode(65+j)+'. '+m.opts[j]+'</div>';
+    }
+    var ansLetter=String.fromCharCode(65+m.ans);
+    html+='<div class="mcq-item" id="mcq-item-'+i+'">';
+    html+='<div class="mcq-q">Q'+(i+1)+'. '+m.q+'</div>';
+    html+='<div class="mcq-opts">'+optsHtml+'</div>';
+    html+='<div class="mcq-explanation" id="exp-'+i+'"><strong>Answer: '+ansLetter+'</strong> &mdash; '+m.exp+'</div>';
+    html+='</div>';
+  }
+  container.innerHTML=html;
+}
+
+function checkMCQ(el, qi, optIdx){
+  var item = el.closest('.mcq-item');
+  var opts = item.querySelectorAll('.mcq-opt');
+  for(var k=0;k<opts.length;k++){ opts[k].style.pointerEvents='none'; }
+  if(optIdx === mcqs[qi].ans){
+    el.classList.add('correct');
+  } else {
+    el.classList.add('wrong');
+    opts[mcqs[qi].ans].classList.add('correct');
+  }
+  var expEl = document.getElementById('exp-'+qi);
+  if(expEl){ expEl.style.display='block'; }
+}
+
+// TOP 20
+function buildTop20(){
+  const top20 = [
+    {q:'Explain OSI Reference Model with neat diagram.',u:'Unit 1',p:'high'},
+    {q:'Explain TCP/IP Reference Model in detail.',u:'Unit 1',p:'high'},
+    {q:'Compare OSI and TCP/IP Reference Models.',u:'Unit 1',p:'high'},
+    {q:'Explain Networking Devices in detail (Repeater, Hub, Switch, Router, Gateway).',u:'Unit 2',p:'high'},
+    {q:'Differentiate Hub and Switch.',u:'Unit 2',p:'high'},
+    {q:'Explain Network Topologies with advantages and disadvantages.',u:'Unit 2',p:'high'},
+    {q:'Explain Switching techniques (Circuit, Message, Packet).',u:'Unit 2',p:'high'},
+    {q:'Explain Multiplexing techniques (FDM, TDM, WDM).',u:'Unit 2',p:'medium'},
+    {q:'Explain Transmission Media with comparison.',u:'Unit 3',p:'high'},
+    {q:'Explain Error Detection and Correction techniques.',u:'Unit 3',p:'high'},
+    {q:'Explain Stop and Wait ARQ protocol.',u:'Unit 3',p:'high'},
+    {q:'What is Hamming Code? Explain with Hamming Distance.',u:'Unit 3',p:'medium'},
+    {q:'Explain Routing Algorithms (Distance Vector, Link State, Flooding).',u:'Unit 3',p:'high'},
+    {q:'Explain Congestion and its factors.',u:'Unit 3',p:'medium'},
+    {q:'Explain TCP protocol in detail.',u:'Unit 4',p:'high'},
+    {q:'Differentiate TCP and UDP.',u:'Unit 4',p:'high'},
+    {q:'Explain end-to-end Email transmission.',u:'Unit 4',p:'high'},
+    {q:'Explain role and types of Sockets.',u:'Unit 4',p:'high'},
+    {q:'Explain Leaky Bucket and Token Bucket Algorithm.',u:'Unit 4',p:'medium'},
+    {q:'Explain Application Layer services.',u:'Unit 4',p:'medium'},
+  ];
+  const container = document.getElementById('top20-list');
+  container.innerHTML = top20.map((q,i)=>`
+    <div class="top-q-item">
+      <span class="top-q-rank">${String(i+1).padStart(2,'0')}.</span>
+      <span class="top-q-text">${q.q}<br><span style="font-size:11px;color:var(--muted);">${q.u}</span></span>
+      <span class="top-q-badge"><span class="prob-badge ${q.p}">${q.p==='high'?'🔥 High':'⚡ Med'}</span></span>
+    </div>
+  `).join('');
+}
+
+// REVISION
+function buildRevision(){
+  const content = document.getElementById('revision-content');
+  content.innerHTML = `
+    <div class="revision-unit">
+      <h3>Unit 1 — Key Points</h3>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>OSI = 7 layers.</strong> Mnemonic: "Please Do Not Throw Sausage Pizza Away" (Physical→Application)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>TCP/IP = 4 layers.</strong> Network Access → Internet → Transport → Application</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>LAN</strong> = building; <strong>MAN</strong> = city; <strong>WAN</strong> = worldwide (Internet)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p>OSI = reference/conceptual; TCP/IP = practical/real Internet model</p></div>
+    </div>
+    <div class="revision-unit">
+      <h3>Unit 2 — Key Points</h3>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Hub = dumb (broadcasts ALL), Switch = smart (specific MAC)</strong></p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p>Router = Layer 3 (Network), Switch = Layer 2, Hub = Layer 1 (Physical)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Star topology</strong> = most common today; central hub/switch failure = whole network down</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>FDM</strong>=frequency, <strong>TDM</strong>=time slots, <strong>WDM</strong>=light wavelengths (fiber)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Packet switching</strong> = Internet; Circuit switching = telephone call</p></div>
+    </div>
+    <div class="revision-unit">
+      <h3>Unit 3 — Key Points</h3>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Optical fiber</strong> = fastest, immune to EMI, most expensive</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>CRC</strong> = detect burst errors; <strong>Parity</strong> = detect 1-bit; <strong>Hamming</strong> = detect+correct</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Stop & Wait ARQ</strong>: Send 1 frame → wait ACK → timeout = resend</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Distance Vector</strong> = RIP, Bellman-Ford, knows neighbors only</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Link State</strong> = OSPF, Dijkstra, knows complete topology, faster convergence</p></div>
+    </div>
+    <div class="revision-unit">
+      <h3>Unit 4 — Key Points</h3>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>TCP</strong> = reliable, connection-oriented, 20-byte header, 3-way handshake (SYN→SYN+ACK→ACK)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>UDP</strong> = fast, connectionless, 8-byte header, no guarantee → video/DNS/gaming</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Email:</strong> SMTP (send), POP3/IMAP (receive)</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Socket</strong> = IP + Port; Stream Socket=TCP, Datagram=UDP</p></div>
+      <div class="revision-point"><div class="revision-dot"></div><p><strong>Leaky Bucket</strong> = constant output; <strong>Token Bucket</strong> = allows bursts</p></div>
+    </div>
+    <div class="warn-box" style="margin-top:20px;">
+      <strong>⚡ Last 30-minute Checklist:</strong>
+      <ul style="margin-top:8px;">
+        <li>Write OSI 7 layers from memory</li>
+        <li>Write TCP/IP 4 layers with protocols</li>
+        <li>Hub vs Switch table (3 differences)</li>
+        <li>TCP vs UDP table (4 differences)</li>
+        <li>3 transmission media names + one advantage each</li>
+        <li>Draw Star/Bus topology quickly</li>
+      </ul>
+    </div>
+  `;
+}
+
+// PREDICTED PAPER
+function buildPredicted(){
+  const content = document.getElementById('predicted-content');
+  content.innerHTML = `
+    <div class="warn-box"><strong>⚠️ Note:</strong> This is a predicted paper based on syllabus and question bank analysis. Actual paper may vary. Prepare ALL topics.</div>
+    
+    <div class="answer-box" style="margin-top:16px;">
+      <div class="label">Section A — MCQs (20 Marks)</div>
+      <p>5 MCQs from each unit covering: OSI layers, TCP/IP protocols, Hub vs Switch, Transmission Media, TCP/UDP, Routing, Error Detection, Sockets. Focus on definitions and one-line differences.</p>
+    </div>
+
+    <div class="answer-box">
+      <div class="label">Section B — Unit 1 Questions (Choose 2 of 4) — 5 Marks Each</div>
+      <ol>
+        <li>Explain OSI Reference Model with neat diagram. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain TCP/IP Reference Model and compare it with OSI Model. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain components and types of Computer Networks (LAN, MAN, WAN).</li>
+        <li>Explain Protocol Hierarchy and merits/demerits of Layered Architecture.</li>
+      </ol>
+    </div>
+
+    <div class="answer-box">
+      <div class="label">Section C — Unit 2 Questions (Choose 2 of 4) — 5 Marks Each</div>
+      <ol>
+        <li>Explain all Networking Devices with functions. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Network Topologies with advantages and disadvantages. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Differentiate Hub and Switch. Explain working of Switch in detail.</li>
+        <li>Explain Multiplexing techniques: FDM, TDM, WDM.</li>
+      </ol>
+    </div>
+
+    <div class="answer-box">
+      <div class="label">Section D — Unit 3 Questions (Choose 2 of 4) — 5 Marks Each</div>
+      <ol>
+        <li>Explain Transmission Media types with comparison. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Error Detection and Correction techniques (Parity, CRC, Hamming). <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Routing Algorithms: Distance Vector and Link State. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Stop and Wait ARQ and Data Link Layer services.</li>
+      </ol>
+    </div>
+
+    <div class="answer-box">
+      <div class="label">Section E — Unit 4 Questions (Choose 2 of 4) — 5 Marks Each</div>
+      <ol>
+        <li>Explain TCP and UDP protocols with differences. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain end-to-end email transmission process. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Socket — definition, types, and uses. <span class="prob-badge high" style="font-size:10px;padding:2px 5px;">🔥</span></li>
+        <li>Explain Leaky Bucket and Token Bucket algorithms for QoS.</li>
+      </ol>
+    </div>
+
+    <div class="success-box" style="margin-top:16px;">
+      <strong>🎯 Smart Exam Strategy:</strong>
+      <ul style="margin-top:8px;">
+        <li>In Section A MCQs: OSI layers + TCP/IP + Hub vs Switch are almost certain</li>
+        <li>Always draw OSI Model diagram if asked — gets extra marks</li>
+        <li>For comparison questions: always make a table — examiners love tables!</li>
+        <li>Write advantages AND disadvantages for every topology/media question</li>
+        <li>For TCP vs UDP: memorize 5 differences minimum</li>
+      </ul>
+    </div>
+  `;
+}
+
+// INIT
+buildMCQs();
+buildTop20();
+buildRevision();
+buildPredicted();
+</script>
+</body>
+</html>
